@@ -1,11 +1,16 @@
+import 'dart:async';
+
 import 'package:calculator_05122025/controllers/ad_consent_controller.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
+import 'package:calculator_05122025/utils/result.dart';
 import 'package:calculator_05122025/widgets/ads/ad_consent_dialog_widget.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:unity_levelplay_mediation/unity_levelplay_mediation.dart';
 
 import '../../helpers/l10n_test_app.dart';
+import '../../helpers/level_play_configuration_factory.dart';
 import '../../mocks/mock_level_play_ad_service.dart';
 import '../../mocks/mock_logger_service.dart';
 
@@ -23,6 +28,7 @@ void main() {
     controller = AdConsentController(
       levelPlayAdService: mockLevelPlayAdService,
       loggerService: mockLogger,
+      isPlatformSupported: true,
     );
   });
 
@@ -126,6 +132,56 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byType(AdConsentDialogWidget), findsNothing);
+    });
+
+    testWidgets('dois toques fecham só o diálogo, sem esperar o SDK', (
+      WidgetTester tester,
+    ) async {
+      final pending = Completer<Result<LevelPlayConfiguration>>();
+      mockLevelPlayAdService.pendingInitialization = pending;
+      await tester.pumpWidget(
+        L10nTestApp(
+          child: Builder(
+            builder: (context) => ElevatedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (context) => Scaffold(
+                    body: ElevatedButton(
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (_) =>
+                            AdConsentDialogWidget(controller: controller),
+                      ),
+                      child: const Text('abrir diálogo'),
+                    ),
+                  ),
+                ),
+              ),
+              child: const Text('abrir página'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('abrir página'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('abrir diálogo'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Aceitar'));
+      await tester.pump(const Duration(milliseconds: 20));
+      await tester.tap(find.text('Aceitar'), warnIfMissed: false);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AdConsentDialogWidget), findsNothing);
+      expect(find.text('abrir diálogo'), findsOneWidget);
+      expect(mockLevelPlayAdService.initializeCallCount, 1);
+
+      pending.complete(buildLevelPlaySuccess());
+      await tester.pumpAndSettle();
+      expect(find.text('abrir diálogo'), findsOneWidget);
     });
 
     testWidgets('não fecha com o botão voltar do sistema', (

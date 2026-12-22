@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:calculator_05122025/controllers/ad_consent_controller.dart';
 import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/utils/constants/app_colors.dart';
@@ -76,11 +78,10 @@ class AdConsentDialogWidget extends StatelessWidget {
     );
   }
 
-  Future<void> _submit(BuildContext context, bool accepted) async {
-    await _controller.submitUserChoice(accepted);
-    if (context.mounted) {
-      Navigator.of(context).pop();
-    }
+  void _submit(BuildContext context, bool accepted) {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    Navigator.of(context).pop();
+    unawaited(_controller.submitUserChoice(accepted));
   }
 }
 

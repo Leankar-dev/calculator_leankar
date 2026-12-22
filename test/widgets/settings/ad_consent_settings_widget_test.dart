@@ -23,6 +23,7 @@ void main() {
     controller = AdConsentController(
       levelPlayAdService: mockLevelPlayAdService,
       loggerService: mockLogger,
+      isPlatformSupported: true,
     );
     await controller.loadPersistedConsent();
   }

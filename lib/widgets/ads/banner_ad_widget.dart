@@ -92,12 +92,6 @@ class _BannerAdWidgetState extends State<BannerAdWidget>
   void onAdLeftApplication(LevelPlayAdInfo adInfo) {}
 
   @override
-  void dispose() {
-    _bannerKey.currentState?.destroy();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final adSize = _adSize;
 
