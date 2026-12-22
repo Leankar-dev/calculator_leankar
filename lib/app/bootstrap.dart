@@ -15,6 +15,7 @@ Future<void> bootstrap() async {
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   _registerGlobalErrorHandlers();
+  NeumorphicShadowRendering.useClipPath = false;
 
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await _loadPersistedState();
