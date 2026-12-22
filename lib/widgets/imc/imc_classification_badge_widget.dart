@@ -2,7 +2,7 @@ import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/utils/enums/imc_classification.dart';
 import 'package:calculator_05122025/utils/extensions/imc_classification_l10n_extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ImcClassificationBadgeWidget extends StatelessWidget {
   final ImcClassification classification;

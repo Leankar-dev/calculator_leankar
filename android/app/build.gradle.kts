@@ -65,6 +65,6 @@ flutter {
 }
 
 dependencies {
-    implementation("com.unity3d.ads-mediation:unityads-adapter:5.12.0")
-    implementation("com.unity3d.ads:unity-ads:4.20.0")
+    implementation("com.unity3d.ads-mediation:unityads-adapter:5.17.0")
+    implementation("com.unity3d.ads:unity-ads:4.22.0")
 }

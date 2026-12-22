@@ -5,7 +5,7 @@ import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/widgets/imc/imc_classification_badge_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_gauge_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_ideal_weight_widget.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class ImcResultCardWidget extends StatelessWidget {
   final ImcResult result;

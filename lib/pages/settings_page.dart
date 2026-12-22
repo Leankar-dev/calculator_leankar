@@ -10,7 +10,7 @@ import 'package:calculator_05122025/widgets/settings/ad_consent_settings_widget.
 import 'package:calculator_05122025/widgets/settings/app_info_card_widget.dart';
 import 'package:calculator_05122025/widgets/settings/language_selector_widget.dart';
 import 'package:calculator_05122025/widgets/settings/theme_selector_widget.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class SettingsPage extends StatelessWidget {
   final SettingsController controller;

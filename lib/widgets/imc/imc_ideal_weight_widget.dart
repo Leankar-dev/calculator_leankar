@@ -2,7 +2,7 @@ import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/models/imc_result.dart';
 import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ImcIdealWeightWidget extends StatelessWidget {
   final ImcResult result;

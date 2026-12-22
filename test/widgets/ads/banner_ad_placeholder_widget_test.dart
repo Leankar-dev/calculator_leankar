@@ -1,6 +1,6 @@
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/widgets/ads/banner_ad_placeholder_widget.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

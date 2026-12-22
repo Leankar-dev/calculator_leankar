@@ -1,5 +1,5 @@
 import 'package:calculator_05122025/widgets/calculator_display_widget.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

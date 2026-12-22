@@ -90,7 +90,7 @@ flutter analyze
 ### Tecnologias
 
 - **Dart SDK** ^3.12.0
-- [flutter_neumorphic_plus](https://pub.dev/packages/flutter_neumorphic_plus) - Design neumórfico
+- [gusto_neumorphic](https://pub.dev/packages/gusto_neumorphic) - Design neumórfico
 - [shared_preferences](https://pub.dev/packages/shared_preferences) - Persistência local
 - [intl](https://pub.dev/packages/intl) - Formatação de números e suporte a i18n
 - [package_info_plus](https://pub.dev/packages/package_info_plus) - Informações de versão do app
@@ -270,7 +270,7 @@ flutter analyze
 ### Technologies
 
 - **Dart SDK** ^3.12.0
-- [flutter_neumorphic_plus](https://pub.dev/packages/flutter_neumorphic_plus) - Neumorphic design
+- [gusto_neumorphic](https://pub.dev/packages/gusto_neumorphic) - Neumorphic design
 - [shared_preferences](https://pub.dev/packages/shared_preferences) - Local persistence
 - [intl](https://pub.dev/packages/intl) - Number formatting and i18n support
 - [package_info_plus](https://pub.dev/packages/package_info_plus) - App version info
@@ -450,7 +450,7 @@ flutter analyze
 ### Tecnologías
 
 - **Dart SDK** ^3.12.0
-- [flutter_neumorphic_plus](https://pub.dev/packages/flutter_neumorphic_plus) - Diseño neumórfico
+- [gusto_neumorphic](https://pub.dev/packages/gusto_neumorphic) - Diseño neumórfico
 - [shared_preferences](https://pub.dev/packages/shared_preferences) - Persistencia local
 - [intl](https://pub.dev/packages/intl) - Formato de números y soporte de i18n
 - [package_info_plus](https://pub.dev/packages/package_info_plus) - Información de versión de la app

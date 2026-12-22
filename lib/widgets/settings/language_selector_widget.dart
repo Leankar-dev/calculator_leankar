@@ -4,7 +4,7 @@ import 'package:calculator_05122025/models/language_option.dart';
 import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_languages.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class LanguageSelectorWidget extends StatelessWidget {
   final SettingsController controller;

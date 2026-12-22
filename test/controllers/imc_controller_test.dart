@@ -2,6 +2,7 @@ import 'package:calculator_05122025/controllers/imc_controller.dart';
 import 'package:calculator_05122025/utils/enums/imc_classification.dart';
 import 'package:calculator_05122025/utils/enums/imc_error_type.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import '../mocks/mock_logger_service.dart';
 
 void main() {

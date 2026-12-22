@@ -10,7 +10,7 @@ import 'package:calculator_05122025/widgets/scientific/memory_row_widget.dart';
 import 'package:calculator_05122025/widgets/scientific/paren_power_row_widget.dart';
 import 'package:calculator_05122025/widgets/scientific/scientific_mode_row_widget.dart';
 import 'package:calculator_05122025/widgets/scientific/trig_row_widget.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class ScientificKeypadWidget extends StatelessWidget {
   final AngleMode angleMode;

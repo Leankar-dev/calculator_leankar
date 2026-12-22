@@ -4,7 +4,7 @@ import 'package:calculator_05122025/services/logger_service.dart';
 import 'package:calculator_05122025/utils/constants/app_ad_unit_ids.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/widgets/ads/banner_ad_placeholder_widget.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:unity_levelplay_mediation/unity_levelplay_mediation.dart';
 
 const String _bannerAdWidgetLogTag = 'BannerAdWidget';

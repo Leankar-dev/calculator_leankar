@@ -2,7 +2,7 @@ import 'package:calculator_05122025/controllers/ad_consent_controller.dart';
 import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class AdConsentSettingsWidget extends StatelessWidget {
   final AdConsentController controller;

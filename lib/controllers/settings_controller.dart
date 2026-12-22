@@ -1,6 +1,6 @@
 import 'package:calculator_05122025/utils/constants/app_languages.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsController extends ChangeNotifier {

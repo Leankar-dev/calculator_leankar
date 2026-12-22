@@ -2,8 +2,9 @@ import 'package:calculator_05122025/pages/imc_calculator_page.dart';
 import 'package:calculator_05122025/widgets/imc/imc_calculate_button_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_input_field_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_result_card_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import '../helpers/l10n_test_app.dart';
 
 void main() {

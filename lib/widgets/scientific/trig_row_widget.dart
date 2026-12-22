@@ -3,7 +3,7 @@ import 'package:calculator_05122025/utils/constants/app_scientific_lexemes.dart'
 import 'package:calculator_05122025/utils/constants/app_scientific_strings.dart';
 import 'package:calculator_05122025/utils/enums/scientific_function_type.dart';
 import 'package:calculator_05122025/widgets/button_widget.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class TrigRowWidget extends StatelessWidget {
   final bool isShiftActive;

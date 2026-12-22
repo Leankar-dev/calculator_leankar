@@ -1,7 +1,7 @@
 import 'package:calculator_05122025/models/calculation_history.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/widgets/history_item_widget.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class HistoryListWidget extends StatelessWidget {
   final List<CalculationHistory> history;

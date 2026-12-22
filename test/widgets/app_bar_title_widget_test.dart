@@ -1,6 +1,6 @@
 import 'package:calculator_05122025/widgets/app_bar_title_widget.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 void main() {
   Widget createTestWidget({required String text, required double width}) {
@@ -34,6 +34,29 @@ void main() {
       final textRect = tester.getRect(find.text('Calculadora Científica'));
       expect(textRect.width, lessThanOrEqualTo(titleRect.width));
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('mantém o tamanho titleLarge dentro da NeumorphicAppBar', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        NeumorphicApp(
+          home: Scaffold(
+            appBar: NeumorphicAppBar(
+              title: const AppBarTitleWidget(text: 'IMC'),
+            ),
+          ),
+        ),
+      );
+      final title = find.text('IMC');
+      final expectedStyle = Theme.of(
+        tester.element(title),
+      ).textTheme.titleLarge;
+      final renderedStyle = tester.widget<Text>(title).style;
+      expect(expectedStyle?.fontSize, isNotNull);
+      expect(renderedStyle?.fontSize, expectedStyle?.fontSize);
+      expect(renderedStyle?.letterSpacing, expectedStyle?.letterSpacing);
+      expect(renderedStyle?.height, expectedStyle?.height);
     });
   });
 }

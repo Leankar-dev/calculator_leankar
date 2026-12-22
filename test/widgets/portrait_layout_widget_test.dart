@@ -2,8 +2,9 @@ import 'package:calculator_05122025/utils/enums/operations_type.dart';
 import 'package:calculator_05122025/widgets/calculator_display_widget.dart';
 import 'package:calculator_05122025/widgets/calculator_keypad_widget.dart';
 import 'package:calculator_05122025/widgets/portrait_layout_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import '../helpers/l10n_test_app.dart';
 
 void main() {

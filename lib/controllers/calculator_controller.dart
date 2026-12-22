@@ -11,7 +11,7 @@ import 'package:calculator_05122025/utils/enums/operations_type.dart';
 import 'package:calculator_05122025/utils/enums/paste_result.dart';
 import 'package:calculator_05122025/utils/extensions/calculation_history_list_extension.dart';
 import 'package:calculator_05122025/utils/number_formatter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 const String _calculatorControllerLogTag = 'CalculatorController';

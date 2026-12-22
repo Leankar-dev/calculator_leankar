@@ -4,7 +4,7 @@ import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/utils/enums/ad_consent_load_status.dart';
 import 'package:calculator_05122025/widgets/ads/banner_ad_placeholder_widget.dart';
 import 'package:calculator_05122025/widgets/ads/banner_ad_widget.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class AdBannerFooterWidget extends StatelessWidget {
   const AdBannerFooterWidget({super.key});

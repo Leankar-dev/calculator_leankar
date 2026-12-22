@@ -3,7 +3,7 @@ import 'package:calculator_05122025/utils/enums/operations_type.dart';
 import 'package:calculator_05122025/widgets/first_row_widget.dart';
 import 'package:calculator_05122025/widgets/last_row_widget.dart';
 import 'package:calculator_05122025/widgets/number_row_widget.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class CalculatorKeypadWidget extends StatelessWidget {
   final VoidCallback onClear;

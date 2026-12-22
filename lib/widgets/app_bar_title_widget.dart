@@ -1,5 +1,5 @@
 import 'package:calculator_05122025/utils/constants/app_colors.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class AppBarTitleWidget extends StatelessWidget {
   final String text;
@@ -12,7 +12,7 @@ class AppBarTitleWidget extends StatelessWidget {
       fit: BoxFit.scaleDown,
       child: Text(
         text,
-        style: const TextStyle(
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.bold,
           color: AppColors.primaryText,
         ),

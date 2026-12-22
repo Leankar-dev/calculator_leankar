@@ -9,7 +9,7 @@ import 'package:calculator_05122025/utils/enums/splash_status.dart';
 import 'package:calculator_05122025/widgets/splash/splash_background_widget.dart';
 import 'package:calculator_05122025/widgets/splash/splash_content_widget.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class SplashPage extends StatefulWidget {
   final WidgetBuilder nextPageBuilder;

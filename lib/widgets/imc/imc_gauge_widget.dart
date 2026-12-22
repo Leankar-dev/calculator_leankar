@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:calculator_05122025/utils/enums/imc_classification.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ImcGaugeWidget extends StatelessWidget {
   final double imc;
