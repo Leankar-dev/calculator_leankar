@@ -1,3 +1,4 @@
+import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:calculator_05122025/utils/enums/operations_type.dart';
 import 'package:calculator_05122025/widgets/button_widget.dart';
 import 'package:calculator_05122025/widgets/calculator_keypad_widget.dart';
@@ -53,18 +54,18 @@ void main() {
     testWidgets('deve renderizar botões de operação', (tester) async {
       await tester.pumpWidget(createTestWidget());
 
-      expect(find.text('\u{00F7}'), findsOneWidget); // divisão
-      expect(find.text('\u{00D7}'), findsOneWidget); // multiplicação
-      expect(find.text('\u{002D}'), findsOneWidget); // subtração
-      expect(find.text('\u{002B}'), findsOneWidget); // adição
+      expect(find.text(AppStrings.divisionSymbol), findsOneWidget);
+      expect(find.text(AppStrings.multiplicationSymbol), findsOneWidget);
+      expect(find.text(AppStrings.subtractionSymbol), findsOneWidget);
+      expect(find.text(AppStrings.additionSymbol), findsOneWidget);
     });
 
     testWidgets('deve renderizar botões especiais', (tester) async {
       await tester.pumpWidget(createTestWidget());
 
       expect(find.text('C'), findsOneWidget);
-      expect(find.text('\u{232B}'), findsOneWidget); // backspace
-      expect(find.text('\u{0025}'), findsOneWidget); // porcentagem
+      expect(find.text(AppStrings.backspaceSymbol), findsOneWidget);
+      expect(find.text(AppStrings.percentSymbol), findsOneWidget);
       expect(find.text(','), findsOneWidget);
       expect(find.text('='), findsOneWidget);
     });
