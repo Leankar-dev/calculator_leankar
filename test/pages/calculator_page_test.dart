@@ -197,32 +197,41 @@ void main() {
       expect(findInDisplay('3,14'), findsOneWidget);
     });
 
-    testWidgets('deve mostrar erro na divisão por zero', (tester) async {
-      await tester.pumpWidget(createTestWidget());
+    testWidgets(
+      'deve mostrar erro na divisão por zero e sair dele ao digitar',
+      (tester) async {
+        await tester.pumpWidget(createTestWidget());
 
-      await tester.tap(find.text('5'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('5'));
+        await tester.pumpAndSettle();
 
-      final divButton = find.text('\u{00F7}');
-      await tester.ensureVisible(divButton);
-      await tester.pumpAndSettle();
-      await tester.tap(divButton);
-      await tester.pumpAndSettle();
+        final divButton = find.text('\u{00F7}');
+        await tester.ensureVisible(divButton);
+        await tester.pumpAndSettle();
+        await tester.tap(divButton);
+        await tester.pumpAndSettle();
 
-      final zeroButton = find.text('0');
-      await tester.ensureVisible(zeroButton);
-      await tester.pumpAndSettle();
-      await tester.tap(zeroButton);
-      await tester.pumpAndSettle();
+        final zeroButton = find.text('0');
+        await tester.ensureVisible(zeroButton);
+        await tester.pumpAndSettle();
+        await tester.tap(zeroButton);
+        await tester.pumpAndSettle();
 
-      final equalsButton = find.text('=');
-      await tester.ensureVisible(equalsButton);
-      await tester.pumpAndSettle();
-      await tester.tap(equalsButton);
-      await tester.pumpAndSettle();
+        final equalsButton = find.text('=');
+        await tester.ensureVisible(equalsButton);
+        await tester.pumpAndSettle();
+        await tester.tap(equalsButton);
+        await tester.pumpAndSettle();
 
-      expect(findInDisplay('Erro: Div/0'), findsOneWidget);
-    });
+        expect(findInDisplay('Erro: Div/0'), findsOneWidget);
+
+        await tester.tap(find.text('7'));
+        await tester.pumpAndSettle();
+
+        expect(findInDisplay('Erro: Div/0'), findsNothing);
+        expect(findInDisplay('7'), findsOneWidget);
+      },
+    );
 
     testWidgets('deve calcular porcentagem', (tester) async {
       await tester.pumpWidget(createTestWidget());

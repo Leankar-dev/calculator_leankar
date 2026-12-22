@@ -11,6 +11,8 @@ import 'package:calculator_05122025/utils/enums/operations_type.dart';
 import 'package:calculator_05122025/utils/enums/paste_result.dart';
 import 'package:calculator_05122025/utils/extensions/calculation_history_list_extension.dart';
 import 'package:calculator_05122025/utils/number_formatter.dart';
+import 'package:calculator_05122025/utils/numeric_precision.dart';
+import 'package:calculator_05122025/utils/result.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
@@ -76,28 +78,41 @@ class CalculatorController extends ChangeNotifier {
     }
 
     if (_state.firstOperand.isEmpty) {
-      _state = _state.copyWith(firstOperand: _state.displayText);
-    } else if (!_state.shouldResetDisplay && _state.currentOperation != null) {
+      _promoteDisplayToFirstOperand();
+    } else if (_state.hasPendingOperand) {
       _calculatePendingOperation();
       if (_isErrorState()) return;
-      _state = _state.copyWith(firstOperand: _state.displayText);
+      _promoteDisplayToFirstOperand();
     }
 
     _state = _state.copyWith(
       currentOperation: operation,
       shouldResetDisplay: true,
+      hasPendingOperand: false,
     );
     notifyListeners();
+  }
+
+  void _promoteDisplayToFirstOperand() {
+    final value = _resolveDisplayValue().valueOrNull;
+    _state = _state.copyWith(
+      firstOperand: _state.displayText,
+      firstOperandValue: value,
+      clearFirstOperandValue: value == null,
+    );
   }
 
   void clearDisplay() {
     _state = _state.copyWith(
       hasError: false,
       displayText: AppStrings.initialDisplayValue,
+      clearDisplayValue: true,
       firstOperand: '',
+      clearFirstOperandValue: true,
       secondOperand: '',
       clearOperation: true,
       shouldResetDisplay: false,
+      hasPendingOperand: false,
       clearErrorType: true,
     );
     notifyListeners();
@@ -113,23 +128,18 @@ class CalculatorController extends ChangeNotifier {
       return;
     }
 
-    if (_state.displayText.length > 1) {
-      _state = _state.copyWith(
-        displayText: _state.displayText.substring(
-          0,
-          _state.displayText.length - 1,
-        ),
-      );
-    } else {
-      _state = _state.copyWith(displayText: AppStrings.initialDisplayValue);
-    }
-    notifyListeners();
+    final text = _state.displayText;
+    _showTypedText(
+      text.length > 1
+          ? text.substring(0, text.length - 1)
+          : AppStrings.initialDisplayValue,
+    );
   }
 
   void calculatePercentage() {
     if (_isErrorState()) return;
 
-    final parseResult = _errorHandler.parseDouble(_state.displayText);
+    final parseResult = _resolveDisplayValue();
 
     if (parseResult.isFailure) {
       _setErrorDisplay(parseResult.error!);
@@ -142,7 +152,7 @@ class CalculatorController extends ChangeNotifier {
     if (_state.firstOperand.isNotEmpty &&
         operation != null &&
         operation.percentageIsRelativeToFirstOperand) {
-      final firstResult = _errorHandler.parseDouble(_state.firstOperand);
+      final firstResult = _resolveFirstOperandValue();
 
       if (firstResult.isFailure) {
         _setErrorDisplay(firstResult.error!);
@@ -160,7 +170,7 @@ class CalculatorController extends ChangeNotifier {
       return;
     }
 
-    _state = _state.copyWith(displayText: _formatResult(value));
+    _showEnteredValue(value);
 
     _logger.logCalculation(
       operation: AppStrings.percentSymbol,
@@ -175,122 +185,142 @@ class CalculatorController extends ChangeNotifier {
   }
 
   void appendNumber(String digit) {
-    if (_isErrorState()) {
-      _state = _state.copyWith(
-        hasError: false,
-        displayText: digit,
-        shouldResetDisplay: false,
-      );
-      notifyListeners();
+    if (_state.shouldResetDisplay) {
+      _showTypedText(digit);
       return;
     }
 
-    if (!_state.shouldResetDisplay &&
-        !_errorHandler.isValidNumberInput(
-          _state.displayText,
-          digit,
-          decimalSeparator: AppStrings.decimalSeparator,
-        )) {
+    if (!_errorHandler.isValidNumberInput(
+      _state.displayText,
+      digit,
+      decimalSeparator: AppStrings.decimalSeparator,
+    )) {
       _logger.debug('Entrada rejeitada: número muito longo', tag: 'Input');
       _inputRejectedController.add(null);
       return;
     }
 
-    if (_state.shouldResetDisplay) {
-      _state = _state.copyWith(displayText: digit, shouldResetDisplay: false);
-    } else if (_state.displayText == AppStrings.initialDisplayValue &&
-        digit != AppStrings.decimalSeparator) {
-      _state = _state.copyWith(displayText: digit);
-    } else {
-      _state = _state.copyWith(displayText: _state.displayText + digit);
-    }
-    notifyListeners();
+    final replacesInitialZero =
+        _state.displayText == AppStrings.initialDisplayValue &&
+        digit != AppStrings.decimalSeparator;
+    _showTypedText(replacesInitialZero ? digit : _state.displayText + digit);
   }
 
   void appendDecimal() {
-    if (_isErrorState()) {
-      _state = _state.copyWith(
-        hasError: false,
-        displayText:
-            '${AppStrings.initialDisplayValue}${AppStrings.decimalSeparator}',
-        shouldResetDisplay: false,
+    if (_state.shouldResetDisplay) {
+      _showTypedText(
+        '${AppStrings.initialDisplayValue}${AppStrings.decimalSeparator}',
       );
-      notifyListeners();
       return;
     }
 
-    if (_state.shouldResetDisplay) {
-      _state = _state.copyWith(
-        displayText:
-            '${AppStrings.initialDisplayValue}${AppStrings.decimalSeparator}',
-        shouldResetDisplay: false,
-      );
-    } else if (!_state.displayText.contains(AppStrings.decimalSeparator)) {
-      _state = _state.copyWith(
-        displayText: _state.displayText + AppStrings.decimalSeparator,
-      );
-    }
+    if (_state.displayText.contains(AppStrings.decimalSeparator)) return;
+
+    _showTypedText(_state.displayText + AppStrings.decimalSeparator);
+  }
+
+  void _showTypedText(String text) {
+    _state = _state.copyWith(
+      hasError: false,
+      clearErrorType: true,
+      displayText: text,
+      clearDisplayValue: true,
+      shouldResetDisplay: false,
+      hasPendingOperand: true,
+    );
     notifyListeners();
   }
 
+  void _showEnteredValue(double value) {
+    _state = _state.copyWith(
+      hasError: false,
+      clearErrorType: true,
+      displayText: _formatResult(value),
+      displayValue: value,
+      shouldResetDisplay: true,
+      hasPendingOperand: true,
+    );
+  }
+
+  Result<double> _resolveDisplayValue() {
+    final exactValue = _state.displayValue;
+    if (exactValue != null) return Result.success(exactValue);
+    return _errorHandler.parseDouble(_state.displayText);
+  }
+
+  Result<double> _resolveFirstOperandValue() {
+    final exactValue = _state.firstOperandValue;
+    if (exactValue != null) return Result.success(exactValue);
+    return _errorHandler.parseDouble(_state.firstOperand);
+  }
+
   void _calculatePendingOperation() {
-    if (_state.currentOperation == null || _state.firstOperand.isEmpty) return;
+    final operation = _state.currentOperation;
+    if (operation == null || _state.firstOperand.isEmpty) return;
 
     final secondOperand = _state.displayText;
     _state = _state.copyWith(secondOperand: secondOperand);
 
-    final firstResult = _errorHandler.parseDouble(_state.firstOperand);
-
+    final firstResult = _resolveFirstOperandValue();
     if (firstResult.isFailure) {
       _setErrorDisplay(firstResult.error!);
       return;
     }
 
-    final secondResult = _errorHandler.parseDouble(secondOperand);
-
+    final secondResult = _resolveDisplayValue();
     if (secondResult.isFailure) {
       _setErrorDisplay(secondResult.error!);
       return;
     }
 
-    final first = firstResult.value;
-    final second = secondResult.value;
-    double result = 0;
-
-    switch (_state.currentOperation!) {
-      case OperationsType.addition:
-        result = first + second;
-        break;
-      case OperationsType.subtraction:
-        result = first - second;
-        break;
-      case OperationsType.multiplication:
-        result = first * second;
-        break;
-      case OperationsType.division:
-        final divResult = _errorHandler.safeDivide(first, second);
-        if (divResult.isFailure) {
-          _setErrorDisplay(divResult.error!);
-          return;
-        }
-        result = divResult.value;
-        break;
-    }
-
-    final validationResult = _errorHandler.validateCalculationResult(result);
-    if (validationResult.isFailure) {
-      _setErrorDisplay(validationResult.error!);
+    final calculation = _applyOperation(
+      operation,
+      firstResult.value,
+      secondResult.value,
+    );
+    if (calculation.isFailure) {
+      _setErrorDisplay(calculation.error!);
       return;
     }
 
-    final formatted = _formatResult(result);
-    _state = _state.copyWith(displayText: formatted);
+    final formatted = _formatResult(calculation.value);
+    _state = _state.copyWith(
+      displayText: formatted,
+      displayValue: calculation.value,
+    );
 
     _logger.logCalculation(
-      operation: _state.currentOperation!.symbol,
+      operation: operation.symbol,
       firstOperand: _state.firstOperand,
       secondOperand: secondOperand,
       result: formatted,
+    );
+  }
+
+  Result<double> _applyOperation(
+    OperationsType operation,
+    double first,
+    double second,
+  ) {
+    switch (operation) {
+      case OperationsType.addition:
+        return _validateSum(first, second);
+      case OperationsType.subtraction:
+        return _validateSum(first, -second);
+      case OperationsType.multiplication:
+        return _errorHandler.validateCalculationResult(first * second);
+      case OperationsType.division:
+        return _errorHandler.safeDivide(first, second);
+    }
+  }
+
+  Result<double> _validateSum(double left, double right) {
+    return _errorHandler.validateCalculationResult(
+      NumericPrecision.snapCancellationToZero(
+        result: left + right,
+        left: left,
+        right: right,
+      ),
     );
   }
 
@@ -312,9 +342,11 @@ class CalculatorController extends ChangeNotifier {
 
     _state = _state.copyWith(
       firstOperand: '',
+      clearFirstOperandValue: true,
       secondOperand: '',
       clearOperation: true,
       shouldResetDisplay: true,
+      hasPendingOperand: false,
     );
     notifyListeners();
 
@@ -348,13 +380,16 @@ class CalculatorController extends ChangeNotifier {
     final parsed = NumberFormatter.parse(item.result);
     _state = _state.copyWith(
       hasError: false,
-      displayText: parsed != null
-          ? NumberFormatter.format(parsed)
-          : item.result,
+      clearErrorType: true,
+      displayText: parsed != null ? _formatResult(parsed) : item.result,
+      displayValue: parsed,
+      clearDisplayValue: parsed == null,
       firstOperand: '',
+      clearFirstOperandValue: true,
       secondOperand: '',
       clearOperation: true,
       shouldResetDisplay: true,
+      hasPendingOperand: false,
     );
     notifyListeners();
   }
@@ -419,10 +454,7 @@ class CalculatorController extends ChangeNotifier {
         return PasteResult.outOfRange;
       }
 
-      _state = _state.copyWith(
-        displayText: NumberFormatter.format(parsed),
-        shouldResetDisplay: true,
-      );
+      _showEnteredValue(parsed);
       _logger.info(
         'Valor colado: ${_state.displayText}',
         tag: _clipboardLogTag,
@@ -447,10 +479,13 @@ class CalculatorController extends ChangeNotifier {
     _state = _state.copyWith(
       hasError: true,
       displayText: AppStrings.initialDisplayValue,
+      clearDisplayValue: true,
       firstOperand: '',
+      clearFirstOperandValue: true,
       secondOperand: '',
       clearOperation: true,
       shouldResetDisplay: true,
+      hasPendingOperand: false,
       errorType: errorType,
     );
     notifyListeners();

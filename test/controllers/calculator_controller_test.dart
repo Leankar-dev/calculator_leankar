@@ -978,5 +978,182 @@ void main() {
         expect(controller.displayText, '7');
       });
     });
+
+    group('valor exato, colagem e recuperação de erro', () {
+      late String clipboardContent;
+
+      setUp(() {
+        clipboardContent = '';
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(
+              SystemChannels.platform,
+              (methodCall) async => methodCall.method == 'Clipboard.getData'
+                  ? <String, dynamic>{'text': clipboardContent}
+                  : null,
+            );
+      });
+
+      tearDown(() {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(SystemChannels.platform, null);
+      });
+
+      Future<void> press(String keys) async {
+        for (final key in keys.split('')) {
+          switch (key) {
+            case '+':
+              controller.setOperationType(OperationsType.addition);
+            case '-':
+              controller.setOperationType(OperationsType.subtraction);
+            case '*':
+              controller.setOperationType(OperationsType.multiplication);
+            case '/':
+              controller.setOperationType(OperationsType.division);
+            case '=':
+              await controller.calculateResult();
+            case ',':
+              controller.appendDecimal();
+            case '%':
+              controller.calculatePercentage();
+            case '<':
+              controller.backspace();
+            default:
+              controller.appendNumber(key);
+          }
+        }
+      }
+
+      Future<void> paste(String text) async {
+        clipboardContent = text;
+        expect(await controller.pasteFromClipboard(), PasteResult.success);
+      }
+
+      void expectNoError() {
+        expect(controller.hasError, isFalse);
+        expect(controller.state.errorType, isNull);
+      }
+
+      group('N01: sair do erro', () {
+        setUp(() async {
+          await press('5/0=');
+          expect(controller.state.errorType, ErrorType.divisionByZero);
+        });
+
+        test('ao digitar um número', () async {
+          await press('7');
+          expectNoError();
+          expect(controller.displayText, '7');
+        });
+
+        test('ao digitar a vírgula', () async {
+          await press(',');
+          expectNoError();
+          expect(controller.displayText, '0,');
+        });
+
+        test('ao usar um resultado do histórico', () {
+          controller.useHistoryResult(
+            CalculationHistory(
+              expression: '20 + 7',
+              result: '27',
+              timestamp: DateTime.utc(2026),
+            ),
+          );
+          expectNoError();
+          expect(controller.displayText, '27');
+        });
+
+        test('ao colar um valor', () async {
+          await paste('42');
+          expectNoError();
+          expect(controller.displayText, '42');
+        });
+      });
+
+      group('N03: valor colado no meio da conta', () {
+        test('entra na operação pendente ao escolher outro operador', () async {
+          await press('5+');
+          await paste('3');
+          await press('*2=');
+          expect(controller.displayText, '16');
+        });
+
+        test('é substituído pelo próximo dígito', () async {
+          await press('5+');
+          await paste('3');
+          await press('7=');
+          expect(controller.displayText, '12');
+        });
+
+        test('trocar o operador sem operando não calcula nada', () async {
+          await press('5+*');
+          expect(controller.expressionDisplay, '5 ×');
+          await press('2=');
+          expect(controller.displayText, '10');
+        });
+      });
+
+      group('N05: porcentagem se comporta como resultado', () {
+        test('apagar não altera o valor formatado', () async {
+          await press('123456%');
+          expect(controller.displayText, '1.234,56');
+          await press('<');
+          expect(controller.displayText, '1.234,56');
+        });
+
+        test('o próximo dígito substitui o valor', () async {
+          await press('50%7');
+          expect(controller.displayText, '7');
+        });
+
+        test('entra na operação pendente ao escolher outro operador', () async {
+          await press('200+10%*2=');
+          expect(controller.displayText, '440');
+        });
+      });
+
+      group('B01: precisão no encadeamento', () {
+        test('1 ÷ 3 × 3 resulta em 1, com ou sem = no meio', () async {
+          await press('1/3=*3=');
+          expect(controller.displayText, '1');
+          controller.clearDisplay();
+          await press('1/3*3=');
+          expect(controller.displayText, '1');
+        });
+
+        test('número em notação científica não perde dígitos', () async {
+          await press('123456789*1000*10/10/1000=');
+          expect(controller.displayText, '123.456.789');
+        });
+
+        test('porcentagem usa o valor exato do visor', () async {
+          await press('1/3=%*300=');
+          expect(controller.displayText, '1');
+        });
+
+        test('valor colado mantém as casas que o visor não mostra', () async {
+          await paste('0,3333333333333333');
+          await press('*3=');
+          expect(controller.displayText, '1');
+        });
+
+        test('0,1 + 0,2 − 0,3 resulta em 0', () async {
+          await press('0,1+0,2-0,3=');
+          expect(controller.displayText, '0');
+        });
+
+        test('digitar após um resultado descarta o valor exato', () async {
+          await press('1/3=5*2=');
+          expect(controller.displayText, '10');
+        });
+
+        test('limpar descarta os valores exatos', () async {
+          await press('1/3=');
+          controller.clearDisplay();
+          await press('+2=');
+          expect(controller.displayText, '2');
+        });
+      });
+    });
   });
 }
