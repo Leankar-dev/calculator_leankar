@@ -619,7 +619,7 @@ void main() {
 
     group('Preview em tempo real', () {
       test(
-        'erro no preview mantém o último valor válido, sem propagar exceção',
+        'erro no preview limpa o valor, sem propagar exceção',
         () {
           mockEvaluator.resultToReturn = 5;
           controller.appendNumber('5');
@@ -630,7 +630,7 @@ void main() {
           );
           controller.setBinaryOperator('+');
           controller.appendNumber('3');
-          expect(controller.resultDisplay, '5');
+          expect(controller.resultDisplay, '');
           expect(controller.hasError, false);
         },
       );
@@ -703,7 +703,9 @@ void main() {
         'clearHistory esvazia o histórico em memória e persiste a limpeza',
         () async {
           mockEvaluator.resultToReturn = 5;
-          controller.appendNumber('5');
+          controller.appendNumber('2');
+          controller.setBinaryOperator('+');
+          controller.appendNumber('3');
           await controller.calculateResult();
           expect(controller.history.length, 1);
 
@@ -934,17 +936,14 @@ void main() {
         );
 
         test(
-          'parêntese de fechamento sem abertura continua sendo erro',
+          'parêntese de fechamento sem abertura é ignorado',
           () async {
             typeNumber('5');
             realController.closeParen();
             await realController.calculateResult();
 
-            expect(realController.hasError, true);
-            expect(
-              realController.state.errorType,
-              ScientificErrorType.unbalancedParens,
-            );
+            expect(realController.hasError, false);
+            expect(realController.resultDisplay, '5');
           },
         );
       });
@@ -1031,6 +1030,171 @@ void main() {
           realController.appendNumber('5');
 
           expect(notifyCount, 1);
+        });
+      });
+
+      group('correções da Etapa 5', () {
+        Future<void> press(String keys) async {
+          for (final key in keys.split('')) {
+            switch (key) {
+              case '+' || '-' || '×' || '÷' || '^' || 'P':
+                realController.setBinaryOperator(key);
+              case '(':
+                realController.openParen();
+              case ')':
+                realController.closeParen();
+              case '²':
+                realController.appendFunction(ScientificFunctionType.square);
+              case '=':
+                await realController.calculateResult();
+              case '<':
+                realController.backspace();
+              default:
+                typeNumber(key);
+            }
+          }
+        }
+
+        void expectResult(String expected) {
+          expect(realController.hasError, isFalse);
+          expect(realController.resultDisplay, expected);
+        }
+
+        group('B02: operador sem operando', () {
+          test('no início da expressão é ignorado', () async {
+            await press('+5=');
+            expectResult('5');
+          });
+
+          test('depois de "(" é ignorado', () async {
+            await press('(×5+1)=');
+            expectResult('6');
+          });
+
+          test('substitui o operador anterior', () async {
+            await press('5+×3=');
+            expectResult('15');
+          });
+
+          test('menos continua sendo sinal depois de outro operador', () async {
+            await press('5×-3=');
+            expectResult('-15');
+          });
+        });
+
+        group('N11: fechar parêntese', () {
+          test('sem parêntese aberto é ignorado', () async {
+            await press('5)');
+            expect(realController.expressionDisplay, '');
+            await press('+2=');
+            expectResult('7');
+          });
+
+          test('não fecha mais parênteses do que os abertos', () async {
+            await press('(5+1))');
+            expect(realController.expressionDisplay, '(5 + 1)');
+          });
+        });
+
+        group('B03: apagar sobre resultado negativo', () {
+          test('não deixa um sinal de menos solto', () async {
+            await press('5-8=<+2=');
+            expectResult('2');
+          });
+
+          test('mantém o sinal enquanto restar um dígito', () async {
+            await press('5-28=<+4=');
+            expectResult('2');
+          });
+        });
+
+        test('B05: para de aceitar dígitos no 15º', () async {
+          await press('9' * 20);
+          expect(realController.state.currentInput, '9' * 15);
+        });
+
+        group('N06: potência de número negativo', () {
+          test('eleva o resultado negativo inteiro', () async {
+            await press('5-8=²');
+            expect(realController.expressionDisplay, '(-3)²');
+            await press('=');
+            expectResult('9');
+          });
+
+          test('eleva o valor negativo da memória', () async {
+            await press('5-8=');
+            realController.memoryAdd();
+            realController.clearAll();
+            realController.memoryRecall();
+            await press('^2=');
+            expectResult('9');
+          });
+
+          test('sinal digitado antes do número continua fora', () async {
+            await press('-3²=');
+            expectResult('-9');
+          });
+        });
+
+        group('N08: prévia e memória após expressão inválida', () {
+          test('limpa a prévia e M+ não guarda valor antigo', () async {
+            await press('5÷0');
+            expect(realController.resultDisplay, '');
+            realController.memoryAdd();
+            expect(realController.state.hasMemoryValue, isFalse);
+          });
+
+          test(
+            'volta a mostrar a prévia quando a expressão é válida',
+            () async {
+              await press('5÷0,5');
+              expectResult('10');
+            },
+          );
+
+          test('não copia uma prévia vazia', () async {
+            await press('5÷0');
+            expect(await realController.copyToClipboard(), isFalse);
+          });
+
+          test(
+            'M+ guarda o valor exato visível com operador pendente',
+            () async {
+              await press('1÷3×');
+              realController.memoryAdd();
+              expect(realController.state.memoryValue, closeTo(1 / 3, 1e-14));
+            },
+          );
+
+          test('M+ não guarda nada depois de = com erro', () async {
+            await press('5÷0=');
+            realController.memoryAdd();
+            expect(realController.state.hasMemoryValue, isFalse);
+          });
+        });
+
+        group('N09: histórico', () {
+          test('não registra quando a expressão é só um número', () async {
+            await press('5===');
+            realController.clearAll();
+            await press('-7=');
+            expect(realController.history, isEmpty);
+          });
+
+          test('registra a multiplicação implícita com a memória', () async {
+            await press('5');
+            realController.memoryAdd();
+            realController.clearAll();
+            await press('2');
+            realController.memoryRecall();
+            await press('=');
+            expect(realController.history.single.expression, '2 × 5');
+          });
+
+          test('= repetido após uma conta registra só a conta', () async {
+            await press('2+3===');
+            expect(realController.history.single.expression, '2 + 3');
+          });
         });
       });
     });

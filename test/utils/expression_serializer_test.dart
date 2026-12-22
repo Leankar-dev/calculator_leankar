@@ -58,6 +58,22 @@ void main() {
       );
     });
 
+    test(
+      'envolve número negativo em parênteses, sem alterar o sinal unário',
+      () {
+        expect(
+          ExpressionSerializer.serialize([_number('-3'), _operator('+')], '-2'),
+          '(-3) + (-2)',
+        );
+        expect(
+          ExpressionSerializer.serialize(const [
+            ExpressionToken(type: TokenType.unaryMinus, value: '-'),
+          ], '3'),
+          '-3',
+        );
+      },
+    );
+
     test('não insere multiplicação entre função e seu parêntese', () {
       expect(
         ExpressionSerializer.serialize([_function('sin'), _openParen], '30'),

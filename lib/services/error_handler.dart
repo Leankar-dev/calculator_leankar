@@ -2,12 +2,13 @@ import 'package:calculator_05122025/services/logger_service.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:calculator_05122025/utils/enums/error_type.dart';
 import 'package:calculator_05122025/utils/number_formatter.dart';
+import 'package:calculator_05122025/utils/numeric_input_policy.dart';
 import 'package:calculator_05122025/utils/result.dart';
 
 const String _calculationLogTag = 'Calculation';
 
 class ErrorHandler {
-  static const int _maxInputDigits = 15;
+  static const NumericInputPolicy _inputPolicy = NumericInputPolicy();
 
   final LoggerService _logger;
 
@@ -102,13 +103,14 @@ class ErrorHandler {
       }
     }
 
-    final wouldBe = currentDisplay + newDigit;
-    final digitCount = wouldBe
-        .replaceAll(decimalSeparator, '')
-        .replaceAll(AppStrings.subtractionSymbol, '')
-        .length;
-    if (digitCount > _maxInputDigits) {
-      _logger.debug('Número muito longo: $wouldBe', tag: 'Input');
+    if (!_inputPolicy.accepts(
+      currentInput: currentDisplay,
+      character: newDigit,
+    )) {
+      _logger.debug(
+        'Número muito longo: $currentDisplay$newDigit',
+        tag: 'Input',
+      );
       return false;
     }
 

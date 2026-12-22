@@ -483,6 +483,31 @@ void main() {
     });
 
     group('Operandos não finitos', () {
+      test(
+        'permutação enorme lança overflow sem percorrer todos os fatores',
+        () {
+          final stopwatch = Stopwatch()..start();
+
+          expect(
+            () => evaluator.evaluate(
+              [_number('100000000'), _number('100000000'), _op('P')],
+              AngleMode.deg,
+            ),
+            throwsA(_hasErrorType(ScientificErrorType.overflow)),
+          );
+          expect(stopwatch.elapsedMilliseconds, lessThan(200));
+        },
+      );
+
+      test('permutação com n grande e r pequeno continua exata', () {
+        final result = evaluator.evaluate(
+          [_number('1000'), _number('2'), _op('P')],
+          AngleMode.deg,
+        );
+
+        expect(result, 999000);
+      });
+
       test('permutação com operando infinito lança domainError', () {
         expect(
           () => evaluator.evaluate(

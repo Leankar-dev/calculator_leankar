@@ -26,6 +26,11 @@ extension ExpressionTokenExtension on ExpressionToken {
 extension ExpressionTokenListExtension on List<ExpressionToken> {
   bool get expectsOperand => isEmpty || last.expectsOperandAfter;
 
+  bool get isPlainNumber =>
+      isNotEmpty &&
+      last.type == TokenType.number &&
+      take(length - 1).every((token) => token.type == TokenType.unaryMinus);
+
   int get unclosedParenCount {
     var openCount = 0;
     for (final token in this) {

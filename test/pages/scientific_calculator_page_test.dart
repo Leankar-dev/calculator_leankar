@@ -128,6 +128,38 @@ void main() {
       expect(findInDisplay('7'), findsOneWidget);
     });
 
+    testWidgets('prévia vazia não altera o tamanho do visor', (tester) async {
+      await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
+
+      await tapButton(tester, '5');
+      await tapButton(tester, '÷');
+      final resultFinder = find.descendant(
+        of: find.byType(CalculatorDisplayWidget),
+        matching: find.byType(FittedBox),
+      );
+      final expressionTop = tester.getTopLeft(resultFinder.first).dy;
+      final resultHeight = tester.getSize(resultFinder.last).height;
+      await tapButton(tester, '0');
+      await tester.pumpAndSettle();
+
+      expect(findInDisplay(''), findsOneWidget);
+      expect(tester.getTopLeft(resultFinder.first).dy, expressionTop);
+      expect(tester.getSize(resultFinder.last).height, resultHeight);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('teclado físico: % calcula a porcentagem', (tester) async {
+      await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit7);
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit5, character: '%');
+      await tester.pump();
+
+      expect(findInDisplay('0,07'), findsOneWidget);
+    });
+
     testWidgets('teclado físico: Escape limpa a expressão', (tester) async {
       await tester.pumpWidget(createTestWidget());
       await tester.pump();

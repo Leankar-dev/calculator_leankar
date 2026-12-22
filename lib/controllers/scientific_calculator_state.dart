@@ -7,6 +7,7 @@ class ScientificCalculatorState {
   final List<ExpressionToken> tokens;
   final String currentInput;
   final String resultDisplay;
+  final double? previewValue;
   final AngleMode angleMode;
   final bool isShiftActive;
   final bool isShiftLocked;
@@ -21,6 +22,7 @@ class ScientificCalculatorState {
     required this.tokens,
     required this.currentInput,
     required this.resultDisplay,
+    this.previewValue,
     required this.angleMode,
     required this.isShiftActive,
     required this.isShiftLocked,
@@ -51,6 +53,8 @@ class ScientificCalculatorState {
     List<ExpressionToken>? tokens,
     String? currentInput,
     String? resultDisplay,
+    double? previewValue,
+    bool clearPreviewValue = false,
     AngleMode? angleMode,
     bool? isShiftActive,
     bool? isShiftLocked,
@@ -66,6 +70,9 @@ class ScientificCalculatorState {
       tokens: tokens ?? this.tokens,
       currentInput: currentInput ?? this.currentInput,
       resultDisplay: resultDisplay ?? this.resultDisplay,
+      previewValue: clearPreviewValue
+          ? null
+          : (previewValue ?? this.previewValue),
       angleMode: angleMode ?? this.angleMode,
       isShiftActive: isShiftActive ?? this.isShiftActive,
       isShiftLocked: isShiftLocked ?? this.isShiftLocked,

@@ -221,6 +221,11 @@ class RpnEvaluatorService {
     double result = 1;
     for (var i = 0; i < roundedR; i++) {
       result *= (roundedN - i);
+      if (result.isInfinite) {
+        throw const ScientificCalculationException(
+          ScientificErrorType.overflow,
+        );
+      }
     }
     return result;
   }

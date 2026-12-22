@@ -21,7 +21,11 @@ class ExpressionSerializer {
         if (previous != null && previous.closesValue && token.opensValue) {
           buffer.write(_implicitMultiplication);
         }
-        buffer.write(token.value);
+        buffer.write(
+          token.type == TokenType.number
+              ? _wrapIfNegative(token.value)
+              : token.value,
+        );
       }
       previous = token;
     }
@@ -30,10 +34,18 @@ class ExpressionSerializer {
       if (previous != null && previous.closesValue) {
         buffer.write(_implicitMultiplication);
       }
-      buffer.write(currentInput);
+      buffer.write(
+        previous == null ? currentInput : _wrapIfNegative(currentInput),
+      );
     }
 
     return buffer.toString().trim();
+  }
+
+  static String _wrapIfNegative(String number) {
+    if (!number.startsWith(AppStrings.subtractionSymbol)) return number;
+    return '${AppScientificStrings.openParen}$number'
+        '${AppScientificStrings.closeParen}';
   }
 
   static String serializeWithClosedParens(

@@ -159,6 +159,8 @@ class _ScientificCalculatorPageState extends State<ScientificCalculatorPage>
         _controller.closeParen();
       case AppScientificLexemes.factorial:
         _controller.appendFunction(ScientificFunctionType.factorial);
+      case AppStrings.percentSymbol:
+        _controller.calculatePercentage();
       case AppScientificLexemes.power:
         _controller.setBinaryOperator(ScientificFunctionType.power.lexeme);
     }

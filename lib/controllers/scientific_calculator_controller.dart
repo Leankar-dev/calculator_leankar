@@ -17,6 +17,7 @@ import 'package:calculator_05122025/utils/expression_serializer.dart';
 import 'package:calculator_05122025/utils/extensions/calculation_history_list_extension.dart';
 import 'package:calculator_05122025/utils/extensions/expression_token_extension.dart';
 import 'package:calculator_05122025/utils/number_formatter.dart';
+import 'package:calculator_05122025/utils/numeric_input_policy.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -24,8 +25,13 @@ class ScientificCalculatorController extends ChangeNotifier {
   final ExpressionEvaluatorService _evaluator;
   final LoggerService _logger;
   final StorageService _storageService;
+  final NumericInputPolicy _inputPolicy;
 
   static const String _logTag = 'ScientificCalculatorController';
+
+  static final RegExp _completeNumberPattern = RegExp(
+    r'^-?\d+(,\d*)?([eE][+-]?\d+)?$',
+  );
 
   ScientificCalculatorState _state = ScientificCalculatorState.initial();
 
@@ -33,9 +39,11 @@ class ScientificCalculatorController extends ChangeNotifier {
     ExpressionEvaluatorService? evaluator,
     LoggerService? logger,
     StorageService? storageService,
+    NumericInputPolicy? inputPolicy,
   }) : _evaluator = evaluator ?? ExpressionEvaluatorService(),
        _logger = logger ?? LoggerService.instance,
-       _storageService = storageService ?? StorageService();
+       _storageService = storageService ?? StorageService(),
+       _inputPolicy = inputPolicy ?? const NumericInputPolicy();
 
   ScientificCalculatorState get state => _state;
 
@@ -61,6 +69,9 @@ class ScientificCalculatorController extends ChangeNotifier {
   void appendNumber(String digit) {
     _resetExpressionIfInError();
     final base = _state.shouldResetCurrentInput ? '' : _state.currentInput;
+    if (!_inputPolicy.accepts(currentInput: base, character: digit)) {
+      return;
+    }
     _state = _state.copyWith(
       currentInput: base + digit,
       shouldResetCurrentInput: false,
@@ -121,13 +132,15 @@ class ScientificCalculatorController extends ChangeNotifier {
 
   void closeParen() {
     _resetExpressionIfInError();
-    _commitPendingOperand();
-    _appendToken(
-      const ExpressionToken(
-        type: TokenType.closeParen,
-        value: AppScientificStrings.closeParen,
-      ),
-    );
+    if (_state.tokens.unclosedParenCount > 0) {
+      _commitPendingOperand();
+      _appendToken(
+        const ExpressionToken(
+          type: TokenType.closeParen,
+          value: AppScientificStrings.closeParen,
+        ),
+      );
+    }
     _notifyWithPreview();
   }
 
@@ -165,13 +178,8 @@ class ScientificCalculatorController extends ChangeNotifier {
   void setBinaryOperator(String operator) {
     _resetExpressionIfInError();
 
-    if (operator == AppStrings.subtractionSymbol && _expectsNewOperand()) {
-      _appendToken(
-        const ExpressionToken(
-          type: TokenType.unaryMinus,
-          value: AppStrings.subtractionSymbol,
-        ),
-      );
+    if (_expectsNewOperand()) {
+      _applyOperatorWithoutOperand(operator);
     } else {
       _commitPendingOperand();
       _appendToken(
@@ -185,6 +193,30 @@ class ScientificCalculatorController extends ChangeNotifier {
     }
 
     _notifyWithPreview();
+  }
+
+  void _applyOperatorWithoutOperand(String operator) {
+    if (operator == AppStrings.subtractionSymbol) {
+      _appendToken(
+        const ExpressionToken(
+          type: TokenType.unaryMinus,
+          value: AppStrings.subtractionSymbol,
+        ),
+      );
+      return;
+    }
+
+    final tokens = _state.tokens;
+    if (tokens.isEmpty || tokens.last.type != TokenType.binaryOperator) {
+      return;
+    }
+
+    _state = _state.copyWith(
+      tokens: [
+        ...tokens.take(tokens.length - 1),
+        ExpressionToken(type: TokenType.binaryOperator, value: operator),
+      ],
+    );
   }
 
   Future<void> calculateResult() async {
@@ -203,6 +235,7 @@ class ScientificCalculatorController extends ChangeNotifier {
       _state.currentInput,
     );
 
+    final isCalculation = !_state.tokens.isPlainNumber;
     var shouldPersistHistory = false;
 
     try {
@@ -212,26 +245,30 @@ class ScientificCalculatorController extends ChangeNotifier {
         tokens: const [],
         currentInput: NumberFormatter.toCanonicalString(result),
         resultDisplay: formatted,
+        previewValue: result,
         shouldResetCurrentInput: true,
-        history: _state.history.withEntryAtFront(
-          CalculationHistory(
-            expression: expression,
-            result: formatted,
-            timestamp: DateTime.now().toUtc(),
-          ),
-        ),
+        history: isCalculation
+            ? _state.history.withEntryAtFront(
+                CalculationHistory(
+                  expression: expression,
+                  result: formatted,
+                  timestamp: DateTime.now().toUtc(),
+                ),
+              )
+            : _state.history,
       );
       _logger.debug(
         'Cálculo científico: $expression = $formatted',
         tag: _logTag,
       );
-      shouldPersistHistory = true;
+      shouldPersistHistory = isCalculation;
     } on ScientificCalculationException catch (e) {
       _state = _state.copyWith(
         hasError: true,
         errorType: e.errorType,
         currentInput: '',
         resultDisplay: AppStrings.initialDisplayValue,
+        clearPreviewValue: true,
         shouldResetCurrentInput: false,
       );
       _logger.warning(
@@ -282,7 +319,7 @@ class ScientificCalculatorController extends ChangeNotifier {
         _state.currentInput.length - 1,
       );
       _state = _state.copyWith(
-        currentInput: trimmed,
+        currentInput: _completeNumberPattern.hasMatch(trimmed) ? trimmed : '',
         shouldResetCurrentInput: false,
       );
       _notifyWithPreview();
@@ -313,7 +350,7 @@ class ScientificCalculatorController extends ChangeNotifier {
   }
 
   void memoryAdd() {
-    final value = _lastValidPreviewValue();
+    final value = _state.previewValue;
     if (value == null) {
       return;
     }
@@ -325,7 +362,7 @@ class ScientificCalculatorController extends ChangeNotifier {
   }
 
   void memorySubtract() {
-    final value = _lastValidPreviewValue();
+    final value = _state.previewValue;
     if (value == null) {
       return;
     }
@@ -357,8 +394,8 @@ class ScientificCalculatorController extends ChangeNotifier {
   }
 
   Future<bool> copyToClipboard() async {
-    if (_state.hasError) {
-      _logger.debug('Tentativa de copiar em estado de erro', tag: _logTag);
+    if (_state.hasError || _state.resultDisplay.isEmpty) {
+      _logger.debug('Tentativa de copiar sem um resultado', tag: _logTag);
       return false;
     }
     try {
@@ -429,6 +466,8 @@ class ScientificCalculatorController extends ChangeNotifier {
           ? NumberFormatter.toCanonicalString(parsed)
           : item.result,
       resultDisplay: item.result,
+      previewValue: parsed,
+      clearPreviewValue: parsed == null,
       hasError: false,
       clearErrorType: true,
       shouldResetCurrentInput: true,
@@ -529,7 +568,10 @@ class ScientificCalculatorController extends ChangeNotifier {
   void _applyPreview() {
     if (_state.tokens.isEmpty && _state.currentInput.isEmpty) {
       if (_state.resultDisplay != AppStrings.initialDisplayValue) {
-        _state = _state.copyWith(resultDisplay: AppStrings.initialDisplayValue);
+        _state = _state.copyWith(
+          resultDisplay: AppStrings.initialDisplayValue,
+          clearPreviewValue: true,
+        );
       }
       return;
     }
@@ -538,9 +580,11 @@ class ScientificCalculatorController extends ChangeNotifier {
     }
 
     final value = _tryEvaluateCurrentExpression();
-    if (value != null) {
-      _state = _state.copyWith(resultDisplay: NumberFormatter.format(value));
-    }
+    _state = _state.copyWith(
+      resultDisplay: value == null ? '' : NumberFormatter.format(value),
+      previewValue: value,
+      clearPreviewValue: value == null,
+    );
   }
 
   double? _tryEvaluateCurrentExpression() {
@@ -621,20 +665,10 @@ class ScientificCalculatorController extends ChangeNotifier {
       tokens: const [],
       currentInput: '',
       resultDisplay: AppStrings.initialDisplayValue,
+      clearPreviewValue: true,
       hasError: false,
       clearErrorType: true,
       shouldResetCurrentInput: false,
     );
-  }
-
-  double? _lastValidPreviewValue() {
-    if (_state.hasError) {
-      return null;
-    }
-    if (_state.tokens.isEmpty && _state.currentInput.isEmpty) {
-      return null;
-    }
-    return _tryEvaluateCurrentExpression() ??
-        NumberFormatter.parse(_state.resultDisplay);
   }
 }
