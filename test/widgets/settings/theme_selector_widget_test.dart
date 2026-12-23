@@ -1,8 +1,8 @@
 import 'package:calculator_05122025/controllers/settings_controller.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/widgets/settings/theme_selector_widget.dart';
-import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/l10n_test_app.dart';

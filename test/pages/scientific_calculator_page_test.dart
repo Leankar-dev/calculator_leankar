@@ -2,9 +2,9 @@ import 'package:calculator_05122025/pages/scientific_calculator_page.dart';
 import 'package:calculator_05122025/widgets/calculator_display_widget.dart';
 import 'package:calculator_05122025/widgets/history_bottom_sheet.dart';
 import 'package:calculator_05122025/widgets/scientific/scientific_keypad_widget.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../helpers/l10n_test_app.dart';
 

@@ -103,7 +103,10 @@ void main() {
     });
 
     test('aceita métodos auxiliares em test', () {
-      expect(rulesFor('  Widget buildTestWidget() {}', path: testPath), []);
+      expect(
+        rulesFor('  Widget buildTestWidget() {}', path: testPath),
+        isEmpty,
+      );
     });
   });
 

@@ -103,7 +103,7 @@ class _CalculatorPageState extends State<CalculatorPage>
 
   void _navigateToImc() {
     Navigator.of(context).push(
-      MaterialPageRoute(
+      MaterialPageRoute<void>(
         builder: (_) => const ImcCalculatorPage(),
       ),
     );
@@ -111,7 +111,7 @@ class _CalculatorPageState extends State<CalculatorPage>
 
   void _navigateToScientific() {
     Navigator.of(context).push(
-      MaterialPageRoute(
+      MaterialPageRoute<void>(
         builder: (_) => const ScientificCalculatorPage(),
       ),
     );
@@ -119,7 +119,7 @@ class _CalculatorPageState extends State<CalculatorPage>
 
   void _navigateToSettings() {
     Navigator.of(context).push(
-      MaterialPageRoute(
+      MaterialPageRoute<void>(
         builder: (_) => SettingsPage(controller: SettingsController.instance),
       ),
     );

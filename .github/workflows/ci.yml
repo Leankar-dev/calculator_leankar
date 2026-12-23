@@ -35,5 +35,8 @@ jobs:
       - name: Análise estática
         run: flutter analyze
 
-      - name: Testes
-        run: flutter test
+      - name: Testes com cobertura
+        run: flutter test --coverage
+
+      - name: Cobertura mínima
+        run: dart run tool/check_coverage.dart 90

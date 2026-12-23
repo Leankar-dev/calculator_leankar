@@ -4,8 +4,8 @@ import 'package:calculator_05122025/pages/settings_page.dart';
 import 'package:calculator_05122025/widgets/settings/app_info_card_widget.dart';
 import 'package:calculator_05122025/widgets/settings/language_selector_widget.dart';
 import 'package:calculator_05122025/widgets/settings/theme_selector_widget.dart';
-import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

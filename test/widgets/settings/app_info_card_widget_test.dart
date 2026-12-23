@@ -1,6 +1,6 @@
 import 'package:calculator_05122025/widgets/settings/app_info_card_widget.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../helpers/l10n_test_app.dart';

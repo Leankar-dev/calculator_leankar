@@ -1,7 +1,7 @@
 import 'package:calculator_05122025/models/calculation_history.dart';
 import 'package:calculator_05122025/widgets/history_item_widget.dart';
-import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:intl/intl.dart';
 
 void main() {
@@ -39,7 +39,7 @@ void main() {
             child: ElevatedButton(
               onPressed: () => Navigator.push(
                 ctx,
-                MaterialPageRoute(
+                MaterialPageRoute<void>(
                   builder: (_) => Scaffold(
                     body: HistoryItemWidget(item: item, onItemTap: onItemTap),
                   ),

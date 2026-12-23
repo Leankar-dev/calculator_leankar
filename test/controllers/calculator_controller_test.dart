@@ -628,9 +628,7 @@ void main() {
         controller.appendNumber('5');
         controller.setOperationType(OperationsType.addition);
         controller.appendNumber('3');
-        controller.calculateResult();
-
-        await Future.delayed(const Duration(milliseconds: 100));
+        await controller.calculateResult();
 
         expect(controller.history, hasLength(1));
         expect(controller.history.first.expression, '5 + 3');
@@ -641,9 +639,7 @@ void main() {
         controller.appendNumber('2');
         controller.setOperationType(OperationsType.multiplication);
         controller.appendNumber('3');
-        controller.calculateResult();
-
-        await Future.delayed(const Duration(milliseconds: 100));
+        await controller.calculateResult();
         expect(controller.history, hasLength(1));
 
         await controller.clearHistory();
@@ -655,9 +651,7 @@ void main() {
         controller.appendNumber('0');
         controller.setOperationType(OperationsType.addition);
         controller.appendNumber('5');
-        controller.calculateResult();
-
-        await Future.delayed(const Duration(milliseconds: 100));
+        await controller.calculateResult();
         expect(controller.history, hasLength(1));
 
         controller.clearDisplay();
@@ -728,9 +722,7 @@ void main() {
         controller.appendNumber('5');
         controller.setOperationType(OperationsType.division);
         controller.appendNumber('0');
-        controller.calculateResult();
-
-        await Future.delayed(const Duration(milliseconds: 100));
+        await controller.calculateResult();
 
         expect(controller.history, isEmpty);
       });
@@ -914,7 +906,7 @@ void main() {
         controller.appendNumber('5');
         controller.setOperationType(OperationsType.division);
         controller.appendNumber('0');
-        controller.calculateResult();
+        await controller.calculateResult();
         expect(controller.hasError, isTrue);
 
         final success = await controller.copyToClipboard();
