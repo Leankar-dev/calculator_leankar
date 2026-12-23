@@ -1,6 +1,6 @@
-import 'package:calculator_05122025/services/expression_evaluator_service.dart';
-import 'package:calculator_05122025/utils/enums/angle_mode.dart';
-import 'package:calculator_05122025/utils/exceptions/scientific_calculation_exception.dart';
+import 'package:calculator_05122025/domain/enums/angle_mode.dart';
+import 'package:calculator_05122025/domain/exceptions/scientific_calculation_exception.dart';
+import 'package:calculator_05122025/domain/services/expression_evaluator_service.dart';
 
 class MockExpressionEvaluatorService extends ExpressionEvaluatorService {
   double? resultToReturn;

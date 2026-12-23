@@ -1,8 +1,12 @@
-import 'package:calculator_05122025/services/error_handler.dart';
-import 'package:calculator_05122025/utils/enums/error_type.dart';
-import 'package:calculator_05122025/utils/result.dart';
+import 'package:calculator_05122025/domain/enums/error_type.dart';
+import 'package:calculator_05122025/domain/result.dart';
+import 'package:calculator_05122025/domain/services/error_handler.dart';
+
+import 'mock_app_logger.dart';
 
 class MockErrorHandler extends ErrorHandler {
+  MockErrorHandler() : super(logger: MockAppLogger());
+
   @override
   Result<double> validateCalculationResult(double value) {
     if (value.isNaN) return Result.failure(ErrorType.notANumber);

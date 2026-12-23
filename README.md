@@ -120,18 +120,15 @@ flutter build appbundle
 
 ### Arquitetura
 
-O app segue um padrão de controllers (`ChangeNotifier`) + páginas + widgets, com dependências injetadas via construtor (fallback para singleton `.instance`), sem framework de DI:
+O app segue Clean Architecture + MVVM com `ChangeNotifier`. As dependências são criadas uma única vez em `lib/app/` e entregues às telas pelo `AppScope`, sem framework de DI:
 
 | Pasta em `lib/` | Conteúdo |
 |---|---|
-| `app/` | Inicialização, widget raiz e temas |
-| `controllers/` | Lógica das telas, com estado imutável |
-| `data/` | Codificação e carregamento do histórico |
-| `models/` | Modelos imutáveis |
-| `pages/` | Telas: splash, calculadora, científica, IMC e configurações |
-| `services/` | Cálculo de expressões, armazenamento, logs e anúncios |
-| `widgets/` | Componentes, separados por tela |
-| `utils/` | Constantes, enums, extensões, mixins e formatação |
+| `app/` | Inicialização, criação das dependências e widget raiz |
+| `domain/` | Regras de negócio em Dart puro: entidades, motor de cálculo e contratos |
+| `data/` | Implementações dos contratos: armazenamento, área de transferência, anúncios e logs |
+| `presentation/` | Uma pasta por tela, com ViewModel, estado imutável, página e widgets; o que é comum fica em `shared/` |
+| `utils/` | Constantes de texto e variáveis de ambiente |
 | `l10n/` | Traduções (`.arb`) e código gerado |
 
 Mais detalhes em [docs/structure.md](docs/structure.md).
@@ -264,18 +261,15 @@ flutter build appbundle
 
 ### Architecture
 
-The app follows a controller (`ChangeNotifier`) + pages + widgets pattern, with dependencies injected via constructor (falling back to a `.instance` singleton) and no DI framework:
+The app follows Clean Architecture + MVVM with `ChangeNotifier`. Dependencies are created once in `lib/app/` and handed to the screens by `AppScope`, with no DI framework:
 
 | Folder in `lib/` | Contents |
 |---|---|
-| `app/` | Startup, root widget and themes |
-| `controllers/` | Screen logic, with immutable state |
-| `data/` | History encoding and loading |
-| `models/` | Immutable models |
-| `pages/` | Screens: splash, calculator, scientific, BMI and settings |
-| `services/` | Expression evaluation, storage, logs and ads |
-| `widgets/` | Components, grouped by screen |
-| `utils/` | Constants, enums, extensions, mixins and formatting |
+| `app/` | Startup, dependency creation and root widget |
+| `domain/` | Business rules in pure Dart: entities, calculation engine and contracts |
+| `data/` | Contract implementations: storage, clipboard, ads and logs |
+| `presentation/` | One folder per screen, with ViewModel, immutable state, page and widgets; shared parts live in `shared/` |
+| `utils/` | Text constants and environment variables |
 | `l10n/` | Translations (`.arb`) and generated code |
 
 More details in [docs/structure.md](docs/structure.md) (in Portuguese).
@@ -408,18 +402,15 @@ flutter build appbundle
 
 ### Arquitectura
 
-La app sigue un patrón de controllers (`ChangeNotifier`) + páginas + widgets, con dependencias inyectadas vía constructor (con fallback a singleton `.instance`), sin framework de DI:
+La app sigue Clean Architecture + MVVM con `ChangeNotifier`. Las dependencias se crean una sola vez en `lib/app/` y llegan a las pantallas mediante `AppScope`, sin framework de DI:
 
 | Carpeta en `lib/` | Contenido |
 |---|---|
-| `app/` | Inicialización, widget raíz y temas |
-| `controllers/` | Lógica de las pantallas, con estado inmutable |
-| `data/` | Codificación y carga del historial |
-| `models/` | Modelos inmutables |
-| `pages/` | Pantallas: splash, calculadora, científica, IMC y configuración |
-| `services/` | Cálculo de expresiones, almacenamiento, logs y anuncios |
-| `widgets/` | Componentes, separados por pantalla |
-| `utils/` | Constantes, enums, extensiones, mixins y formato |
+| `app/` | Inicialización, creación de las dependencias y widget raíz |
+| `domain/` | Reglas de negocio en Dart puro: entidades, motor de cálculo y contratos |
+| `data/` | Implementaciones de los contratos: almacenamiento, portapapeles, anuncios y logs |
+| `presentation/` | Una carpeta por pantalla, con ViewModel, estado inmutable, página y widgets; lo común está en `shared/` |
+| `utils/` | Constantes de texto y variables de entorno |
 | `l10n/` | Traducciones (`.arb`) y código generado |
 
 Más detalles en [docs/structure.md](docs/structure.md) (en portugués).

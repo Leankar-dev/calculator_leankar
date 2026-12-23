@@ -1,10 +1,10 @@
 import 'dart:ui';
 
 import 'package:calculator_05122025/app/app_calculator.dart';
-import 'package:calculator_05122025/controllers/ad_consent_controller.dart';
-import 'package:calculator_05122025/controllers/settings_controller.dart';
-import 'package:calculator_05122025/services/logger_service.dart';
-import 'package:calculator_05122025/widgets/orientation_scope_widget.dart';
+import 'package:calculator_05122025/app/app_composition.dart';
+import 'package:calculator_05122025/app/app_dependencies.dart';
+import 'package:calculator_05122025/domain/gateways/app_logger.dart';
+import 'package:calculator_05122025/presentation/shared/widgets/orientation_scope_widget.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
@@ -14,19 +14,23 @@ Future<void> bootstrap() async {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
-  _registerGlobalErrorHandlers();
+  final dependencies = AppComposition.create();
+  _registerGlobalErrorHandlers(dependencies.logger);
   NeumorphicShadowRendering.useClipPath = false;
 
-  await _loadPersistedState();
+  await _loadPersistedState(dependencies);
 
   runApp(
-    const OrientationScopeWidget(
-      child: AppCalculator(onSplashReady: FlutterNativeSplash.remove),
+    OrientationScopeWidget(
+      child: AppCalculator(
+        dependencies: dependencies,
+        onSplashReady: FlutterNativeSplash.remove,
+      ),
     ),
   );
 }
 
-void _registerGlobalErrorHandlers() {
+void _registerGlobalErrorHandlers(AppLogger logger) {
   FlutterError.onError = (details) {
     logger.error(
       'Erro do framework',
@@ -48,13 +52,13 @@ void _registerGlobalErrorHandlers() {
   };
 }
 
-Future<void> _loadPersistedState() async {
+Future<void> _loadPersistedState(AppDependencies dependencies) async {
   try {
-    await SettingsController.instance.loadSettings(
+    await dependencies.settings.loadSettings(
       deviceLocale: PlatformDispatcher.instance.locale,
     );
   } catch (e, stackTrace) {
-    logger.error(
+    dependencies.logger.error(
       'Falha ao carregar configurações, usando padrões',
       tag: _bootstrapLogTag,
       error: e,
@@ -63,9 +67,9 @@ Future<void> _loadPersistedState() async {
   }
 
   try {
-    await AdConsentController.instance.loadPersistedConsent();
+    await dependencies.adConsent.loadPersistedConsent();
   } catch (e, stackTrace) {
-    logger.error(
+    dependencies.logger.error(
       'Falha ao carregar consentimento, anúncios desativados',
       tag: _bootstrapLogTag,
       error: e,

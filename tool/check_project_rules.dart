@@ -3,7 +3,8 @@ import 'dart:io';
 enum ProjectRule {
   comment('comentário proibido'),
   dotShorthand('dot shorthand proibido'),
-  widgetFunction('função que retorna Widget (use uma classe)');
+  widgetFunction('função que retorna Widget (use uma classe)'),
+  layerImport('importação proibida para esta camada');
 
   const ProjectRule(this.description);
 
@@ -25,6 +26,35 @@ final class RuleViolation {
   String toString() => '$path:$line  ${rule.description}';
 }
 
+final class ArchitectureLayer {
+  const ArchitectureLayer({
+    required this.root,
+    required this.allowedPaths,
+    this.isPureDart = false,
+  });
+
+  static const String _projectPackage = 'package:calculator_05122025/';
+  static const Set<String> _platformLibraries = {'dart:ui', 'dart:io'};
+
+  final String root;
+  final List<String> allowedPaths;
+  final bool isPureDart;
+
+  bool contains(String path) => path.startsWith(root);
+
+  bool allows({required String importTarget, required String importerPath}) {
+    final importer = importerPath.replaceFirst('lib/', _projectPackage);
+    final target = Uri.parse(importer).resolve(importTarget).toString();
+
+    if (target.startsWith(_projectPackage)) {
+      final projectPath = target.substring(_projectPackage.length);
+      return allowedPaths.any(projectPath.startsWith);
+    }
+    if (!isPureDart) return true;
+    return target.startsWith('dart:') && !_platformLibraries.contains(target);
+  }
+}
+
 final class ProjectRuleChecker {
   const ProjectRuleChecker();
 
@@ -33,6 +63,33 @@ final class ProjectRuleChecker {
       'lib/l10n/app_localizations';
   static const List<String> _generatedSuffixes = ['.g.dart', '.freezed.dart'];
 
+  static const List<ArchitectureLayer> _layers = [
+    ArchitectureLayer(root: 'lib/utils/', allowedPaths: ['utils/']),
+    ArchitectureLayer(
+      root: 'lib/domain/',
+      allowedPaths: ['domain/', 'utils/constants/'],
+      isPureDart: true,
+    ),
+    ArchitectureLayer(
+      root: 'lib/data/',
+      allowedPaths: ['data/', 'domain/', 'utils/'],
+    ),
+    ArchitectureLayer(
+      root: 'lib/presentation/',
+      allowedPaths: [
+        'presentation/',
+        'domain/',
+        'utils/constants/',
+        'l10n/',
+        'app/app_scope.dart',
+      ],
+    ),
+  ];
+
+  static final RegExp _importDirective = RegExp(
+    r'''^[ \t]*(?:import|export)[ \t]+['"]([^'"]+)['"]''',
+    multiLine: true,
+  );
   static final RegExp _stringLiteral = RegExp(
     r"'''[\s\S]*?'''"
     r'|"""[\s\S]*?"""'
@@ -83,6 +140,10 @@ final class ProjectRuleChecker {
       if (path.startsWith(_productionRoot))
         for (final match in _widgetFunction.allMatches(codeWithoutComments))
           violationAt(match.start, ProjectRule.widgetFunction),
+      for (final layer in _layers.where((layer) => layer.contains(path)))
+        for (final match in _importDirective.allMatches(source))
+          if (!layer.allows(importTarget: match[1]!, importerPath: path))
+            violationAt(match.start, ProjectRule.layerImport),
     ];
   }
 

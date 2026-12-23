@@ -1,24 +1,23 @@
 import 'package:calculator_05122025/app/app_calculator.dart';
-import 'package:calculator_05122025/controllers/settings_controller.dart';
-import 'package:calculator_05122025/pages/calculator_page.dart';
-import 'package:calculator_05122025/pages/splash_page.dart';
-import 'package:calculator_05122025/utils/constants/app_splash_timeline.dart';
-import 'package:calculator_05122025/utils/constants/app_strings.dart';
+import 'package:calculator_05122025/app/app_dependencies.dart';
+import 'package:calculator_05122025/presentation/calculator/calculator_page.dart';
+import 'package:calculator_05122025/presentation/splash/app_splash_timeline.dart';
+import 'package:calculator_05122025/presentation/splash/splash_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
+import '../helpers/app_dependencies_factory.dart';
+import '../mocks/mock_ad_consent_repository.dart';
 
 void main() {
   const beforeStart = Duration(milliseconds: 200);
 
-  setUp(() {
-    SharedPreferences.setMockInitialValues({
-      AppStrings.prefAdConsentKey: false,
-    });
-  });
+  late AppDependencies dependencies;
 
-  tearDown(() async {
-    await SettingsController.instance.setThemeMode(ThemeMode.system);
+  setUp(() {
+    dependencies = buildTestDependencies(
+      adConsentRepository: MockAdConsentRepository(savedChoice: false),
+    );
   });
 
   Future<void> pumpThroughSplash(WidgetTester tester) async {
@@ -29,7 +28,7 @@ void main() {
 
   group('AppCalculator', () {
     testWidgets('abre a SplashPage como tela inicial', (tester) async {
-      await tester.pumpWidget(const AppCalculator());
+      await tester.pumpWidget(AppCalculator(dependencies: dependencies));
 
       expect(find.byType(SplashPage), findsOneWidget);
       expect(find.byType(CalculatorPage), findsNothing);
@@ -38,7 +37,7 @@ void main() {
     });
 
     testWidgets('depois da splash exibe a CalculatorPage', (tester) async {
-      await tester.pumpWidget(const AppCalculator());
+      await tester.pumpWidget(AppCalculator(dependencies: dependencies));
 
       await pumpThroughSplash(tester);
 
@@ -49,7 +48,9 @@ void main() {
     testWidgets('chama onSplashReady uma única vez', (tester) async {
       var calls = 0;
 
-      await tester.pumpWidget(AppCalculator(onSplashReady: () => calls++));
+      await tester.pumpWidget(
+        AppCalculator(dependencies: dependencies, onSplashReady: () => calls++),
+      );
       expect(calls, 1);
 
       await pumpThroughSplash(tester);
@@ -58,7 +59,7 @@ void main() {
     });
 
     testWidgets('funciona sem onSplashReady', (tester) async {
-      await tester.pumpWidget(const AppCalculator());
+      await tester.pumpWidget(AppCalculator(dependencies: dependencies));
 
       await pumpThroughSplash(tester);
 
@@ -68,10 +69,10 @@ void main() {
     testWidgets('mudar o tema depois da splash não traz a splash de volta', (
       tester,
     ) async {
-      await tester.pumpWidget(const AppCalculator());
+      await tester.pumpWidget(AppCalculator(dependencies: dependencies));
       await pumpThroughSplash(tester);
 
-      await SettingsController.instance.setThemeMode(ThemeMode.dark);
+      await dependencies.settings.setThemeMode(ThemeMode.dark);
       await tester.pumpAndSettle();
 
       expect(find.byType(SplashPage), findsNothing);
@@ -82,10 +83,12 @@ void main() {
       tester,
     ) async {
       var calls = 0;
-      await tester.pumpWidget(AppCalculator(onSplashReady: () => calls++));
+      await tester.pumpWidget(
+        AppCalculator(dependencies: dependencies, onSplashReady: () => calls++),
+      );
       await tester.pump(beforeStart);
 
-      await SettingsController.instance.setThemeMode(ThemeMode.dark);
+      await dependencies.settings.setThemeMode(ThemeMode.dark);
       await tester.pump(const Duration(milliseconds: 100));
 
       expect(find.byType(SplashPage), findsOneWidget);

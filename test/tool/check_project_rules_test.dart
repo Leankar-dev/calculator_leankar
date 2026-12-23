@@ -125,4 +125,83 @@ void main() {
 
     expect('$violation', '$libPath:2  comentário proibido');
   });
+
+  group('importações entre camadas', () {
+    const package = 'package:calculator_05122025';
+
+    List<ProjectRule> rulesFor(String path, String target) => checker
+        .check(path: path, source: "import '$target';\n")
+        .map((violation) => violation.rule)
+        .toList();
+
+    const forbidden = {
+      'lib/domain/entities/a.dart': [
+        '$package/data/codecs/b.dart',
+        '$package/presentation/imc/b.dart',
+        '$package/utils/env/app_env.dart',
+        'package:flutter/foundation.dart',
+        'package:material_ui/material_ui.dart',
+        'package:intl/intl.dart',
+        'dart:ui',
+        'dart:io',
+        '../../data/codecs/b.dart',
+      ],
+      'lib/data/repositories/a.dart': [
+        '$package/presentation/imc/b.dart',
+        '$package/app/app_scope.dart',
+      ],
+      'lib/presentation/imc/a.dart': [
+        '$package/data/logging/logger_service.dart',
+        '$package/app/app_composition.dart',
+        '$package/utils/env/app_env.dart',
+      ],
+      'lib/utils/constants/a.dart': ['$package/domain/result.dart'],
+    };
+    for (final MapEntry(key: path, value: targets) in forbidden.entries) {
+      for (final target in targets) {
+        test('$path não importa $target', () {
+          expect(rulesFor(path, target), [ProjectRule.layerImport]);
+        });
+      }
+    }
+
+    const allowed = {
+      'lib/domain/entities/a.dart': [
+        '$package/domain/result.dart',
+        '$package/utils/constants/app_strings.dart',
+        'dart:math',
+        '../enums/b.dart',
+      ],
+      'lib/data/repositories/a.dart': [
+        '$package/domain/result.dart',
+        'package:shared_preferences/shared_preferences.dart',
+      ],
+      'lib/presentation/imc/a.dart': [
+        '$package/domain/result.dart',
+        '$package/app/app_scope.dart',
+        'package:material_ui/material_ui.dart',
+      ],
+      'lib/app/a.dart': ['$package/data/logging/logger_service.dart'],
+      'test/domain/a_test.dart': ['package:flutter_test/flutter_test.dart'],
+    };
+    for (final MapEntry(key: path, value: targets) in allowed.entries) {
+      for (final target in targets) {
+        test('$path pode importar $target', () {
+          expect(rulesFor(path, target), isEmpty);
+        });
+      }
+    }
+
+    test('informa a linha e também confere export', () {
+      final violation = checker
+          .check(
+            path: 'lib/domain/a.dart',
+            source: "import 'dart:math';\nexport '$package/data/b.dart';\n",
+          )
+          .single;
+
+      expect(violation.line, 2);
+      expect(violation.rule, ProjectRule.layerImport);
+    });
+  });
 }
