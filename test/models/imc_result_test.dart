@@ -129,4 +129,70 @@ void main() {
       },
     );
   });
+
+  group('consistência entre classificação e faixa ideal', () {
+    test('peso dentro da faixa exibida é sempre classificado como normal', () {
+      for (var heightCm = 100; heightCm <= 230; heightCm++) {
+        for (var tenths = 300; tenths <= 1500; tenths++) {
+          final weightKg = tenths / 10;
+          final result = ImcResult.calculate(
+            weightKg: weightKg,
+            heightCm: heightCm.toDouble(),
+          );
+          final isInsideRange =
+              weightKg >= result.idealWeightMin &&
+              weightKg <= result.idealWeightMax;
+          final isNormal = result.classification == ImcClassification.normal;
+          final reason = 'altura $heightCm cm, peso $weightKg kg';
+
+          if (isInsideRange) expect(isNormal, isTrue, reason: reason);
+          expect(
+            result.idealWeightDifference == 0.0,
+            isNormal,
+            reason: reason,
+          );
+        }
+      }
+    });
+
+    test('a classificação corresponde sempre ao IMC exibido', () {
+      for (var heightCm = 100; heightCm <= 230; heightCm++) {
+        for (var tenths = 300; tenths <= 1500; tenths++) {
+          final result = ImcResult.calculate(
+            weightKg: tenths / 10,
+            heightCm: heightCm.toDouble(),
+          );
+          final displayedImc = double.parse(
+            result.formattedImc.replaceAll(',', '.'),
+          );
+          expect(
+            result.classification,
+            ImcClassification.fromImc(displayedImc),
+            reason: 'altura $heightCm cm, peso ${tenths / 10} kg',
+          );
+        }
+      }
+    });
+
+    test('76,5 kg a 175 cm exibe 25,0 e sobrepeso', () {
+      final result = ImcResult.calculate(weightKg: 76.5, heightCm: 175.0);
+
+      expect(result.formattedImc, '25,0');
+      expect(result.classification, ImcClassification.overweight);
+      expect(result.formattedIdealWeightDifference, '+0,3 kg');
+    });
+
+    test('a faixa exibida arredonda para dentro dos limites', () {
+      final result = ImcResult.calculate(weightKg: 70.0, heightCm: 175.0);
+
+      expect(result.formattedIdealWeightRange, '56,7 – 76,2 kg');
+    });
+
+    test('peso fora do normal nunca tem diferença zero', () {
+      final result = ImcResult.calculate(weightKg: 6.24, heightCm: 50.0);
+
+      expect(result.classification, ImcClassification.overweight);
+      expect(result.formattedIdealWeightDifference, '+0,1 kg');
+    });
+  });
 }

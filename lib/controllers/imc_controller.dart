@@ -1,6 +1,7 @@
 import 'package:calculator_05122025/models/imc_result.dart';
 import 'package:calculator_05122025/services/logger_service.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
+import 'package:calculator_05122025/utils/constants/imc_limits.dart';
 import 'package:calculator_05122025/utils/enums/imc_error_type.dart';
 import 'package:flutter/foundation.dart';
 
@@ -52,13 +53,13 @@ class ImcController extends ChangeNotifier {
       ),
     );
 
-    if (weight == null || !weight.isFinite || weight <= 0 || weight > 500) {
+    if (weight == null || !_isValidWeight(weight)) {
       _errorType = ImcErrorType.invalidWeight;
       notifyListeners();
       return;
     }
 
-    if (height == null || !height.isFinite || height < 50 || height > 250) {
+    if (height == null || !_isValidHeight(height)) {
       _errorType = ImcErrorType.invalidHeight;
       notifyListeners();
       return;
@@ -82,6 +83,12 @@ class ImcController extends ChangeNotifier {
 
     notifyListeners();
   }
+
+  bool _isValidWeight(double weightKg) =>
+      weightKg >= ImcLimits.minWeightKg && weightKg <= ImcLimits.maxWeightKg;
+
+  bool _isValidHeight(double heightCm) =>
+      heightCm >= ImcLimits.minHeightCm && heightCm <= ImcLimits.maxHeightCm;
 
   void reset() {
     _weightInput = '';

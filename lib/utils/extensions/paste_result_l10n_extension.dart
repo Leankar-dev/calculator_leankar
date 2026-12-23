@@ -10,6 +10,8 @@ extension PasteResultL10nExtension on PasteResult {
         return l10n.snackbarEmptyClipboard;
       case PasteResult.invalidFormat:
         return l10n.snackbarInvalidPaste;
+      case PasteResult.ambiguousFormat:
+        return l10n.snackbarAmbiguousPaste;
       case PasteResult.outOfRange:
         return l10n.snackbarOutOfRange;
     }

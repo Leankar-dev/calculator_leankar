@@ -118,6 +118,7 @@ void main() {
           expect(NumberFormatter.parse('0.123'), 0.123);
           expect(NumberFormatter.parse('-0.123'), -0.123);
           expect(NumberFormatter.parse('1234.567'), 1234.567);
+          expect(NumberFormatter.parse('.123'), 0.123);
         },
       );
 
@@ -129,6 +130,47 @@ void main() {
         expect(NumberFormatter.parse('NaN'), isNull);
         expect(NumberFormatter.parse('Infinity'), isNull);
         expect(NumberFormatter.parse('1e999'), isNull);
+      });
+    });
+
+    group('isAmbiguousDotSeparated', () {
+      test('ponto único com três dígitos após é ambíguo', () {
+        for (final text in [
+          '3.141',
+          '1.250',
+          '-1.250',
+          '+12.345',
+          ' 999.000 ',
+        ]) {
+          expect(
+            NumberFormatter.isAmbiguousDotSeparated(text),
+            isTrue,
+            reason: text,
+          );
+        }
+      });
+
+      test('formatos com uma única leitura não são ambíguos', () {
+        for (final text in [
+          '1.250,5',
+          '1250,5',
+          '0.123',
+          '-0.123',
+          '1234.567',
+          '1.234.567',
+          '3.14',
+          '3.1415',
+          '1.2e5',
+          '1250',
+          'abc.def',
+          '',
+        ]) {
+          expect(
+            NumberFormatter.isAmbiguousDotSeparated(text),
+            isFalse,
+            reason: text,
+          );
+        }
       });
     });
 

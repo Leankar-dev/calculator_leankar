@@ -18,7 +18,9 @@ class NumberFormatter {
 
   static const double _maxPlainIntegerMagnitude = 1e21;
 
-  static const int _thousandsGroupLength = 3;
+  static final RegExp _ambiguousDotPattern = RegExp(
+    r'^[+-]?[1-9]\d{0,2}\.\d{3}$',
+  );
 
   static String format(double value) {
     if (value.isNaN) return 'NaN';
@@ -86,6 +88,9 @@ class NumberFormatter {
     return formatted;
   }
 
+  static bool isAmbiguousDotSeparated(String text) =>
+      _ambiguousDotPattern.hasMatch(text.trim());
+
   static double? parse(String text) {
     if (text.isEmpty) return null;
 
@@ -134,16 +139,7 @@ class NumberFormatter {
         dotIndex == cleaned.lastIndexOf(AppStrings.canonicalDecimalPoint);
     if (!hasSingleDot) return false;
 
-    final digitsAfterDot = cleaned.length - dotIndex - 1;
-    if (digitsAfterDot == 0) return false;
-    if (digitsAfterDot != _thousandsGroupLength) return true;
-
-    final unsignedIntegerPart = cleaned
-        .substring(0, dotIndex)
-        .replaceFirst(RegExp(r'^[+-]'), '');
-    final cannotBeThousandsGroup =
-        unsignedIntegerPart.startsWith('0') ||
-        unsignedIntegerPart.length > _thousandsGroupLength;
-    return cannotBeThousandsGroup;
+    final hasDigitsAfterDot = dotIndex < cleaned.length - 1;
+    return hasDigitsAfterDot && !isAmbiguousDotSeparated(cleaned);
   }
 }

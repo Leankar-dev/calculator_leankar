@@ -1,7 +1,14 @@
+import 'dart:math' as math;
+
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
+import 'package:calculator_05122025/utils/constants/imc_limits.dart';
 import 'package:calculator_05122025/utils/enums/imc_classification.dart';
 
 class ImcResult {
+  static const int _tenthsPerUnit = 10;
+  static const double _smallestDisplayedWeight = 0.1;
+  static const double _rangeRoundingTolerance = 1e-9;
+
   final double weightKg;
   final double heightCm;
   final double imc;
@@ -27,10 +34,13 @@ class ImcResult {
       weightKg: weightKg,
       heightCm: heightCm,
       imc: roundedImc,
-      classification: ImcClassification.fromImc(roundedImc),
+      classification: ImcClassification.fromImc(_roundToTenth(roundedImc)),
       calculatedAt: DateTime.now().toUtc(),
     );
   }
+
+  static double _roundToTenth(double value) =>
+      double.parse(value.toStringAsFixed(1));
 
   String get formattedImc => imc
       .toStringAsFixed(1)
@@ -49,26 +59,31 @@ class ImcResult {
       '${heightCm.toStringAsFixed(0)} ${AppStrings.imcHeightUnit}';
 
   double get idealWeightMin {
-    final heightM = heightCm / 100.0;
-    return double.parse((18.5 * heightM * heightM).toStringAsFixed(1));
+    final tenths = _weightTenthsForImc(ImcLimits.healthyImcLowerBound);
+    return (tenths - _rangeRoundingTolerance).ceil() / _tenthsPerUnit;
   }
 
   double get idealWeightMax {
+    final tenths = _weightTenthsForImc(ImcLimits.healthyImcUpperBound);
+    return (tenths + _rangeRoundingTolerance).floor() / _tenthsPerUnit;
+  }
+
+  double _weightTenthsForImc(double targetImc) {
     final heightM = heightCm / 100.0;
-    return double.parse((24.9 * heightM * heightM).toStringAsFixed(1));
+    return targetImc * heightM * heightM * _tenthsPerUnit;
   }
 
   double get idealWeightDifference {
-    final min = idealWeightMin;
-    final max = idealWeightMax;
-    if (weightKg < min) {
-      return double.parse((weightKg - min).toStringAsFixed(1));
+    if (classification == ImcClassification.normal) return 0.0;
+
+    if (classification == ImcClassification.underweight) {
+      return -_displayableDifference(idealWeightMin - weightKg);
     }
-    if (weightKg > max) {
-      return double.parse((weightKg - max).toStringAsFixed(1));
-    }
-    return 0.0;
+    return _displayableDifference(weightKg - idealWeightMax);
   }
+
+  double _displayableDifference(double differenceKg) =>
+      math.max(_roundToTenth(differenceKg), _smallestDisplayedWeight);
 
   String get formattedIdealWeightRange {
     final min = idealWeightMin

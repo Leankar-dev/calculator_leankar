@@ -25,6 +25,13 @@ void main() {
       );
     });
 
+    test('ambiguousFormat usa a mensagem de formato ambíguo', () {
+      expect(
+        PasteResult.ambiguousFormat.feedbackMessage(l10n),
+        l10n.snackbarAmbiguousPaste,
+      );
+    });
+
     test('outOfRange usa a mensagem de valor fora do limite', () {
       expect(
         PasteResult.outOfRange.feedbackMessage(l10n),

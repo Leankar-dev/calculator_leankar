@@ -46,6 +46,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get snackbarInvalidPaste => 'Valor inválido para pegar';
 
   @override
+  String get snackbarAmbiguousPaste =>
+      'Formato ambiguo. Use coma para los decimales.';
+
+  @override
   String get snackbarOutOfRange => 'Valor fuera del rango permitido';
 
   @override

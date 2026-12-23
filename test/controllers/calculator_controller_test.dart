@@ -819,12 +819,24 @@ void main() {
         expect(controller.displayText, '3,14');
       });
 
-      test('deve colar número com ponto como separador de milhares', () async {
-        clipboardContent = '1.234';
+      test('deve colar número com milhar e vírgula decimal', () async {
+        clipboardContent = '1.234,5';
 
         final result = await controller.pasteFromClipboard();
         expect(result, PasteResult.success);
-        expect(controller.displayText, '1.234');
+        expect(controller.displayText, '1.234,5');
+      });
+
+      test('deve recusar ponto ambíguo sem alterar o visor', () async {
+        controller.appendNumber('7');
+
+        for (final ambiguousText in ['3.141', '1.234', ' -1.250 ']) {
+          clipboardContent = ambiguousText;
+
+          final result = await controller.pasteFromClipboard();
+          expect(result, PasteResult.ambiguousFormat);
+          expect(controller.displayText, '7');
+        }
       });
 
       test('deve rejeitar texto não numérico ao colar', () async {
@@ -861,18 +873,27 @@ void main() {
         expect(result, PasteResult.outOfRange);
       });
 
-      test('deve copiar número formatado com separador de milhares', () async {
-        controller.appendNumber('1');
-        controller.appendNumber('2');
-        controller.appendNumber('3');
-        controller.appendNumber('4');
-        controller.appendNumber('5');
-        controller.appendNumber('6');
-        controller.appendNumber('7');
+      test('deve copiar sem separador de milhares', () async {
+        clipboardContent = '1250,5';
+        await controller.pasteFromClipboard();
+        expect(controller.displayText, '1.250,5');
 
         final success = await controller.copyToClipboard();
         expect(success, isTrue);
-        expect(clipboardContent, controller.displayText);
+        expect(clipboardContent, '1250,5');
+      });
+
+      test('valor copiado do visor pode ser colado de volta', () async {
+        clipboardContent = '1250';
+        await controller.pasteFromClipboard();
+        expect(controller.displayText, '1.250');
+
+        await controller.copyToClipboard();
+        controller.clearDisplay();
+        final result = await controller.pasteFromClipboard();
+
+        expect(result, PasteResult.success);
+        expect(controller.displayText, '1.250');
       });
     });
 

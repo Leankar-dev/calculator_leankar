@@ -841,6 +841,34 @@ void main() {
         expect(result, PasteResult.invalidFormat);
       });
 
+      test('deve recusar ponto ambíguo sem alterar a expressão', () async {
+        clipboardContent = '3.141';
+
+        final result = await controller.pasteFromClipboard();
+        expect(result, PasteResult.ambiguousFormat);
+        expect(controller.state.currentInput, isEmpty);
+      });
+
+      test('valor copiado do visor pode ser colado de volta', () async {
+        mockEvaluator.resultToReturn = 1250;
+        clipboardContent = '1250';
+        await controller.pasteFromClipboard();
+        expect(controller.resultDisplay, '1.250');
+
+        await controller.copyToClipboard();
+        expect(clipboardContent, '1250');
+
+        final result = await controller.pasteFromClipboard();
+        expect(result, PasteResult.success);
+        expect(controller.resultDisplay, '1.250');
+      });
+
+      test('deve copiar zero no estado inicial', () async {
+        final success = await controller.copyToClipboard();
+        expect(success, isTrue);
+        expect(clipboardContent, '0');
+      });
+
       test('deve colar decimal com ponto iniciado por zero', () async {
         clipboardContent = '0.123';
 

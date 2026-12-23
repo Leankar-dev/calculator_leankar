@@ -241,6 +241,39 @@ void main() {
     });
   });
 
+  group('calculate — bordas dos limites', () {
+    void calculateWith({required String weight, required String height}) {
+      controller.setWeight(weight);
+      controller.setHeight(height);
+      controller.calculate();
+    }
+
+    test('peso 0,9 deve gerar erro de peso inválido', () {
+      calculateWith(weight: '0,9', height: '170');
+      expect(controller.errorType, ImcErrorType.invalidWeight);
+    });
+
+    test('peso 1 deve ser válido (no limite inferior)', () {
+      calculateWith(weight: '1', height: '170');
+      expect(controller.hasResult, isTrue);
+    });
+
+    test('peso 500,1 deve gerar erro de peso inválido', () {
+      calculateWith(weight: '500,1', height: '170');
+      expect(controller.errorType, ImcErrorType.invalidWeight);
+    });
+
+    test('altura 49,9 deve gerar erro de altura inválida', () {
+      calculateWith(weight: '70', height: '49,9');
+      expect(controller.errorType, ImcErrorType.invalidHeight);
+    });
+
+    test('altura 250,1 deve gerar erro de altura inválida', () {
+      calculateWith(weight: '70', height: '250,1');
+      expect(controller.errorType, ImcErrorType.invalidHeight);
+    });
+  });
+
   group('reset', () {
     test('deve limpar todos os campos e resultado', () {
       controller.setWeight('70');

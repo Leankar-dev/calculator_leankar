@@ -46,6 +46,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get snackbarInvalidPaste => 'Valeur invalide à coller';
 
   @override
+  String get snackbarAmbiguousPaste =>
+      'Format ambigu. Utilisez la virgule pour les décimales.';
+
+  @override
   String get snackbarOutOfRange => 'Valeur hors des limites autorisées';
 
   @override

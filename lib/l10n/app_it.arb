@@ -13,6 +13,7 @@
   "snackbarValueCopied": "Valore copiato",
   "snackbarEmptyClipboard": "Appunti vuoti",
   "snackbarInvalidPaste": "Valore non valido da incollare",
+  "snackbarAmbiguousPaste": "Formato ambiguo. Usare la virgola per i decimali.",
   "snackbarOutOfRange": "Valore fuori dall'intervallo consentito",
   "errorDivisionByZero": "Err: Div/0",
   "errorInfinity": "Err: Infinito",

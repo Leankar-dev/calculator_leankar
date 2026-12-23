@@ -37,6 +37,9 @@
   "snackbarInvalidPaste": "Invalid value to paste",
   "@snackbarInvalidPaste": { "description": "Snackbar when pasted value cannot be parsed" },
 
+  "snackbarAmbiguousPaste": "Ambiguous format. Use a comma for decimals.",
+  "@snackbarAmbiguousPaste": { "description": "Snackbar when pasted value has a single dot that could be a thousands or a decimal separator" },
+
   "snackbarOutOfRange": "Value out of allowed range",
   "@snackbarOutOfRange": { "description": "Snackbar when pasted value exceeds display limits" },
 

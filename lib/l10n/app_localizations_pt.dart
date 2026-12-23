@@ -46,6 +46,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get snackbarInvalidPaste => 'Valor inválido para colar';
 
   @override
+  String get snackbarAmbiguousPaste =>
+      'Formato ambíguo. Use vírgula para decimais.';
+
+  @override
   String get snackbarOutOfRange => 'Valor fora dos limites permitidos';
 
   @override
@@ -388,6 +392,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get snackbarInvalidPaste => 'Valor inválido para colar';
+
+  @override
+  String get snackbarAmbiguousPaste =>
+      'Formato ambíguo. Use vírgula para decimais.';
 
   @override
   String get snackbarOutOfRange => 'Valor fora dos limites permitidos';

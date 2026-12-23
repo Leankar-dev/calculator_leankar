@@ -174,6 +174,12 @@ abstract class AppLocalizations {
   /// **'Invalid value to paste'**
   String get snackbarInvalidPaste;
 
+  /// Snackbar when pasted value has a single dot that could be a thousands or a decimal separator
+  ///
+  /// In en, this message translates to:
+  /// **'Ambiguous format. Use a comma for decimals.'**
+  String get snackbarAmbiguousPaste;
+
   /// Snackbar when pasted value exceeds display limits
   ///
   /// In en, this message translates to:

@@ -416,12 +416,13 @@ class CalculatorController extends ChangeNotifier {
       return false;
     }
 
+    final valueResult = _resolveDisplayValue();
+    if (valueResult.isFailure) return false;
+
     try {
-      await Clipboard.setData(ClipboardData(text: _state.displayText));
-      _logger.info(
-        'Valor copiado: ${_state.displayText}',
-        tag: _clipboardLogTag,
-      );
+      final copiedText = NumberFormatter.toCanonicalString(valueResult.value);
+      await Clipboard.setData(ClipboardData(text: copiedText));
+      _logger.info('Valor copiado: $copiedText', tag: _clipboardLogTag);
       return true;
     } catch (e) {
       _logger.warning('Falha ao copiar: $e', tag: _clipboardLogTag);
@@ -438,6 +439,14 @@ class CalculatorController extends ChangeNotifier {
       }
 
       final text = data.text!.trim();
+      if (NumberFormatter.isAmbiguousDotSeparated(text)) {
+        _logger.debug(
+          'Formato ambíguo para colar: $text',
+          tag: _clipboardLogTag,
+        );
+        return PasteResult.ambiguousFormat;
+      }
+
       final parsed = NumberFormatter.parse(text);
 
       if (parsed == null) {

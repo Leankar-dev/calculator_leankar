@@ -399,8 +399,12 @@ class ScientificCalculatorController extends ChangeNotifier {
       return false;
     }
     try {
-      await Clipboard.setData(ClipboardData(text: _state.resultDisplay));
-      _logger.info('Valor copiado: ${_state.resultDisplay}', tag: _logTag);
+      final value = _state.previewValue;
+      final copiedText = value == null
+          ? _state.resultDisplay
+          : NumberFormatter.toCanonicalString(value);
+      await Clipboard.setData(ClipboardData(text: copiedText));
+      _logger.info('Valor copiado: $copiedText', tag: _logTag);
       return true;
     } catch (e) {
       _logger.warning('Falha ao copiar: $e', tag: _logTag);
@@ -417,6 +421,11 @@ class ScientificCalculatorController extends ChangeNotifier {
       }
 
       final text = data.text!.trim();
+      if (NumberFormatter.isAmbiguousDotSeparated(text)) {
+        _logger.debug('Formato ambíguo para colar: $text', tag: _logTag);
+        return PasteResult.ambiguousFormat;
+      }
+
       final parsed = NumberFormatter.parse(text);
 
       if (parsed == null) {
