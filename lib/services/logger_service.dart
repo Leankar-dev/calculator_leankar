@@ -1,26 +1,29 @@
-import 'dart:developer' as developer;
-
+import 'package:calculator_05122025/models/log_record.dart';
+import 'package:calculator_05122025/services/developer_log_sink.dart';
+import 'package:calculator_05122025/services/log_sink.dart';
+import 'package:calculator_05122025/services/system_log_sink.dart';
 import 'package:calculator_05122025/utils/enums/error_type.dart';
+import 'package:calculator_05122025/utils/enums/log_level.dart';
 import 'package:flutter/foundation.dart';
 
-enum LogLevel {
-  debug(0, 'DEBUG'),
-  info(1, 'INFO'),
-  warning(2, 'WARN'),
-  error(3, 'ERROR');
-
-  const LogLevel(this.priority, this.label);
-  final int priority;
-  final String label;
-}
-
 class LoggerService {
-  LoggerService();
+  LoggerService({
+    this._sinks = _defaultSinks,
+    this._minLevel = _defaultMinLevel,
+  });
+
+  static const List<LogSink> _defaultSinks = kReleaseMode
+      ? [SystemLogSink()]
+      : [DeveloperLogSink()];
+  static const LogLevel _defaultMinLevel = kDebugMode
+      ? LogLevel.debug
+      : LogLevel.warning;
 
   static final LoggerService _instance = LoggerService();
   static LoggerService get instance => _instance;
 
-  final LogLevel _minLevel = kDebugMode ? LogLevel.debug : LogLevel.warning;
+  final List<LogSink> _sinks;
+  final LogLevel _minLevel;
 
   void debug(String message, {String? tag, Object? data}) {
     _log(LogLevel.debug, message, tag: tag, data: data);
@@ -104,31 +107,24 @@ class LoggerService {
   }) {
     if (level.priority < _minLevel.priority) return;
 
-    final timestamp = DateTime.now().toUtc().toIso8601String();
-    final tagPrefix = tag != null ? '[$tag] ' : '';
-    final formattedMessage = '${level.label} $timestamp $tagPrefix$message';
-
-    if (kDebugMode) {
-      developer.log(
-        formattedMessage,
-        name: 'Calculator',
-        level: _levelToInt(level),
-        error: data,
-        stackTrace: stackTrace,
-      );
+    final record = LogRecord(
+      level: level,
+      message: message,
+      timestamp: DateTime.now().toUtc(),
+      tag: tag,
+      error: data,
+      stackTrace: stackTrace,
+    );
+    for (final sink in _sinks) {
+      _writeSafely(sink, record);
     }
   }
 
-  int _levelToInt(LogLevel level) {
-    switch (level) {
-      case LogLevel.debug:
-        return 500;
-      case LogLevel.info:
-        return 800;
-      case LogLevel.warning:
-        return 900;
-      case LogLevel.error:
-        return 1000;
+  void _writeSafely(LogSink sink, LogRecord record) {
+    try {
+      sink.write(record);
+    } catch (_) {
+      return;
     }
   }
 }

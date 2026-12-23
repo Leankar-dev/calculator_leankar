@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:calculator_05122025/models/calculation_history.dart';
 import 'package:calculator_05122025/services/storage_service.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
@@ -7,6 +9,7 @@ import 'package:calculator_05122025/utils/result.dart';
 class MockStorageService extends StorageService {
   final Map<String, List<CalculationHistory>> _historyByKey = {};
   bool shouldFail = false;
+  Completer<void>? loadGate;
 
   @override
   Future<Result<bool>> saveHistory(
@@ -24,6 +27,7 @@ class MockStorageService extends StorageService {
   Future<Result<List<CalculationHistory>>> loadHistory({
     String key = AppStrings.prefHistoryKey,
   }) async {
+    await loadGate?.future;
     if (shouldFail) {
       return Result.failure(ErrorType.historyLoadError, 'Mock load error');
     }

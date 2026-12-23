@@ -2,11 +2,15 @@ import 'package:calculator_05122025/models/calculation_history.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 
 extension CalculationHistoryListExtension on List<CalculationHistory> {
-  List<CalculationHistory> withEntryAtFront(CalculationHistory entry) {
-    final updated = [entry, ...this];
-    if (updated.length <= AppSizes.maxHistoryItems) {
-      return updated;
-    }
-    return updated.sublist(0, AppSizes.maxHistoryItems);
+  List<CalculationHistory> withEntryAtFront(CalculationHistory entry) =>
+      [entry].withOlderEntries(this);
+
+  List<CalculationHistory> withOlderEntries(
+    List<CalculationHistory> olderEntries,
+  ) {
+    return [
+      ...this,
+      ...olderEntries,
+    ].take(AppSizes.maxHistoryItems).toList();
   }
 }

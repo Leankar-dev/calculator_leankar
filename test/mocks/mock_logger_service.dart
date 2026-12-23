@@ -3,6 +3,7 @@ import 'package:calculator_05122025/utils/enums/error_type.dart';
 
 class MockLoggerService extends LoggerService {
   final List<String> warningMessages = [];
+  final List<ErrorType> loggedErrorTypes = [];
 
   @override
   void debug(String message, {String? tag, Object? data}) {}
@@ -30,7 +31,9 @@ class MockLoggerService extends LoggerService {
     String? details,
     Object? error,
     StackTrace? stackTrace,
-  }) {}
+  }) {
+    loggedErrorTypes.add(errorType);
+  }
 
   @override
   void logCalculation({

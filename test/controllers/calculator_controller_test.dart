@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:calculator_05122025/controllers/calculator_controller.dart';
 import 'package:calculator_05122025/models/calculation_history.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
@@ -499,6 +501,122 @@ void main() {
     });
 
     group('Histórico', () {
+      group('carregamento em andamento', () {
+        CalculationHistory savedEntry(String expression) => CalculationHistory(
+          expression: expression,
+          result: '1',
+          timestamp: DateTime.utc(2026),
+        );
+
+        Future<List<String>> persistedExpressions() async {
+          final persisted = await mockStorageService.loadHistory();
+          return persisted.value.map((entry) => entry.expression).toList();
+        }
+
+        List<String> visibleExpressions() =>
+            controller.history.map((entry) => entry.expression).toList();
+
+        Future<void> calculateOnePlusTwo() async {
+          controller.appendNumber('1');
+          controller.setOperationType(OperationsType.addition);
+          controller.appendNumber('2');
+          await controller.calculateResult();
+        }
+
+        late Completer<void> loadGate;
+
+        setUp(() async {
+          await mockStorageService.saveHistory([
+            savedEntry('recente'),
+            savedEntry('antiga'),
+          ]);
+          loadGate = Completer<void>();
+          mockStorageService.loadGate = loadGate;
+        });
+
+        test(
+          'cálculo feito antes de terminar fica à frente e é salvo',
+          () async {
+            final loading = controller.loadHistory();
+            await calculateOnePlusTwo();
+            loadGate.complete();
+            await loading;
+
+            expect(visibleExpressions(), ['1 + 2', 'recente', 'antiga']);
+            expect(await persistedExpressions(), [
+              '1 + 2',
+              'recente',
+              'antiga',
+            ]);
+          },
+        );
+
+        test('a mescla respeita o limite de itens', () async {
+          await mockStorageService.saveHistory([
+            for (var index = 0; index < AppSizes.maxHistoryItems; index++)
+              savedEntry('item $index'),
+          ]);
+
+          final loading = controller.loadHistory();
+          await calculateOnePlusTwo();
+          loadGate.complete();
+          await loading;
+
+          expect(controller.history, hasLength(AppSizes.maxHistoryItems));
+          expect(visibleExpressions().first, '1 + 2');
+        });
+
+        test('limpar antes de terminar não traz os itens de volta', () async {
+          final loading = controller.loadHistory();
+          await controller.clearHistory();
+          await mockStorageService.saveHistory([savedEntry('lida')]);
+          loadGate.complete();
+          await loading;
+
+          expect(controller.history, isEmpty);
+        });
+
+        test('falha ao carregar preserva o cálculo novo', () async {
+          final loading = controller.loadHistory();
+          await calculateOnePlusTwo();
+          mockStorageService.shouldFail = true;
+          loadGate.complete();
+          await loading;
+
+          expect(visibleExpressions(), ['1 + 2']);
+        });
+
+        test('recarregar não duplica itens', () async {
+          loadGate.complete();
+          await controller.loadHistory();
+          await calculateOnePlusTwo();
+          await controller.loadHistory();
+
+          expect(visibleExpressions(), ['1 + 2', 'recente', 'antiga']);
+        });
+
+        test('sair da tela antes de terminar salva sem notificar', () async {
+          final disposedController = CalculatorController(
+            storageService: mockStorageService,
+            errorHandler: mockErrorHandler,
+            logger: mockLoggerService,
+          );
+          controller = disposedController;
+          final loading = disposedController.loadHistory();
+          await calculateOnePlusTwo();
+          disposedController.dispose();
+          controller = CalculatorController(
+            storageService: mockStorageService,
+            errorHandler: mockErrorHandler,
+            logger: mockLoggerService,
+          );
+          loadGate.complete();
+
+          await expectLater(loading, completes);
+          expect(await persistedExpressions(), ['1 + 2', 'recente', 'antiga']);
+        });
+      });
+
       test('deve carregar histórico vazio inicialmente', () async {
         await controller.loadHistory();
         expect(controller.history, isEmpty);

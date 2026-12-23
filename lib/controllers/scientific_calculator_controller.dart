@@ -1,4 +1,5 @@
 import 'package:calculator_05122025/controllers/scientific_calculator_state.dart';
+import 'package:calculator_05122025/data/history/history_load_tracker.dart';
 import 'package:calculator_05122025/models/calculation_history.dart';
 import 'package:calculator_05122025/models/expression_token.dart';
 import 'package:calculator_05122025/services/expression_evaluator_service.dart';
@@ -16,12 +17,14 @@ import 'package:calculator_05122025/utils/exceptions/scientific_calculation_exce
 import 'package:calculator_05122025/utils/expression_serializer.dart';
 import 'package:calculator_05122025/utils/extensions/calculation_history_list_extension.dart';
 import 'package:calculator_05122025/utils/extensions/expression_token_extension.dart';
+import 'package:calculator_05122025/utils/mixins/disposal_safe_notifier_mixin.dart';
 import 'package:calculator_05122025/utils/number_formatter.dart';
 import 'package:calculator_05122025/utils/numeric_input_policy.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-class ScientificCalculatorController extends ChangeNotifier {
+class ScientificCalculatorController extends ChangeNotifier
+    with DisposalSafeNotifierMixin {
   final ExpressionEvaluatorService _evaluator;
   final LoggerService _logger;
   final StorageService _storageService;
@@ -32,6 +35,8 @@ class ScientificCalculatorController extends ChangeNotifier {
   static final RegExp _completeNumberPattern = RegExp(
     r'^-?\d+(,\d*)?([eE][+-]?\d+)?$',
   );
+
+  final HistoryLoadTracker _historyLoad = HistoryLoadTracker();
 
   ScientificCalculatorState _state = ScientificCalculatorState.initial();
 
@@ -448,13 +453,19 @@ class ScientificCalculatorController extends ChangeNotifier {
   }
 
   Future<void> loadHistory() async {
+    _historyLoad.start(_state.history);
+
     final result = await _storageService.loadHistory(
       key: AppStrings.prefScientificHistoryKey,
     );
+    if (!_historyLoad.isActive) return;
+    final newEntries = _historyLoad.finish(_state.history);
 
     result.fold(
       onSuccess: (loadedHistory) {
-        _state = _state.copyWith(history: loadedHistory);
+        _state = _state.copyWith(
+          history: newEntries.withOlderEntries(loadedHistory),
+        );
       },
       onFailure: (error, details) {
         _logger.warning(
@@ -465,6 +476,8 @@ class ScientificCalculatorController extends ChangeNotifier {
     );
 
     notifyListeners();
+
+    if (newEntries.isNotEmpty) await _persistHistory();
   }
 
   void useHistoryResult(CalculationHistory item) {
@@ -485,6 +498,7 @@ class ScientificCalculatorController extends ChangeNotifier {
   }
 
   Future<void> clearHistory() async {
+    _historyLoad.cancel();
     _state = _state.copyWith(history: const []);
     notifyListeners();
 
@@ -500,6 +514,8 @@ class ScientificCalculatorController extends ChangeNotifier {
   }
 
   Future<void> _persistHistory() async {
+    if (_historyLoad.isActive) return;
+
     final saveResult = await _storageService.saveHistory(
       _state.history,
       key: AppStrings.prefScientificHistoryKey,

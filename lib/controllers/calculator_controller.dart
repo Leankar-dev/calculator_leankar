@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:calculator_05122025/controllers/calculator_state.dart';
+import 'package:calculator_05122025/data/history/history_load_tracker.dart';
 import 'package:calculator_05122025/models/calculation_history.dart';
 import 'package:calculator_05122025/services/error_handler.dart';
 import 'package:calculator_05122025/services/logger_service.dart';
@@ -10,6 +11,7 @@ import 'package:calculator_05122025/utils/enums/error_type.dart';
 import 'package:calculator_05122025/utils/enums/operations_type.dart';
 import 'package:calculator_05122025/utils/enums/paste_result.dart';
 import 'package:calculator_05122025/utils/extensions/calculation_history_list_extension.dart';
+import 'package:calculator_05122025/utils/mixins/disposal_safe_notifier_mixin.dart';
 import 'package:calculator_05122025/utils/number_formatter.dart';
 import 'package:calculator_05122025/utils/numeric_precision.dart';
 import 'package:calculator_05122025/utils/result.dart';
@@ -19,10 +21,13 @@ import 'package:flutter/services.dart';
 const String _calculatorControllerLogTag = 'CalculatorController';
 const String _clipboardLogTag = 'Clipboard';
 
-class CalculatorController extends ChangeNotifier {
+class CalculatorController extends ChangeNotifier
+    with DisposalSafeNotifierMixin {
   final StorageService _storageService;
   final ErrorHandler _errorHandler;
   final LoggerService _logger;
+
+  final HistoryLoadTracker _historyLoad = HistoryLoadTracker();
 
   CalculatorState _state = CalculatorState.initial();
   final StreamController<void> _inputRejectedController =
@@ -51,25 +56,33 @@ class CalculatorController extends ChangeNotifier {
   }
 
   Future<void> loadHistory() async {
+    _historyLoad.start(_state.history);
     _state = _state.copyWith(isLoading: true);
     notifyListeners();
 
     final result = await _storageService.loadHistory();
+    if (!_historyLoad.isActive) return;
+    final newEntries = _historyLoad.finish(_state.history);
 
     result.fold(
       onSuccess: (loadedHistory) {
-        _state = _state.copyWith(history: loadedHistory, isLoading: false);
+        _state = _state.copyWith(
+          history: newEntries.withOlderEntries(loadedHistory),
+          isLoading: false,
+        );
       },
       onFailure: (error, details) {
         _logger.warning(
           'Falha ao carregar histórico: ${error.fullMessage}',
           tag: _calculatorControllerLogTag,
         );
-        _state = _state.copyWith(history: [], isLoading: false);
+        _state = _state.copyWith(isLoading: false);
       },
     );
 
     notifyListeners();
+
+    if (newEntries.isNotEmpty) await _persistHistory();
   }
 
   void setOperationType(OperationsType operation) {
@@ -365,6 +378,8 @@ class CalculatorController extends ChangeNotifier {
   }
 
   Future<void> _persistHistory() async {
+    if (_historyLoad.isActive) return;
+
     final saveResult = await _storageService.saveHistory(_state.history);
     saveResult.fold(
       onSuccess: (_) =>
@@ -395,7 +410,8 @@ class CalculatorController extends ChangeNotifier {
   }
 
   Future<void> clearHistory() async {
-    _state = _state.copyWith(history: []);
+    _historyLoad.cancel();
+    _state = _state.copyWith(history: [], isLoading: false);
     notifyListeners();
 
     final result = await _storageService.clearHistory();
