@@ -14,6 +14,21 @@ if (hasReleaseKeystore) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+val isDebugSigningAllowed = System.getenv("ALLOW_DEBUG_SIGNING") == "true"
+
+if (!hasReleaseKeystore && !isDebugSigningAllowed) {
+    val releaseSigningTasks = setOf("packageRelease", "signReleaseBundle").map { "$path:$it" }
+
+    gradle.taskGraph.whenReady {
+        if (releaseSigningTasks.any(::hasTask)) {
+            throw GradleException(
+                "android/key.properties ausente: o build de release exige a chave de upload. " +
+                    "Para testar localmente, defina ALLOW_DEBUG_SIGNING=true.",
+            )
+        }
+    }
+}
+
 android {
     namespace = "leankar.dev.calculator_05122025"
     compileSdk = flutter.compileSdkVersion
@@ -32,7 +47,7 @@ android {
 
     defaultConfig {
         applicationId = "leankar.dev.calculator_05122025"
-        minSdk = flutter.minSdkVersion
+        minSdk = 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -51,11 +66,8 @@ android {
 
     buildTypes {
         release {
-            signingConfig = if (hasReleaseKeystore) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 }

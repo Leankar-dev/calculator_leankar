@@ -4,7 +4,7 @@ import 'package:calculator_05122025/app/app_calculator.dart';
 import 'package:calculator_05122025/controllers/ad_consent_controller.dart';
 import 'package:calculator_05122025/controllers/settings_controller.dart';
 import 'package:calculator_05122025/services/logger_service.dart';
-import 'package:flutter/services.dart';
+import 'package:calculator_05122025/widgets/orientation_scope_widget.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
@@ -17,10 +17,13 @@ Future<void> bootstrap() async {
   _registerGlobalErrorHandlers();
   NeumorphicShadowRendering.useClipPath = false;
 
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await _loadPersistedState();
 
-  runApp(const AppCalculator(onSplashReady: FlutterNativeSplash.remove));
+  runApp(
+    const OrientationScopeWidget(
+      child: AppCalculator(onSplashReady: FlutterNativeSplash.remove),
+    ),
+  );
 }
 
 void _registerGlobalErrorHandlers() {
