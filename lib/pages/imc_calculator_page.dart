@@ -92,7 +92,6 @@ class _ImcCalculatorPageState extends State<ImcCalculatorPage> {
             onPressed: _onReset,
             child: Icon(Icons.refresh, color: context.mutedIconColor),
           ),
-          const SizedBox(width: AppSizes.imcResetButtonTrailingSpacing),
         ],
       ),
       body: SafeArea(

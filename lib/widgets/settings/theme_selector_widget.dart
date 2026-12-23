@@ -39,32 +39,64 @@ class ThemeSelectorWidget extends StatelessWidget {
           ListenableBuilder(
             listenable: controller,
             builder: (context, child) {
-              return SegmentedButton<ThemeMode>(
-                segments: [
-                  ButtonSegment<ThemeMode>(
-                    value: ThemeMode.system,
-                    label: Text(l10n.themeOptionSystem),
-                    icon: const Icon(Icons.brightness_auto_outlined),
-                  ),
-                  ButtonSegment<ThemeMode>(
-                    value: ThemeMode.light,
-                    label: Text(l10n.themeOptionLight),
-                    icon: const Icon(Icons.light_mode_outlined),
-                  ),
-                  ButtonSegment<ThemeMode>(
-                    value: ThemeMode.dark,
-                    label: Text(l10n.themeOptionDark),
-                    icon: const Icon(Icons.dark_mode_outlined),
-                  ),
-                ],
-                selected: {controller.themeMode},
-                onSelectionChanged: (modes) =>
-                    controller.setThemeMode(modes.first),
+              return LayoutBuilder(
+                builder: (context, constraints) => _ThemeSegments(
+                  selectedMode: controller.themeMode,
+                  showIcons:
+                      constraints.maxWidth >=
+                      AppSizes.settingsThemeIconsMinWidth,
+                  onModeSelected: controller.setThemeMode,
+                ),
               );
             },
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ThemeSegments extends StatelessWidget {
+  final ThemeMode selectedMode;
+  final bool showIcons;
+  final ValueChanged<ThemeMode> onModeSelected;
+
+  const _ThemeSegments({
+    required this.selectedMode,
+    required this.showIcons,
+    required this.onModeSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return SegmentedButton<ThemeMode>(
+      showSelectedIcon: showIcons,
+      segments: [
+        for (final (mode, label, icon) in [
+          (
+            ThemeMode.system,
+            l10n.themeOptionSystem,
+            Icons.brightness_auto_outlined,
+          ),
+          (
+            ThemeMode.light,
+            l10n.themeOptionLight,
+            Icons.light_mode_outlined,
+          ),
+          (ThemeMode.dark, l10n.themeOptionDark, Icons.dark_mode_outlined),
+        ])
+          ButtonSegment<ThemeMode>(
+            value: mode,
+            label: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label, maxLines: 1, softWrap: false),
+            ),
+            icon: showIcons ? Icon(icon) : null,
+          ),
+      ],
+      selected: {selectedMode},
+      onSelectionChanged: (modes) => onModeSelected(modes.first),
     );
   }
 }

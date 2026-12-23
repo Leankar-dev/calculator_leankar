@@ -121,6 +121,7 @@ class AppSizes {
   static const double settingsCardIntensity = 0.6;
   static const double settingsCardBorderRadius = 16.0;
   static const double settingsCardPadding = 20.0;
+  static const double settingsThemeIconsMinWidth = 320.0;
   static const double settingsInfoCardPaddingH = 20.0;
   static const double settingsInfoCardPaddingV = 16.0;
   static const double settingsSectionLabelFontSize = 11.0;
@@ -183,7 +184,6 @@ class AppSizes {
   static const double imcResetButtonIntensity = 0.6;
   static const double imcResetButtonPadding = 10.0;
   static const double imcErrorFontSize = 13.0;
-  static const double imcResetButtonTrailingSpacing = 8.0;
   static const double imcInputLabelSpacing = 8.0;
   static const double imcDisclaimerFontSize = 12.0;
   static const double imcResultToDisclaimerSpacing = 16.0;

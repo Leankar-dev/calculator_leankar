@@ -1,10 +1,11 @@
 import 'package:calculator_05122025/pages/imc_calculator_page.dart';
+import 'package:calculator_05122025/widgets/app_back_button_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_calculate_button_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_disclaimer_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_input_field_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_result_card_widget.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 import '../helpers/l10n_test_app.dart';
 import '../helpers/roboto_font_loader.dart';
@@ -105,6 +106,22 @@ void main() {
     bool hasFocusedField(WidgetTester tester) => tester
         .stateList<EditableTextState>(find.byType(EditableText))
         .any((field) => field.widget.focusNode.hasFocus);
+
+    testWidgets('voltar e recarregar têm a mesma distância das bordas', (
+      tester,
+    ) async {
+      await tester.pumpWidget(buildTestWidget());
+
+      final leftGap = tester.getRect(find.byType(AppBackButtonWidget)).left;
+      final resetButton = find.ancestor(
+        of: find.byIcon(Icons.refresh),
+        matching: find.byType(NeumorphicButton),
+      );
+      final screenWidth = tester.getSize(find.byType(ImcCalculatorPage)).width;
+      final rightGap = screenWidth - tester.getRect(resetButton).right;
+
+      expect(rightGap, closeTo(leftGap, 0.5));
+    });
 
     testWidgets('calcular fecha o teclado', (tester) async {
       await tester.pumpWidget(buildTestWidget());
