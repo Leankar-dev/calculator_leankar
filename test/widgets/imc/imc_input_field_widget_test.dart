@@ -22,6 +22,7 @@ void main() {
           hint: '70,0',
           controller: textController,
           onChanged: onChanged ?? (_) {},
+          textInputAction: TextInputAction.done,
         ),
       ),
     );

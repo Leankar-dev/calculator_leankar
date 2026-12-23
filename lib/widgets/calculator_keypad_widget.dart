@@ -9,6 +9,7 @@ class CalculatorKeypadWidget extends StatelessWidget {
   final VoidCallback onClear;
   final VoidCallback onBackspace;
   final VoidCallback onPercentage;
+  final VoidCallback onToggleSign;
   final VoidCallback onDecimal;
   final VoidCallback onCalculate;
   final void Function(String) onNumberPressed;
@@ -19,6 +20,7 @@ class CalculatorKeypadWidget extends StatelessWidget {
     required this.onClear,
     required this.onBackspace,
     required this.onPercentage,
+    required this.onToggleSign,
     required this.onDecimal,
     required this.onCalculate,
     required this.onNumberPressed,
@@ -34,6 +36,7 @@ class CalculatorKeypadWidget extends StatelessWidget {
           onClear: onClear,
           onBackspace: onBackspace,
           onPercentage: onPercentage,
+          onToggleSign: onToggleSign,
         ),
         NumberRowWidget(
           numbers: const ['7', '8', '9'],

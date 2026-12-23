@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:calculator_05122025/utils/enums/imc_classification.dart';
@@ -63,7 +64,7 @@ class _GaugePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = AppSizes.imcGaugeStrokeWidth
       ..strokeCap = StrokeCap.round
-      ..color = Colors.grey.withAlpha(51);
+      ..color = AppColors.imcGaugeTrack;
 
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),

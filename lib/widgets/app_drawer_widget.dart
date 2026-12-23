@@ -1,7 +1,7 @@
 import 'package:calculator_05122025/l10n/app_localizations.dart';
-import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class AppDrawerWidget extends StatelessWidget {
@@ -128,7 +128,7 @@ class _DrawerItem extends StatelessWidget {
       onPressed: onTap,
       child: Row(
         children: [
-          Icon(icon, color: AppColors.iconMuted),
+          Icon(icon, color: context.mutedIconColor),
           const SizedBox(width: AppSizes.drawerItemIconSpacing),
           Text(
             label,

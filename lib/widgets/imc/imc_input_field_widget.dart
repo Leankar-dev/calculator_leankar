@@ -1,5 +1,6 @@
 import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
 import 'package:flutter/services.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
@@ -9,6 +10,8 @@ class ImcInputFieldWidget extends StatelessWidget {
   final String hint;
   final TextEditingController controller;
   final void Function(String) onChanged;
+  final TextInputAction textInputAction;
+  final VoidCallback? onSubmitted;
 
   static final RegExp _allowedCharacters = RegExp(r'[0-9.,]');
 
@@ -19,6 +22,8 @@ class ImcInputFieldWidget extends StatelessWidget {
     required this.hint,
     required this.controller,
     required this.onChanged,
+    required this.textInputAction,
+    this.onSubmitted,
   });
 
   @override
@@ -28,12 +33,12 @@ class ImcInputFieldWidget extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppSizes.imcInputLabelFontSize,
-            color: AppColors.secondaryText,
+            color: context.secondaryTextColor,
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.imcInputLabelSpacing),
         Neumorphic(
           style: const NeumorphicStyle(
             depth: AppSizes.imcInputDepth,
@@ -58,17 +63,19 @@ class ImcInputFieldWidget extends StatelessWidget {
                   decoration: InputDecoration(
                     border: InputBorder.none,
                     hintText: hint,
-                    hintStyle: TextStyle(color: Colors.grey[400]),
+                    hintStyle: const TextStyle(color: AppColors.inputHint),
                   ),
                   style: const TextStyle(fontSize: AppSizes.imcInputFontSize),
                   onChanged: onChanged,
+                  textInputAction: textInputAction,
+                  onSubmitted: (_) => onSubmitted?.call(),
                 ),
               ),
               Text(
                 unit,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: AppSizes.imcInputUnitFontSize,
-                  color: AppColors.secondaryText,
+                  color: context.secondaryTextColor,
                   fontWeight: FontWeight.w500,
                 ),
               ),

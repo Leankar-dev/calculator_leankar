@@ -7,16 +7,19 @@ class FirstRowWidget extends StatelessWidget {
   final VoidCallback onClear;
   final VoidCallback onBackspace;
   final VoidCallback onPercentage;
+  final VoidCallback? onToggleSign;
 
   const FirstRowWidget({
     super.key,
     required this.onClear,
     required this.onBackspace,
     required this.onPercentage,
+    this.onToggleSign,
   });
 
   @override
   Widget build(BuildContext context) {
+    final onToggleSign = this.onToggleSign;
     return Row(
       children: [
         ButtonWidget(
@@ -34,6 +37,12 @@ class FirstRowWidget extends StatelessWidget {
           onPressed: onPercentage,
           color: AppColors.operationButton,
         ),
+        if (onToggleSign != null)
+          ButtonWidget(
+            text: AppStrings.toggleSignSymbol,
+            onPressed: onToggleSign,
+            color: AppColors.operationButton,
+          ),
       ],
     );
   }

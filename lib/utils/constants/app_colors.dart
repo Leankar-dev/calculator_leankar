@@ -11,14 +11,19 @@ class AppColors {
   static const Color operationButton = Color(0xFF64B5F6);
   static const Color equalsButton = Color(0xFF81C784);
 
-  static const Color primaryText = Color(0xDD000000);
-  static const Color secondaryText = Color(0xFF757575);
-  static const Color textMuted = Color(0xFF9E9E9E);
-  static const Color iconMuted = Color(0xFF616161);
-  static const Color iconDisabled = Color(0xFFBDBDBD);
+  static const Color primaryTextLight = Color(0xDD000000);
+  static const Color primaryTextDark = Color(0xE6FFFFFF);
+  static const Color secondaryTextLight = Color(0xFF757575);
+  static const Color secondaryTextDark = Color(0xFFCCCCCC);
+  static const Color mutedTextLight = Color(0xFF9E9E9E);
+  static const Color mutedTextDark = Color(0xFFB8B8B8);
+  static const Color mutedIconLight = Color(0xFF616161);
+  static const Color mutedIconDark = Color(0xFFCCCCCC);
+  static const Color disabledContentLight = Color(0xFFBDBDBD);
+  static const Color disabledContentDark = Color(0xFF757575);
+  static const Color inputHint = Color(0xFFBDBDBD);
 
   static const Color clearHistoryText = Color(0xFFEF5350);
-  static const Color link = Color(0xFF2196F3);
 
   static const double colorAlpha = 0.15;
 
@@ -28,6 +33,9 @@ class AppColors {
   static const Color imcObesityI = Color(0xFFFF8A65);
   static const Color imcObesityII = Color(0xFFE57373);
   static const Color imcObesityIII = Color(0xFFC62828);
+
+  static const Color imcButtonLabel = Color(0xFFFFFFFF);
+  static const Color imcGaugeTrack = Color(0x339E9E9E);
 
   static const Color scientificShiftActive = Color(0xFFBA68C8);
   static const Color scientificFunction = Color(0xFF4DB6AC);

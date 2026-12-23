@@ -125,6 +125,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Altura inválida. Informe entre 50 e 250 cm.';
 
   @override
+  String get imcDisclaimer =>
+      'Referência para adultos. Não substitui avaliação de um profissional de saúde.';
+
+  @override
   String get imcCalculationError => 'Erro ao calcular. Verifique os valores.';
 
   @override
@@ -183,6 +187,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get semanticPercent => 'Porcentagem';
+
+  @override
+  String get semanticToggleSign => 'Alternar sinal';
 
   @override
   String get semanticEquals => 'Calcular resultado';
@@ -473,6 +480,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Altura inválida. Informe entre 50 e 250 cm.';
 
   @override
+  String get imcDisclaimer =>
+      'Referência para adultos. Não substitui avaliação de um profissional de saúde.';
+
+  @override
   String get imcCalculationError => 'Erro ao calcular. Verifique os valores.';
 
   @override
@@ -531,6 +542,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get semanticPercent => 'Porcentagem';
+
+  @override
+  String get semanticToggleSign => 'Alternar sinal';
 
   @override
   String get semanticEquals => 'Calcular resultado';

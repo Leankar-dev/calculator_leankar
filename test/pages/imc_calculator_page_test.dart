@@ -1,13 +1,17 @@
 import 'package:calculator_05122025/pages/imc_calculator_page.dart';
 import 'package:calculator_05122025/widgets/imc/imc_calculate_button_widget.dart';
+import 'package:calculator_05122025/widgets/imc/imc_disclaimer_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_input_field_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_result_card_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/l10n_test_app.dart';
+import '../helpers/roboto_font_loader.dart';
 
 void main() {
+  setUpAll(RobotoFontLoader.load);
+
   Widget buildTestWidget() {
     return const L10nTestApp(
       child: ImcCalculatorPage(),
@@ -89,6 +93,63 @@ void main() {
       await tester.pump();
 
       expect(find.byIcon(Icons.arrow_back_ios_new), findsOneWidget);
+    });
+
+    Future<void> fillAndFocusHeight(WidgetTester tester) async {
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.first, '70');
+      await tester.enterText(fields.last, '170');
+      await tester.pump();
+    }
+
+    bool hasFocusedField(WidgetTester tester) => tester
+        .stateList<EditableTextState>(find.byType(EditableText))
+        .any((field) => field.widget.focusNode.hasFocus);
+
+    testWidgets('calcular fecha o teclado', (tester) async {
+      await tester.pumpWidget(buildTestWidget());
+      await fillAndFocusHeight(tester);
+      expect(hasFocusedField(tester), isTrue);
+
+      await tester.tap(find.byType(ImcCalculateButtonWidget));
+      await tester.pumpAndSettle();
+
+      expect(hasFocusedField(tester), isFalse);
+      expect(tester.testTextInput.isVisible, isFalse);
+    });
+
+    testWidgets('concluir pelo teclado na altura calcula', (tester) async {
+      await tester.pumpWidget(buildTestWidget());
+      await fillAndFocusHeight(tester);
+
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ImcResultCardWidget), findsOneWidget);
+    });
+
+    testWidgets('o aviso de uso aparece só com resultado', (tester) async {
+      await tester.pumpWidget(buildTestWidget());
+      expect(find.byType(ImcDisclaimerWidget), findsNothing);
+
+      await fillAndFocusHeight(tester);
+      await tester.tap(find.byType(ImcCalculateButtonWidget));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ImcDisclaimerWidget), findsOneWidget);
+    });
+
+    testWidgets('o resultado fica visível em tela baixa', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 480);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(buildTestWidget());
+      await fillAndFocusHeight(tester);
+
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Peso normal').hitTestable(), findsOneWidget);
     });
   });
 }

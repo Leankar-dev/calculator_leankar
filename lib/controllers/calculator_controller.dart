@@ -15,14 +15,20 @@ import 'package:calculator_05122025/utils/mixins/disposal_safe_notifier_mixin.da
 import 'package:calculator_05122025/utils/number_formatter.dart';
 import 'package:calculator_05122025/utils/numeric_precision.dart';
 import 'package:calculator_05122025/utils/result.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 const String _calculatorControllerLogTag = 'CalculatorController';
 const String _clipboardLogTag = 'Clipboard';
 
 class CalculatorController extends ChangeNotifier
     with DisposalSafeNotifierMixin {
+  static const Set<String> _emptyTypedValues = {
+    '',
+    AppStrings.subtractionSymbol,
+    '${AppStrings.subtractionSymbol}${AppStrings.initialDisplayValue}',
+  };
+
   final StorageService _storageService;
   final ErrorHandler _errorHandler;
   final LoggerService _logger;
@@ -142,10 +148,40 @@ class CalculatorController extends ChangeNotifier
     }
 
     final text = _state.displayText;
+    final remaining = text.substring(0, text.length - 1);
     _showTypedText(
-      text.length > 1
-          ? text.substring(0, text.length - 1)
-          : AppStrings.initialDisplayValue,
+      _emptyTypedValues.contains(remaining)
+          ? AppStrings.initialDisplayValue
+          : remaining,
+    );
+  }
+
+  void toggleSign() {
+    if (_isErrorState()) return;
+
+    if (_state.shouldResetDisplay) {
+      _toggleShownValueSign();
+    } else {
+      _toggleTypedTextSign();
+    }
+  }
+
+  void _toggleShownValueSign() {
+    final value = _resolveDisplayValue().valueOrNull;
+    if (value == null || value == 0) return;
+
+    _showEnteredValue(-value);
+    notifyListeners();
+  }
+
+  void _toggleTypedTextSign() {
+    final text = _state.displayText;
+    if (text == AppStrings.initialDisplayValue) return;
+
+    _showTypedText(
+      text.startsWith(AppStrings.subtractionSymbol)
+          ? text.substring(AppStrings.subtractionSymbol.length)
+          : '${AppStrings.subtractionSymbol}$text',
     );
   }
 

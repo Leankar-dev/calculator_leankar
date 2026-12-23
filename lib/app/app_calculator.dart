@@ -1,9 +1,8 @@
+import 'package:calculator_05122025/app/app_theme.dart';
 import 'package:calculator_05122025/controllers/settings_controller.dart';
 import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/pages/calculator_page.dart';
 import 'package:calculator_05122025/pages/splash_page.dart';
-import 'package:calculator_05122025/utils/constants/app_colors.dart';
-import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
@@ -23,18 +22,8 @@ class AppCalculator extends StatelessWidget {
         locale: SettingsController.instance.locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: SettingsController.supportedLocales,
-        theme: const NeumorphicThemeData(
-          baseColor: AppColors.themeBaseLight,
-          lightSource: LightSource.topLeft,
-          depth: AppSizes.appThemeDepthLight,
-          intensity: AppSizes.appThemeIntensityLight,
-        ),
-        darkTheme: const NeumorphicThemeData(
-          baseColor: AppColors.themeBaseDark,
-          lightSource: LightSource.topLeft,
-          depth: AppSizes.appThemeDepthDark,
-          intensity: AppSizes.appThemeIntensityDark,
-        ),
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
         home: SplashPage(
           onFirstFrame: onSplashReady,
           nextPageBuilder: (context) => const CalculatorPage(),

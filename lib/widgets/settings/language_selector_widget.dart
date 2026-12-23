@@ -4,6 +4,7 @@ import 'package:calculator_05122025/models/language_option.dart';
 import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_languages.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class LanguageSelectorWidget extends StatelessWidget {
@@ -30,9 +31,9 @@ class LanguageSelectorWidget extends StatelessWidget {
         children: [
           Text(
             l10n.settingsLanguageSection,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: AppSizes.settingsSectionLabelFontSize,
-              color: AppColors.textMuted,
+              color: context.mutedTextColor,
               fontWeight: FontWeight.w600,
               letterSpacing: AppSizes.settingsSectionLabelLetterSpacing,
             ),

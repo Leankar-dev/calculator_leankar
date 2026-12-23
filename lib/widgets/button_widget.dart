@@ -1,8 +1,8 @@
 import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/utils/constants/app_colors.dart';
-import 'package:calculator_05122025/utils/constants/app_scientific_strings.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
-import 'package:calculator_05122025/utils/constants/app_strings.dart';
+import 'package:calculator_05122025/utils/extensions/button_semantic_label_l10n_extension.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
 import 'package:calculator_05122025/utils/responsive_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
@@ -23,85 +23,6 @@ class ButtonWidget extends StatelessWidget {
     this.semanticLabel,
   });
 
-  String _getSemanticLabel(String text, AppLocalizations l10n) {
-    switch (text) {
-      case AppStrings.divisionSymbol:
-        return l10n.semanticDivide;
-      case AppStrings.multiplicationSymbol:
-        return l10n.semanticMultiply;
-      case AppStrings.subtractionSymbol:
-        return l10n.semanticSubtract;
-      case AppStrings.additionSymbol:
-        return l10n.semanticAdd;
-      case AppStrings.backspaceSymbol:
-        return l10n.semanticBackspace;
-      case AppStrings.percentSymbol:
-        return l10n.semanticPercent;
-      case AppStrings.equalsButtonText:
-        return l10n.semanticEquals;
-      case AppStrings.clearButtonText:
-        return l10n.semanticClear;
-      case AppStrings.decimalSeparator:
-        return l10n.semanticDecimalSeparator;
-      case AppScientificStrings.sin:
-        return l10n.semanticSin;
-      case AppScientificStrings.cos:
-        return l10n.semanticCos;
-      case AppScientificStrings.tan:
-        return l10n.semanticTan;
-      case AppScientificStrings.sinInverse:
-        return l10n.semanticArcsin;
-      case AppScientificStrings.cosInverse:
-        return l10n.semanticArccos;
-      case AppScientificStrings.tanInverse:
-        return l10n.semanticArctan;
-      case AppScientificStrings.log:
-        return l10n.semanticLog;
-      case AppScientificStrings.ln:
-        return l10n.semanticLn;
-      case AppScientificStrings.exp10:
-        return l10n.semanticExp10;
-      case AppScientificStrings.expE:
-        return l10n.semanticExpE;
-      case AppScientificStrings.square:
-        return l10n.semanticSquare;
-      case AppScientificStrings.cube:
-        return l10n.semanticCube;
-      case AppScientificStrings.power:
-        return l10n.semanticPower;
-      case AppScientificStrings.cbrt:
-        return l10n.semanticCubeRoot;
-      case AppScientificStrings.sqrt:
-        return l10n.semanticSqrt;
-      case AppScientificStrings.reciprocal:
-        return l10n.semanticReciprocal;
-      case AppScientificStrings.absoluteValue:
-        return l10n.semanticAbsoluteValue;
-      case AppScientificStrings.factorial:
-        return l10n.semanticFactorial;
-      case AppScientificStrings.permutation:
-        return l10n.semanticPermutation;
-      case AppScientificStrings.pi:
-        return l10n.semanticPi;
-      case AppScientificStrings.euler:
-        return l10n.semanticEuler;
-      case AppScientificStrings.openParen:
-        return l10n.semanticOpenParen;
-      case AppScientificStrings.closeParen:
-        return l10n.semanticCloseParen;
-      case AppScientificStrings.memoryAdd:
-        return l10n.semanticMemoryAdd;
-      case AppScientificStrings.memorySubtract:
-        return l10n.semanticMemorySubtract;
-      case AppScientificStrings.memoryRecall:
-        return l10n.semanticMemoryRecall;
-      case AppScientificStrings.memoryClear:
-        return l10n.semanticMemoryClear;
-      default:
-        return text;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -116,7 +37,7 @@ class ButtonWidget extends StatelessWidget {
         padding: EdgeInsets.all(buttonSpacing),
         child: Semantics(
           button: true,
-          label: semanticLabel ?? _getSemanticLabel(text, l10n),
+          label: semanticLabel ?? l10n.semanticLabelFor(text),
           child: GestureDetector(
             onLongPress: onLongPress,
             child: NeumorphicButton(
@@ -139,18 +60,41 @@ class ButtonWidget extends StatelessWidget {
               ),
               padding: EdgeInsets.all(buttonPadding),
               child: Center(
-                child: Text(
-                  text,
+                child: _ButtonLabel(
+                  text: text,
                   style: TextStyle(
                     fontSize: buttonFontSize,
                     fontWeight: FontWeight.bold,
-                    color: hasCustomColor ? color : AppColors.primaryText,
+                    color: color ?? context.primaryTextColor,
                   ),
                 ),
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _ButtonLabel extends StatelessWidget {
+  final String text;
+  final TextStyle style;
+
+  const _ButtonLabel({required this.text, required this.style});
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Text('', style: style),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(text, style: style, maxLines: 1, softWrap: false),
+          ),
+        ],
       ),
     );
   }

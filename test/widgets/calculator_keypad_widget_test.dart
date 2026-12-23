@@ -13,6 +13,7 @@ void main() {
   late bool clearPressed;
   late bool backspacePressed;
   late bool percentagePressed;
+  late bool toggleSignPressed;
   late bool decimalPressed;
   late bool calculatePressed;
 
@@ -22,6 +23,7 @@ void main() {
     clearPressed = false;
     backspacePressed = false;
     percentagePressed = false;
+    toggleSignPressed = false;
     decimalPressed = false;
     calculatePressed = false;
   });
@@ -33,6 +35,7 @@ void main() {
           onClear: () => clearPressed = true,
           onBackspace: () => backspacePressed = true,
           onPercentage: () => percentagePressed = true,
+          onToggleSign: () => toggleSignPressed = true,
           onDecimal: () => decimalPressed = true,
           onCalculate: () => calculatePressed = true,
           onNumberPressed: (number) => pressedNumbers.add(number),
@@ -108,6 +111,15 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(percentagePressed, isTrue);
+    });
+
+    testWidgets('deve chamar onToggleSign ao pressionar ±', (tester) async {
+      await tester.pumpWidget(createTestWidget());
+
+      await tester.tap(find.text(AppStrings.toggleSignSymbol));
+      await tester.pumpAndSettle();
+
+      expect(toggleSignPressed, isTrue);
     });
 
     testWidgets('deve chamar onDecimal ao pressionar vírgula', (tester) async {

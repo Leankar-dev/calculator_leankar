@@ -125,6 +125,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Altura inválida. Ingrese entre 50 y 250 cm.';
 
   @override
+  String get imcDisclaimer =>
+      'Referencia para adultos. No sustituye la evaluación de un profesional de la salud.';
+
+  @override
   String get imcCalculationError => 'Error al calcular. Verifique los valores.';
 
   @override
@@ -183,6 +187,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get semanticPercent => 'Porcentaje';
+
+  @override
+  String get semanticToggleSign => 'Cambiar signo';
 
   @override
   String get semanticEquals => 'Calcular resultado';

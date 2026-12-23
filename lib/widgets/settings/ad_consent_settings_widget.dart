@@ -1,7 +1,7 @@
 import 'package:calculator_05122025/controllers/ad_consent_controller.dart';
 import 'package:calculator_05122025/l10n/app_localizations.dart';
-import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class AdConsentSettingsWidget extends StatelessWidget {
@@ -28,9 +28,9 @@ class AdConsentSettingsWidget extends StatelessWidget {
         children: [
           Text(
             l10n.settingsAdsSection,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: AppSizes.settingsSectionLabelFontSize,
-              color: AppColors.textMuted,
+              color: context.mutedTextColor,
               fontWeight: FontWeight.w600,
               letterSpacing: AppSizes.settingsSectionLabelLetterSpacing,
             ),
@@ -54,9 +54,9 @@ class AdConsentSettingsWidget extends StatelessWidget {
                     ),
                     Text(
                       l10n.settingsAdsConsentDescription,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: AppSizes.settingsAdsDescriptionFontSize,
-                        color: AppColors.textMuted,
+                        color: context.mutedTextColor,
                       ),
                     ),
                   ],

@@ -2,6 +2,7 @@ import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/models/imc_result.dart';
 import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ImcIdealWeightWidget extends StatelessWidget {
@@ -37,9 +38,9 @@ class ImcIdealWeightWidget extends StatelessWidget {
         const SizedBox(height: AppSizes.imcIdealWeightTopSpacing),
         Text(
           l10n.imcIdealWeightTitle,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppSizes.imcIdealWeightTitleFontSize,
-            color: AppColors.secondaryText,
+            color: context.secondaryTextColor,
             fontWeight: FontWeight.w600,
             letterSpacing: AppSizes.imcIdealWeightTitleLetterSpacing,
           ),
@@ -55,7 +56,7 @@ class ImcIdealWeightWidget extends StatelessWidget {
           children: [
             Text(
               l10n.imcIdealWeightStatusLabel,
-              style: const TextStyle(color: AppColors.secondaryText),
+              style: TextStyle(color: context.secondaryTextColor),
             ),
             _IdealWeightStatusBadge(label: statusLabel, color: statusColor),
           ],
@@ -89,7 +90,7 @@ class _IdealWeightRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: const TextStyle(color: AppColors.secondaryText)),
+        Text(label, style: TextStyle(color: context.secondaryTextColor)),
         Text(
           value,
           style: TextStyle(

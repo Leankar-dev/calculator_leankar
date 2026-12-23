@@ -1152,6 +1152,8 @@ void main() {
               await controller.calculateResult();
             case ',':
               controller.appendDecimal();
+            case '~':
+              controller.toggleSign();
             case '%':
               controller.calculatePercentage();
             case '<':
@@ -1229,6 +1231,37 @@ void main() {
           expect(controller.expressionDisplay, '5 ×');
           await press('2=');
           expect(controller.displayText, '10');
+        });
+      });
+
+      group('M01: trocar o sinal', () {
+        for (final (keys, expected) in [
+          ('5~', '-5'),
+          ('5~~', '5'),
+          ('0~', '0'),
+          ('5+3~=', '2'),
+          ('~5', '5'),
+          ('5~3', '-53'),
+          ('1234~5', '-12345'),
+          ('0,~5', '-0,5'),
+          ('5~<', '0'),
+          ('0,5~<<', '0'),
+          ('12~<', '-1'),
+          ('5+3=~', '-8'),
+          ('5+3=~*2=', '-16'),
+          ('5+3=~7', '7'),
+          ('5-5=~', '0'),
+          ('5+~=', '0'),
+        ]) {
+          test('"$keys" mostra $expected', () async {
+            await press(keys);
+            expect(controller.displayText, expected);
+          });
+        }
+
+        test('é ignorado em estado de erro', () async {
+          await press('5/0=~');
+          expect(controller.state.errorType, ErrorType.divisionByZero);
         });
       });
 

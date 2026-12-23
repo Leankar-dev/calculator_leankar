@@ -324,6 +324,12 @@ abstract class AppLocalizations {
   /// **'Invalid height. Enter between 50 and 250 cm.'**
   String get imcInvalidHeightError;
 
+  /// Health notice shown below the BMI result
+  ///
+  /// In en, this message translates to:
+  /// **'Reference for adults. Not a substitute for assessment by a health professional.'**
+  String get imcDisclaimer;
+
   /// Generic error during BMI calculation
   ///
   /// In en, this message translates to:
@@ -443,6 +449,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Percentage'**
   String get semanticPercent;
+
+  /// Accessibility label for the plus/minus button
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle sign'**
+  String get semanticToggleSign;
 
   /// Accessibility label for equals button
   ///

@@ -24,6 +24,7 @@ void main() {
                 onClear: () {},
                 onBackspace: () {},
                 onPercentage: () {},
+                onToggleSign: () {},
                 onDecimal: () {},
                 onCalculate: () {},
                 onNumberPressed: (_) {},

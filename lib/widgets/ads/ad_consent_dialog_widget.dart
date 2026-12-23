@@ -22,6 +22,10 @@ class AdConsentDialogWidget extends StatelessWidget {
       canPop: false,
       child: Dialog(
         backgroundColor: Colors.transparent,
+        constraints: const BoxConstraints(
+          minWidth: AppSizes.minWidth,
+          maxWidth: AppSizes.maxCalculatorWidth,
+        ),
         child: Neumorphic(
           style: NeumorphicStyle(
             boxShape: NeumorphicBoxShape.roundRect(

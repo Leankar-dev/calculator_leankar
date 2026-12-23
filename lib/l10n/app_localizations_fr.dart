@@ -125,6 +125,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Taille invalide. Entrez entre 50 et 250 cm.';
 
   @override
+  String get imcDisclaimer =>
+      'Référence pour adultes. Ne remplace pas l\'évaluation d\'un professionnel de santé.';
+
+  @override
   String get imcCalculationError => 'Erreur de calcul. Vérifiez les valeurs.';
 
   @override
@@ -183,6 +187,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get semanticPercent => 'Pourcentage';
+
+  @override
+  String get semanticToggleSign => 'Changer le signe';
 
   @override
   String get semanticEquals => 'Calculer le résultat';

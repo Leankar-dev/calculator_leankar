@@ -11,7 +11,7 @@ flutter_native_splash:
   web: true
 
   android_12:
-    image: "assets/images/logo_home_fundo_transparente.png"
+    image: "assets/splash/android12_logo.png"
     color: "#EAF4FF"
     icon_background_color: "#FFFFFF"
 

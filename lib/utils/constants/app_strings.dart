@@ -11,6 +11,7 @@ class AppStrings {
 
   static const String backspaceSymbol = '\u{232B}';
   static const String percentSymbol = '\u{0025}';
+  static const String toggleSignSymbol = '\u{00B1}';
   static const String additionSymbol = '\u{002B}';
   static const String subtractionSymbol = '\u{002D}';
   static const String multiplicationSymbol = '\u{00D7}';

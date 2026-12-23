@@ -1,4 +1,4 @@
-import 'package:calculator_05122025/utils/constants/app_colors.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class AppBarTitleWidget extends StatelessWidget {
@@ -14,7 +14,7 @@ class AppBarTitleWidget extends StatelessWidget {
         text,
         style: Theme.of(context).textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.bold,
-          color: AppColors.primaryText,
+          color: context.primaryTextColor,
         ),
       ),
     );

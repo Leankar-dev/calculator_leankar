@@ -8,14 +8,15 @@ import 'package:calculator_05122025/pages/imc_calculator_page.dart';
 import 'package:calculator_05122025/pages/scientific_calculator_page.dart';
 import 'package:calculator_05122025/pages/settings_page.dart';
 import 'package:calculator_05122025/services/logger_service.dart';
-import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:calculator_05122025/utils/enums/ad_consent_load_status.dart';
 import 'package:calculator_05122025/utils/enums/calculator_key_action.dart';
-import 'package:calculator_05122025/utils/enums/error_type.dart';
 import 'package:calculator_05122025/utils/enums/operations_type.dart';
-import 'package:calculator_05122025/utils/keyboard/calculator_key_resolver.dart';
+import 'package:calculator_05122025/utils/extensions/error_type_l10n_extension.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
+import 'package:calculator_05122025/utils/history_sheet_launcher.dart';
+import 'package:calculator_05122025/utils/mixins/calculator_keyboard_handler_mixin.dart';
 import 'package:calculator_05122025/utils/mixins/clipboard_feedback_mixin.dart';
 import 'package:calculator_05122025/utils/responsive_utils.dart';
 import 'package:calculator_05122025/widgets/ads/ad_banner_footer_widget.dart';
@@ -24,7 +25,6 @@ import 'package:calculator_05122025/widgets/app_bar_title_widget.dart';
 import 'package:calculator_05122025/widgets/app_drawer_widget.dart';
 import 'package:calculator_05122025/widgets/calculator_footer_widget.dart';
 import 'package:calculator_05122025/widgets/calculator_keypad_widget.dart';
-import 'package:calculator_05122025/widgets/history_bottom_sheet.dart';
 import 'package:calculator_05122025/widgets/landscape_layout_widget.dart';
 import 'package:calculator_05122025/widgets/portrait_layout_widget.dart';
 import 'package:flutter/services.dart';
@@ -40,7 +40,9 @@ class CalculatorPage extends StatefulWidget {
 }
 
 class _CalculatorPageState extends State<CalculatorPage>
-    with ClipboardFeedbackMixin<CalculatorPage> {
+    with
+        ClipboardFeedbackMixin<CalculatorPage>,
+        CalculatorKeyboardHandlerMixin<CalculatorPage> {
   late final CalculatorController _controller;
   late final bool _ownsController;
   final FocusNode _focusNode = FocusNode();
@@ -124,56 +126,20 @@ class _CalculatorPageState extends State<CalculatorPage>
   }
 
   void _showHistory() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) => HistoryBottomSheet(
-        history: _controller.history,
-        onItemTap: _controller.useHistoryResult,
-        onClearHistory: _controller.clearHistory,
-      ),
+    HistorySheetLauncher.show(
+      context,
+      history: _controller.history,
+      onItemTap: _controller.useHistoryResult,
+      onClearHistory: _controller.clearHistory,
     );
   }
 
-  String _resolveDisplayText(AppLocalizations l10n) {
-    final errorType = _controller.state.errorType;
-    if (errorType == null) return _controller.displayText;
-    switch (errorType) {
-      case ErrorType.divisionByZero:
-        return l10n.errorDivisionByZero;
-      case ErrorType.infinity:
-        return l10n.errorInfinity;
-      case ErrorType.notANumber:
-        return l10n.errorNan;
-      case ErrorType.overflow:
-        return l10n.errorOverflow;
-      default:
-        return l10n.errorGeneric;
-    }
-  }
+  String _resolveDisplayText(AppLocalizations l10n) =>
+      _controller.state.errorType?.displayMessage(l10n) ??
+      _controller.displayText;
 
-  void _handleKeyEvent(KeyEvent event) {
-    if (event is! KeyDownEvent) return;
-
-    try {
-      final action = CalculatorKeyResolver.resolve(event);
-      if (action != null) {
-        _runKeyAction(action, event.character);
-        return;
-      }
-      _runBasicCalculatorKey(event.character);
-    } catch (e, stackTrace) {
-      logger.error(
-        'Erro ao processar evento de teclado',
-        tag: 'CalculatorPage',
-        error: e,
-        stackTrace: stackTrace,
-      );
-    }
-  }
-
-  void _runKeyAction(CalculatorKeyAction action, String? character) {
+  @override
+  void runKeyAction(CalculatorKeyAction action, String? character) {
     switch (action) {
       case CalculatorKeyAction.copy:
         copyWithFeedback(_controller.copyToClipboard);
@@ -202,7 +168,8 @@ class _CalculatorPageState extends State<CalculatorPage>
     }
   }
 
-  void _runBasicCalculatorKey(String? character) {
+  @override
+  void runExtraKey(String? character) {
     if (character == AppStrings.percentSymbol) {
       _controller.calculatePercentage();
       return;
@@ -251,7 +218,7 @@ class _CalculatorPageState extends State<CalculatorPage>
               ),
               padding: const EdgeInsets.all(AppSizes.appBarMenuButtonPadding),
               onPressed: () => Scaffold.of(context).openEndDrawer(),
-              child: const Icon(Icons.menu, color: AppColors.iconMuted),
+              child: Icon(Icons.menu, color: context.mutedIconColor),
             ),
           ),
         ],
@@ -270,7 +237,7 @@ class _CalculatorPageState extends State<CalculatorPage>
               child: KeyboardListener(
                 focusNode: _focusNode,
                 autofocus: true,
-                onKeyEvent: _handleKeyEvent,
+                onKeyEvent: handleKeyEvent,
                 child: ListenableBuilder(
                   listenable: _controller,
                   builder: (context, child) {
@@ -325,6 +292,7 @@ class _CalculatorKeypadSection extends StatelessWidget {
       onClear: controller.clearDisplay,
       onBackspace: controller.backspace,
       onPercentage: controller.calculatePercentage,
+      onToggleSign: controller.toggleSign,
       onDecimal: controller.appendDecimal,
       onCalculate: controller.calculateResult,
       onNumberPressed: controller.appendNumber,

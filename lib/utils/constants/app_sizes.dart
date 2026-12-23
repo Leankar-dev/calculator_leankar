@@ -183,6 +183,11 @@ class AppSizes {
   static const double imcResetButtonIntensity = 0.6;
   static const double imcResetButtonPadding = 10.0;
   static const double imcErrorFontSize = 13.0;
+  static const double imcResetButtonTrailingSpacing = 8.0;
+  static const double imcInputLabelSpacing = 8.0;
+  static const double imcDisclaimerFontSize = 12.0;
+  static const double imcResultToDisclaimerSpacing = 16.0;
+  static const Duration imcResultScrollDuration = Duration(milliseconds: 300);
 
   static const double imcIdealWeightSectionSpacing = 16.0;
   static const double imcIdealWeightTopSpacing = 8.0;

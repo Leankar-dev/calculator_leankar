@@ -1,6 +1,6 @@
-import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class CalculatorFooterWidget extends StatelessWidget {
@@ -14,9 +14,9 @@ class CalculatorFooterWidget extends StatelessWidget {
       ),
       child: Text(
         AppStrings.settingsWebsiteUrl,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: AppSizes.footerFontSize,
-          color: AppColors.link,
+          color: context.secondaryTextColor,
         ),
       ),
     );

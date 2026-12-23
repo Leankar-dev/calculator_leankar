@@ -3,21 +3,11 @@ import 'dart:ui';
 import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/contrast_ratio.dart';
+
 void main() {
   const titleMinimumContrast = 7.0;
   const taglineMinimumContrast = 4.5;
-
-  double contrastRatio(Color foreground, Color background) {
-    final foregroundLuminance = foreground.computeLuminance();
-    final backgroundLuminance = background.computeLuminance();
-    final lighter = foregroundLuminance > backgroundLuminance
-        ? foregroundLuminance
-        : backgroundLuminance;
-    final darker = foregroundLuminance > backgroundLuminance
-        ? backgroundLuminance
-        : foregroundLuminance;
-    return (lighter + 0.05) / (darker + 0.05);
-  }
 
   final backgrounds = <String, Color>{
     'início do gradiente': AppColors.splashGradientStart,

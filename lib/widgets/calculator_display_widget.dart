@@ -1,5 +1,6 @@
 import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
 import 'package:calculator_05122025/utils/responsive_utils.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
@@ -89,7 +90,7 @@ class _DisplayContent extends StatelessWidget {
                       expressionDisplay,
                       style: TextStyle(
                         fontSize: expressionFontSize,
-                        color: AppColors.secondaryText,
+                        color: context.secondaryTextColor,
                       ),
                     ),
                   ),
@@ -102,7 +103,7 @@ class _DisplayContent extends StatelessWidget {
                   style: TextStyle(
                     fontSize: displayFontSize,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.primaryText,
+                    color: context.primaryTextColor,
                   ),
                   maxLines: 1,
                 ),

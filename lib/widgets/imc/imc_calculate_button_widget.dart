@@ -28,7 +28,7 @@ class ImcCalculateButtonWidget extends StatelessWidget {
         style: const TextStyle(
           fontSize: AppSizes.imcCalculateButtonFontSize,
           fontWeight: FontWeight.bold,
-          color: Colors.white,
+          color: AppColors.imcButtonLabel,
         ),
       ),
     );

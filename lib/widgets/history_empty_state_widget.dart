@@ -1,6 +1,6 @@
 import 'package:calculator_05122025/l10n/app_localizations.dart';
-import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class HistoryEmptyStateWidget extends StatelessWidget {
@@ -15,17 +15,17 @@ class HistoryEmptyStateWidget extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
+            Icon(
               Icons.history,
               size: AppSizes.historyEmptyIconSize,
-              color: AppColors.iconDisabled,
+              color: context.disabledContentColor,
             ),
             const SizedBox(height: AppSizes.historyEmptyIconSpacing),
             Text(
               l10n.historyEmptyMessage,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: AppSizes.historyEmptyFontSize,
-                color: AppColors.secondaryText,
+                color: context.secondaryTextColor,
               ),
             ),
           ],

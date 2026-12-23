@@ -1,7 +1,7 @@
 import 'package:calculator_05122025/l10n/app_localizations.dart';
-import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -50,9 +50,9 @@ class _AppInfoCardWidgetState extends State<AppInfoCardWidget> {
         children: [
           Text(
             l10n.settingsAboutSection,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: AppSizes.settingsSectionLabelFontSize,
-              color: AppColors.textMuted,
+              color: context.mutedTextColor,
               fontWeight: FontWeight.w600,
               letterSpacing: AppSizes.settingsSectionLabelLetterSpacing,
             ),
@@ -103,8 +103,8 @@ class _InfoRow extends StatelessWidget {
             width: AppSizes.settingsInfoLabelWidth,
             child: Text(
               label,
-              style: const TextStyle(
-                color: AppColors.textMuted,
+              style: TextStyle(
+                color: context.mutedTextColor,
                 fontSize: AppSizes.settingsInfoFontSize,
               ),
             ),

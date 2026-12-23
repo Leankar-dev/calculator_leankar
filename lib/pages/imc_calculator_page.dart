@@ -4,8 +4,12 @@ import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:calculator_05122025/utils/enums/imc_error_type.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
+import 'package:calculator_05122025/widgets/app_back_button_widget.dart';
 import 'package:calculator_05122025/widgets/app_bar_title_widget.dart';
+import 'package:calculator_05122025/widgets/centered_content_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_calculate_button_widget.dart';
+import 'package:calculator_05122025/widgets/imc/imc_disclaimer_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_input_field_widget.dart';
 import 'package:calculator_05122025/widgets/imc/imc_result_card_widget.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
@@ -21,6 +25,7 @@ class _ImcCalculatorPageState extends State<ImcCalculatorPage> {
   final ImcController _controller = ImcController();
   final TextEditingController _weightTextController = TextEditingController();
   final TextEditingController _heightTextController = TextEditingController();
+  final GlobalKey _resultKey = GlobalKey();
 
   @override
   void dispose() {
@@ -34,6 +39,25 @@ class _ImcCalculatorPageState extends State<ImcCalculatorPage> {
     _controller.reset();
     _weightTextController.clear();
     _heightTextController.clear();
+  }
+
+  void _onCalculate() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    _controller.calculate();
+    if (!_controller.hasResult) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToResult());
+  }
+
+  void _scrollToResult() {
+    final resultContext = _resultKey.currentContext;
+    if (resultContext == null) return;
+    Scrollable.ensureVisible(
+      resultContext,
+      duration: MediaQuery.disableAnimationsOf(resultContext)
+          ? Duration.zero
+          : AppSizes.imcResultScrollDuration,
+      curve: Curves.easeOut,
+    );
   }
 
   String _resolveErrorMessage(AppLocalizations l10n) {
@@ -55,19 +79,7 @@ class _ImcCalculatorPageState extends State<ImcCalculatorPage> {
     return Scaffold(
       backgroundColor: NeumorphicTheme.baseColor(context),
       appBar: NeumorphicAppBar(
-        leading: NeumorphicButton(
-          onPressed: () => Navigator.of(context).pop(),
-          style: const NeumorphicStyle(
-            boxShape: NeumorphicBoxShape.circle(),
-            depth: AppSizes.appBarMenuButtonDepth,
-            intensity: AppSizes.appBarMenuButtonIntensity,
-          ),
-          padding: const EdgeInsets.all(AppSizes.appBarMenuButtonPadding),
-          child: const Icon(
-            Icons.arrow_back_ios_new,
-            color: AppColors.primaryText,
-          ),
-        ),
+        leading: const AppBackButtonWidget(),
         title: AppBarTitleWidget(text: l10n.imcPageTitle),
         actions: [
           NeumorphicButton(
@@ -78,9 +90,9 @@ class _ImcCalculatorPageState extends State<ImcCalculatorPage> {
             ),
             padding: const EdgeInsets.all(AppSizes.imcResetButtonPadding),
             onPressed: _onReset,
-            child: const Icon(Icons.refresh, color: AppColors.iconMuted),
+            child: Icon(Icons.refresh, color: context.mutedIconColor),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSizes.imcResetButtonTrailingSpacing),
         ],
       ),
       body: SafeArea(
@@ -89,49 +101,61 @@ class _ImcCalculatorPageState extends State<ImcCalculatorPage> {
           builder: (context, child) {
             return SingleChildScrollView(
               padding: const EdgeInsets.all(AppSizes.imcBodyPadding),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ImcInputFieldWidget(
-                    label: l10n.imcWeightLabel,
-                    unit: AppStrings.imcWeightUnit,
-                    hint: AppStrings.imcWeightHint,
-                    controller: _weightTextController,
-                    onChanged: _controller.setWeight,
-                  ),
-                  const SizedBox(height: AppSizes.imcInputSpacing),
-                  ImcInputFieldWidget(
-                    label: l10n.imcHeightLabel,
-                    unit: AppStrings.imcHeightUnit,
-                    hint: AppStrings.imcHeightHint,
-                    controller: _heightTextController,
-                    onChanged: _controller.setHeight,
-                  ),
-                  const SizedBox(height: AppSizes.imcErrorBottomSpacing),
-                  if (_controller.hasError)
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        bottom: AppSizes.imcErrorBottomSpacing,
-                      ),
-                      child: Text(
-                        _resolveErrorMessage(l10n),
-                        style: const TextStyle(
-                          color: AppColors.clearButton,
-                          fontSize: AppSizes.imcErrorFontSize,
+              child: CenteredContentWidget(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ImcInputFieldWidget(
+                      label: l10n.imcWeightLabel,
+                      unit: AppStrings.imcWeightUnit,
+                      hint: AppStrings.imcWeightHint,
+                      controller: _weightTextController,
+                      onChanged: _controller.setWeight,
+                      textInputAction: TextInputAction.next,
+                    ),
+                    const SizedBox(height: AppSizes.imcInputSpacing),
+                    ImcInputFieldWidget(
+                      label: l10n.imcHeightLabel,
+                      unit: AppStrings.imcHeightUnit,
+                      hint: AppStrings.imcHeightHint,
+                      controller: _heightTextController,
+                      onChanged: _controller.setHeight,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: _onCalculate,
+                    ),
+                    const SizedBox(height: AppSizes.imcErrorBottomSpacing),
+                    if (_controller.hasError)
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          bottom: AppSizes.imcErrorBottomSpacing,
                         ),
-                        textAlign: TextAlign.center,
+                        child: Text(
+                          _resolveErrorMessage(l10n),
+                          style: const TextStyle(
+                            color: AppColors.clearButton,
+                            fontSize: AppSizes.imcErrorFontSize,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    Center(
+                      child: ImcCalculateButtonWidget(
+                        onPressed: _onCalculate,
                       ),
                     ),
-                  Center(
-                    child: ImcCalculateButtonWidget(
-                      onPressed: _controller.calculate,
-                    ),
-                  ),
-                  if (_controller.hasResult) ...[
-                    const SizedBox(height: AppSizes.imcButtonToResultSpacing),
-                    ImcResultCardWidget(result: _controller.result!),
+                    if (_controller.hasResult) ...[
+                      const SizedBox(height: AppSizes.imcButtonToResultSpacing),
+                      ImcResultCardWidget(
+                        key: _resultKey,
+                        result: _controller.result!,
+                      ),
+                      const SizedBox(
+                        height: AppSizes.imcResultToDisclaimerSpacing,
+                      ),
+                      const ImcDisclaimerWidget(),
+                    ],
                   ],
-                ],
+                ),
               ),
             );
           },

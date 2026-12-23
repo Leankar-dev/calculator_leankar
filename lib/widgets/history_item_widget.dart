@@ -1,7 +1,7 @@
 import 'package:calculator_05122025/models/calculation_history.dart';
-import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:intl/intl.dart';
 
@@ -45,9 +45,9 @@ class HistoryItemWidget extends StatelessWidget {
                 children: [
                   Text(
                     item.expression,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: AppSizes.historyItemExpressionFontSize,
-                      color: AppColors.secondaryText,
+                      color: context.secondaryTextColor,
                     ),
                   ),
                   const SizedBox(height: AppSizes.historyItemInnerSpacing),
@@ -64,9 +64,9 @@ class HistoryItemWidget extends StatelessWidget {
             ),
             Text(
               dateFormat.format(item.timestamp.toLocal()),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: AppSizes.historyItemTimestampFontSize,
-                color: AppColors.textMuted,
+                color: context.mutedTextColor,
               ),
             ),
           ],

@@ -1,23 +1,23 @@
 import 'package:calculator_05122025/controllers/scientific_calculator_controller.dart';
 import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/services/logger_service.dart';
-import 'package:calculator_05122025/utils/constants/app_colors.dart';
 import 'package:calculator_05122025/utils/constants/app_scientific_lexemes.dart';
 import 'package:calculator_05122025/utils/constants/app_scientific_strings.dart';
 import 'package:calculator_05122025/utils/constants/app_sizes.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:calculator_05122025/utils/enums/calculator_key_action.dart';
-import 'package:calculator_05122025/utils/enums/scientific_error_type.dart';
 import 'package:calculator_05122025/utils/enums/scientific_function_type.dart';
-import 'package:calculator_05122025/utils/keyboard/calculator_key_resolver.dart';
+import 'package:calculator_05122025/utils/extensions/scientific_error_type_l10n_extension.dart';
+import 'package:calculator_05122025/utils/extensions/theme_colors_extension.dart';
+import 'package:calculator_05122025/utils/history_sheet_launcher.dart';
+import 'package:calculator_05122025/utils/mixins/calculator_keyboard_handler_mixin.dart';
 import 'package:calculator_05122025/utils/mixins/clipboard_feedback_mixin.dart';
 import 'package:calculator_05122025/utils/responsive_utils.dart';
+import 'package:calculator_05122025/widgets/app_back_button_widget.dart';
 import 'package:calculator_05122025/widgets/app_bar_title_widget.dart';
-import 'package:calculator_05122025/widgets/history_bottom_sheet.dart';
 import 'package:calculator_05122025/widgets/landscape_layout_widget.dart';
 import 'package:calculator_05122025/widgets/portrait_layout_widget.dart';
 import 'package:calculator_05122025/widgets/scientific/scientific_keypad_widget.dart';
-import 'package:flutter/services.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class ScientificCalculatorPage extends StatefulWidget {
@@ -31,7 +31,9 @@ class ScientificCalculatorPage extends StatefulWidget {
 }
 
 class _ScientificCalculatorPageState extends State<ScientificCalculatorPage>
-    with ClipboardFeedbackMixin<ScientificCalculatorPage> {
+    with
+        ClipboardFeedbackMixin<ScientificCalculatorPage>,
+        CalculatorKeyboardHandlerMixin<ScientificCalculatorPage> {
   late final ScientificCalculatorController _controller;
   late final bool _ownsController;
   final FocusNode _focusNode = FocusNode();
@@ -66,49 +68,12 @@ class _ScientificCalculatorPageState extends State<ScientificCalculatorPage>
     super.dispose();
   }
 
-  String _resolveDisplayText(AppLocalizations l10n) {
-    final errorType = _controller.state.errorType;
-    if (errorType == null) return _controller.resultDisplay;
-    switch (errorType) {
-      case ScientificErrorType.syntaxError:
-      case ScientificErrorType.emptyExpression:
-        return l10n.scientificErrorSyntax;
-      case ScientificErrorType.unbalancedParens:
-        return l10n.scientificErrorParens;
-      case ScientificErrorType.domainError:
-        return l10n.scientificErrorDomain;
-      case ScientificErrorType.factorialDomainError:
-        return l10n.scientificErrorFactorialDomain;
-      case ScientificErrorType.factorialOverflow:
-        return l10n.scientificErrorFactorialOverflow;
-      case ScientificErrorType.divisionByZero:
-        return l10n.scientificErrorDivisionByZero;
-      case ScientificErrorType.overflow:
-        return l10n.scientificErrorOverflow;
-    }
-  }
+  String _resolveDisplayText(AppLocalizations l10n) =>
+      _controller.state.errorType?.displayMessage(l10n) ??
+      _controller.resultDisplay;
 
-  void _handleKeyEvent(KeyEvent event) {
-    if (event is! KeyDownEvent) return;
-
-    try {
-      final action = CalculatorKeyResolver.resolve(event);
-      if (action != null) {
-        _runKeyAction(action, event.character);
-        return;
-      }
-      _runScientificKey(event.character);
-    } catch (e, stackTrace) {
-      logger.error(
-        'Erro ao processar evento de teclado',
-        tag: 'ScientificCalculatorPage',
-        error: e,
-        stackTrace: stackTrace,
-      );
-    }
-  }
-
-  void _runKeyAction(CalculatorKeyAction action, String? character) {
+  @override
+  void runKeyAction(CalculatorKeyAction action, String? character) {
     switch (action) {
       case CalculatorKeyAction.copy:
         copyWithFeedback(_controller.copyToClipboard);
@@ -137,7 +102,8 @@ class _ScientificCalculatorPageState extends State<ScientificCalculatorPage>
     }
   }
 
-  void _runScientificKey(String? character) {
+  @override
+  void runExtraKey(String? character) {
     if (character == null) return;
 
     switch (character.toLowerCase()) {
@@ -167,15 +133,11 @@ class _ScientificCalculatorPageState extends State<ScientificCalculatorPage>
   }
 
   void _showHistory() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) => HistoryBottomSheet(
-        history: _controller.history,
-        onItemTap: _controller.useHistoryResult,
-        onClearHistory: _controller.clearHistory,
-      ),
+    HistorySheetLauncher.show(
+      context,
+      history: _controller.history,
+      onItemTap: _controller.useHistoryResult,
+      onClearHistory: _controller.clearHistory,
     );
   }
 
@@ -185,19 +147,7 @@ class _ScientificCalculatorPageState extends State<ScientificCalculatorPage>
     return Scaffold(
       backgroundColor: NeumorphicTheme.baseColor(context),
       appBar: NeumorphicAppBar(
-        leading: NeumorphicButton(
-          onPressed: () => Navigator.of(context).pop(),
-          style: const NeumorphicStyle(
-            boxShape: NeumorphicBoxShape.circle(),
-            depth: AppSizes.appBarMenuButtonDepth,
-            intensity: AppSizes.appBarMenuButtonIntensity,
-          ),
-          padding: const EdgeInsets.all(AppSizes.appBarMenuButtonPadding),
-          child: const Icon(
-            Icons.arrow_back_ios_new,
-            color: AppColors.primaryText,
-          ),
-        ),
+        leading: const AppBackButtonWidget(),
         title: AppBarTitleWidget(text: l10n.scientificPageTitle),
         centerTitle: true,
         actions: [
@@ -209,7 +159,7 @@ class _ScientificCalculatorPageState extends State<ScientificCalculatorPage>
               intensity: AppSizes.appBarMenuButtonIntensity,
             ),
             padding: const EdgeInsets.all(AppSizes.appBarMenuButtonPadding),
-            child: const Icon(Icons.history, color: AppColors.iconMuted),
+            child: Icon(Icons.history, color: context.mutedIconColor),
           ),
         ],
       ),
@@ -217,7 +167,7 @@ class _ScientificCalculatorPageState extends State<ScientificCalculatorPage>
         child: KeyboardListener(
           focusNode: _focusNode,
           autofocus: true,
-          onKeyEvent: _handleKeyEvent,
+          onKeyEvent: handleKeyEvent,
           child: ListenableBuilder(
             listenable: _controller,
             builder: (context, child) {

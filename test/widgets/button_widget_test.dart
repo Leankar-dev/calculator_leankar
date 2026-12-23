@@ -89,6 +89,70 @@ void main() {
       expect(find.byType(NeumorphicButton), findsOneWidget);
     });
 
+    for (final (locale, expectedLabel) in [
+      (const Locale('pt', 'BR'), 'Dividir'),
+      (const Locale('en'), 'Divide'),
+    ]) {
+      testWidgets('leitor de tela anuncia só "$expectedLabel" em $locale', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          L10nTestApp(
+            locale: locale,
+            child: Scaffold(
+              body: Row(
+                children: [ButtonWidget(text: '÷', onPressed: () {})],
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          tester.getSemantics(find.byType(NeumorphicButton)),
+          matchesSemantics(
+            label: expectedLabel,
+            isButton: true,
+            hasTapAction: true,
+          ),
+        );
+      });
+    }
+
+    testWidgets('rótulo longo fica em uma linha e não muda a altura', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        L10nTestApp(
+          child: Scaffold(
+            body: SingleChildScrollView(
+              child: SizedBox(
+                width: 250,
+                child: Row(
+                  children: [
+                    for (final label in ['DEG', 'SHIFT', '7', '8'])
+                      ButtonWidget(text: label, onPressed: () {}),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final buttons = find.byType(NeumorphicButton);
+      final heights = [
+        for (var index = 0; index < 4; index++)
+          tester.getSize(buttons.at(index)).height,
+      ];
+      expect(heights.toSet(), hasLength(1));
+      expect(
+        tester.getRect(find.text('SHIFT')).width,
+        lessThanOrEqualTo(tester.getRect(buttons.at(1)).width),
+      );
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('deve estar dentro de um Expanded', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
