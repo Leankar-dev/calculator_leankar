@@ -3,6 +3,7 @@
         android:label="Calculator Leankar"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
+        android:allowBackup="true"
         android:enableOnBackInvokedCallback="true">
         <activity
             android:name=".MainActivity"
