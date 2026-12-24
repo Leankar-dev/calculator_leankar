@@ -145,6 +145,9 @@
   "imcIdealWeightBelow": "Below ideal",
   "@imcIdealWeightBelow": { "description": "Status when weight is below healthy BMI range" },
 
+  "imcClassificationTableTitle": "WHO CLASSIFICATION",
+  "@imcClassificationTableTitle": { "description": "Title of the BMI reference table" },
+
   "imcClassificationUnderweight": "Underweight",
   "@imcClassificationUnderweight": { "description": "BMI classification label" },
 

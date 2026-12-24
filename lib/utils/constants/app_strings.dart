@@ -56,6 +56,9 @@ class AppStrings {
 
   static const String imcWeightUnit = 'kg';
   static const String imcHeightUnit = 'cm';
+  static const String imcUnit = 'kg/m²';
+  static const String imcBelowPrefix = '< ';
+  static const String imcAtLeastPrefix = '≥ ';
   static const String imcWeightHint = '70,0';
   static const String imcHeightHint = '170';
   static const String imcRangeSeparator = ' – ';

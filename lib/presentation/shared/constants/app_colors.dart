@@ -15,13 +15,16 @@ class AppColors {
   static const Color primaryTextDark = Color(0xE6FFFFFF);
   static const Color secondaryTextLight = Color(0xFF757575);
   static const Color secondaryTextDark = Color(0xFFCCCCCC);
+  static const Color supportingTextLight = Color(0xFF555B63);
+  static const Color supportingTextDark = Color(0xFFCCCCCC);
+  static const Color errorTextLight = Color(0xFFB3261E);
+  static const Color errorTextDark = Color(0xFFF4A9A4);
   static const Color mutedTextLight = Color(0xFF9E9E9E);
   static const Color mutedTextDark = Color(0xFFB8B8B8);
   static const Color mutedIconLight = Color(0xFF616161);
   static const Color mutedIconDark = Color(0xFFCCCCCC);
   static const Color disabledContentLight = Color(0xFFBDBDBD);
   static const Color disabledContentDark = Color(0xFF757575);
-  static const Color inputHint = Color(0xFFBDBDBD);
 
   static const Color clearHistoryText = Color(0xFFEF5350);
 
@@ -36,7 +39,11 @@ class AppColors {
 
   static const Color imcButton = Color(0xFF2E7D32);
   static const Color imcButtonLabel = Color(0xFFFFFFFF);
-  static const Color imcGaugeTrack = Color(0x339E9E9E);
+  static const Color imcAccentLight = imcButton;
+  static const Color imcAccentDark = imcNormal;
+  static const double imcGaugeInactiveAlpha = 0.35;
+  static const double imcHighlightAlpha = 0.2;
+  static const double imcHintAlpha = 0.6;
 
   static const Color scientificShiftActive = Color(0xFFBA68C8);
   static const Color scientificFunction = Color(0xFF4DB6AC);

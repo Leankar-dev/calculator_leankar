@@ -1,7 +1,9 @@
 import 'package:calculator_05122025/domain/entities/imc_result.dart';
 import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/presentation/imc/imc_classification_color_extension.dart';
-import 'package:calculator_05122025/presentation/shared/constants/app_colors.dart';
+import 'package:calculator_05122025/presentation/imc/widgets/imc_detail_row_widget.dart';
+import 'package:calculator_05122025/presentation/imc/widgets/imc_section_title_widget.dart';
+import 'package:calculator_05122025/presentation/imc/widgets/imc_status_pill_widget.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
 import 'package:calculator_05122025/presentation/shared/theme/theme_colors_extension.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,93 +13,39 @@ class ImcIdealWeightWidget extends StatelessWidget {
 
   const ImcIdealWeightWidget({super.key, required this.result});
 
-  Color _statusColor() {
-    final diff = result.idealWeightDifference;
-    if (diff == 0.0) return AppColors.imcNormal;
-    if (diff < 0) return AppColors.imcUnderweight;
-    return result.classification.color;
-  }
+  bool get _isWithinRange => result.idealWeightDifference == 0.0;
 
   String _statusLabel(AppLocalizations l10n) {
-    final diff = result.idealWeightDifference;
-    if (diff == 0.0) return l10n.imcIdealWeightOnRange;
-    if (diff < 0) return l10n.imcIdealWeightBelow;
+    if (_isWithinRange) return l10n.imcIdealWeightOnRange;
+    if (result.idealWeightDifference < 0) return l10n.imcIdealWeightBelow;
     return l10n.imcIdealWeightAbove;
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final statusColor = _statusColor();
-    final statusLabel = _statusLabel(l10n);
-    final isWithinRange = result.idealWeightDifference == 0.0;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Divider(),
-        const SizedBox(height: AppSizes.imcIdealWeightTopSpacing),
-        Text(
-          l10n.imcIdealWeightTitle,
-          style: TextStyle(
-            fontSize: AppSizes.imcIdealWeightTitleFontSize,
-            color: context.secondaryTextColor,
-            fontWeight: FontWeight.w600,
-            letterSpacing: AppSizes.imcIdealWeightTitleLetterSpacing,
-          ),
-        ),
-        const SizedBox(height: AppSizes.imcIdealWeightInnerSpacing),
-        _IdealWeightRow(
+        ImcSectionTitleWidget(text: l10n.imcIdealWeightTitle),
+        const SizedBox(height: AppSizes.imcSectionTitleSpacing),
+        ImcDetailRowWidget(
           label: l10n.imcIdealWeightRangeLabel,
-          value: result.formattedIdealWeightRange,
+          trailing: _DetailValue(text: result.formattedIdealWeightRange),
         ),
-        const SizedBox(height: AppSizes.imcIdealWeightInnerSpacing),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              l10n.imcIdealWeightStatusLabel,
-              style: TextStyle(color: context.secondaryTextColor),
-            ),
-            _IdealWeightStatusBadge(label: statusLabel, color: statusColor),
-          ],
-        ),
-        if (!isWithinRange) ...[
-          const SizedBox(height: AppSizes.imcIdealWeightInnerSpacing),
-          _IdealWeightRow(
+        if (!_isWithinRange) ...[
+          const SizedBox(height: AppSizes.imcDetailRowSpacing),
+          ImcDetailRowWidget(
             label: l10n.imcIdealWeightDiffLabel,
-            value: result.formattedIdealWeightDifference,
-            valueColor: statusColor,
+            trailing: _DetailValue(text: result.formattedIdealWeightDifference),
           ),
         ],
-      ],
-    );
-  }
-}
-
-class _IdealWeightRow extends StatelessWidget {
-  final String label;
-  final String value;
-  final Color? valueColor;
-
-  const _IdealWeightRow({
-    required this.label,
-    required this.value,
-    this.valueColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(label, style: TextStyle(color: context.secondaryTextColor)),
-        Text(
-          value,
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: AppSizes.imcResultDetailFontSize,
-            color: valueColor,
+        const SizedBox(height: AppSizes.imcDetailRowSpacing),
+        ImcDetailRowWidget(
+          label: l10n.imcIdealWeightStatusLabel,
+          trailing: ImcStatusPillWidget(
+            label: _statusLabel(l10n),
+            color: result.classification.color,
           ),
         ),
       ],
@@ -105,36 +53,19 @@ class _IdealWeightRow extends StatelessWidget {
   }
 }
 
-class _IdealWeightStatusBadge extends StatelessWidget {
-  final String label;
-  final Color color;
+class _DetailValue extends StatelessWidget {
+  final String text;
 
-  const _IdealWeightStatusBadge({required this.label, required this.color});
+  const _DetailValue({required this.text});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSizes.imcIdealWeightStatusPaddingH,
-        vertical: AppSizes.imcIdealWeightStatusPaddingV,
-      ),
-      decoration: BoxDecoration(
-        color: color.withAlpha(38),
-        borderRadius: BorderRadius.circular(
-          AppSizes.imcIdealWeightStatusBorderRadius,
-        ),
-        border: Border.all(
-          color: color,
-          width: AppSizes.imcIdealWeightStatusBorderWidth,
-        ),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: color,
-          fontWeight: FontWeight.bold,
-          fontSize: AppSizes.imcIdealWeightStatusFontSize,
-        ),
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: AppSizes.imcDetailFontSize,
+        fontWeight: FontWeight.w600,
+        color: context.primaryTextColor,
       ),
     );
   }

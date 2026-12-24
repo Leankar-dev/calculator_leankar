@@ -396,6 +396,12 @@ abstract class AppLocalizations {
   /// **'Below ideal'**
   String get imcIdealWeightBelow;
 
+  /// Title of the BMI reference table
+  ///
+  /// In en, this message translates to:
+  /// **'WHO CLASSIFICATION'**
+  String get imcClassificationTableTitle;
+
   /// BMI classification label
   ///
   /// In en, this message translates to:

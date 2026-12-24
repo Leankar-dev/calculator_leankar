@@ -163,6 +163,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imcIdealWeightBelow => 'Below ideal';
 
   @override
+  String get imcClassificationTableTitle => 'WHO CLASSIFICATION';
+
+  @override
   String get imcClassificationUnderweight => 'Underweight';
 
   @override

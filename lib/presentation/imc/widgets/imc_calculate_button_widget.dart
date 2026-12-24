@@ -10,13 +10,14 @@ class ImcCalculateButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     return NeumorphicButton(
-      style: const NeumorphicStyle(
+      style: NeumorphicStyle(
         depth: AppSizes.imcCalculateButtonDepth,
         intensity: AppSizes.imcCalculateButtonIntensity,
         color: AppColors.imcButton,
-        boxShape: NeumorphicBoxShape.stadium(),
+        boxShape: NeumorphicBoxShape.roundRect(
+          BorderRadius.circular(AppSizes.imcInputBorderRadius),
+        ),
       ),
       padding: const EdgeInsets.symmetric(
         horizontal: AppSizes.imcCalculateButtonPaddingH,
@@ -24,10 +25,11 @@ class ImcCalculateButtonWidget extends StatelessWidget {
       ),
       onPressed: onPressed,
       child: Text(
-        l10n.imcCalculateButton,
+        AppLocalizations.of(context).imcCalculateButton,
+        textAlign: TextAlign.center,
         style: const TextStyle(
           fontSize: AppSizes.imcCalculateButtonFontSize,
-          fontWeight: FontWeight.bold,
+          fontWeight: FontWeight.w600,
           color: AppColors.imcButtonLabel,
         ),
       ),

@@ -163,6 +163,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get imcIdealWeightBelow => 'En dessous de l\'idéal';
 
   @override
+  String get imcClassificationTableTitle => 'CLASSIFICATION DE L\'OMS';
+
+  @override
   String get imcClassificationUnderweight => 'Insuffisance pondérale';
 
   @override

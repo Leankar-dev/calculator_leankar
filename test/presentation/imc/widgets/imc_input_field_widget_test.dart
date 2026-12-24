@@ -1,4 +1,5 @@
 import 'package:calculator_05122025/presentation/imc/widgets/imc_input_field_widget.dart';
+import 'package:calculator_05122025/presentation/shared/constants/app_colors.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
@@ -13,13 +14,18 @@ void main() {
     textController.dispose();
   });
 
-  Widget buildTestWidget({void Function(String)? onChanged}) {
+  Widget buildTestWidget({
+    void Function(String)? onChanged,
+    bool hasError = false,
+  }) {
     return NeumorphicApp(
       home: Scaffold(
         body: ImcInputFieldWidget(
           label: 'Peso',
           unit: 'kg',
           hint: '70,0',
+          icon: Icons.monitor_weight_outlined,
+          hasError: hasError,
           controller: textController,
           onChanged: onChanged ?? (_) {},
           textInputAction: TextInputAction.done,
@@ -28,7 +34,28 @@ void main() {
     );
   }
 
+  Color? borderColor(WidgetTester tester) =>
+      tester.widget<Neumorphic>(find.byType(Neumorphic)).style?.border.color;
+
   group('ImcInputFieldWidget', () {
+    testWidgets('tocar na unidade foca o campo e mostra a borda', (
+      tester,
+    ) async {
+      await tester.pumpWidget(buildTestWidget());
+      expect(borderColor(tester), Colors.transparent);
+
+      await tester.tap(find.text('kg'));
+      await tester.pumpAndSettle();
+
+      expect(borderColor(tester), AppColors.imcAccentLight);
+    });
+
+    testWidgets('erro muda a cor da borda', (tester) async {
+      await tester.pumpWidget(buildTestWidget(hasError: true));
+
+      expect(borderColor(tester), AppColors.errorTextLight);
+    });
+
     testWidgets('deve renderizar o label', (tester) async {
       await tester.pumpWidget(buildTestWidget());
 

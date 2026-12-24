@@ -33,7 +33,7 @@ Uma calculadora Flutter com design neumórfico moderno, desenvolvida seguindo as
 - Copiar/colar resultados (Ctrl+C / Ctrl+V)
 - Formatação automática de números grandes
 - Calculadora científica (trigonometria em graus/radianos, logaritmos, raiz, potência, fatorial, parênteses e memória)
-- Calculadora de IMC com classificação, peso ideal e aviso de uso
+- Calculadora de IMC com classificação, tabela de referência, peso ideal e aviso de uso
 - Layout para celular e tablet, com rotação liberada em telas grandes
 - Tela de configurações (tema e idioma)
 - Suporte a 5 idiomas: inglês, espanhol, francês, italiano e português (Brasil)
@@ -174,7 +174,7 @@ A Flutter calculator with modern neumorphic design, developed following best pra
 - Copy/paste results (Ctrl+C / Ctrl+V)
 - Automatic formatting for large numbers
 - Scientific calculator (trigonometry in degrees/radians, logarithms, square root, power, factorial, parentheses and memory)
-- BMI calculator with classification, ideal weight and usage notice
+- BMI calculator with classification, reference table, ideal weight and usage notice
 - Phone and tablet layouts, with rotation enabled on large screens
 - Settings screen (theme and language)
 - Support for 5 languages: English, Spanish, French, Italian, and Portuguese (Brazil)
@@ -315,7 +315,7 @@ Una calculadora Flutter con diseño neumórfico moderno, desarrollada siguiendo 
 - Copiar/pegar resultados (Ctrl+C / Ctrl+V)
 - Formato automático para números grandes
 - Calculadora científica (trigonometría en grados/radianes, logaritmos, raíz, potencia, factorial, paréntesis y memoria)
-- Calculadora de IMC con clasificación, peso ideal y aviso de uso
+- Calculadora de IMC con clasificación, tabla de referencia, peso ideal y aviso de uso
 - Diseño para móvil y tableta, con rotación habilitada en pantallas grandes
 - Pantalla de configuración (tema e idioma)
 - Soporte para 5 idiomas: inglés, español, francés, italiano y portugués (Brasil)

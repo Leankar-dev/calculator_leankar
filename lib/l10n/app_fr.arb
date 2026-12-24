@@ -50,6 +50,7 @@
   "imcIdealWeightOnRange": "Dans la plage idéale",
   "imcIdealWeightAbove": "Au-dessus de l'idéal",
   "imcIdealWeightBelow": "En dessous de l'idéal",
+  "imcClassificationTableTitle": "CLASSIFICATION DE L'OMS",
   "imcClassificationUnderweight": "Insuffisance pondérale",
   "imcClassificationNormal": "Poids normal",
   "imcClassificationOverweight": "Surpoids",

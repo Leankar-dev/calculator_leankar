@@ -1,5 +1,8 @@
+import 'package:calculator_05122025/domain/enums/imc_classification.dart';
 import 'package:calculator_05122025/presentation/imc/imc_calculator_page.dart';
 import 'package:calculator_05122025/presentation/imc/widgets/imc_calculate_button_widget.dart';
+import 'package:calculator_05122025/presentation/imc/widgets/imc_classification_badge_widget.dart';
+import 'package:calculator_05122025/presentation/imc/widgets/imc_classification_table_widget.dart';
 import 'package:calculator_05122025/presentation/imc/widgets/imc_disclaimer_widget.dart';
 import 'package:calculator_05122025/presentation/imc/widgets/imc_input_field_widget.dart';
 import 'package:calculator_05122025/presentation/imc/widgets/imc_result_card_widget.dart';
@@ -9,6 +12,7 @@ import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 import '../../helpers/l10n_test_app.dart';
 import '../../helpers/roboto_font_loader.dart';
+import '../../helpers/text_scaled_box.dart';
 
 void main() {
   setUpAll(RobotoFontLoader.load);
@@ -18,6 +22,11 @@ void main() {
       child: ImcCalculatorPage(),
     );
   }
+
+  final resultLabel = find.descendant(
+    of: find.byType(ImcClassificationBadgeWidget),
+    matching: find.text('Peso normal'),
+  );
 
   group('ImcCalculatorPage', () {
     testWidgets('deve carregar sem erros com campos e botão visíveis', (
@@ -66,7 +75,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
 
       expect(find.byType(ImcResultCardWidget), findsOneWidget);
-      expect(find.text('Peso normal'), findsOneWidget);
+      expect(resultLabel, findsOneWidget);
     });
 
     testWidgets('botão reset deve limpar campos e resultado', (tester) async {
@@ -156,6 +165,69 @@ void main() {
       expect(find.byType(ImcDisclaimerWidget), findsOneWidget);
     });
 
+    testWidgets('a tabela aparece antes do resultado e destaca a faixa', (
+      tester,
+    ) async {
+      await tester.pumpWidget(buildTestWidget());
+      ImcClassificationTableWidget table() =>
+          tester.widget(find.byType(ImcClassificationTableWidget));
+      expect(table().current, isNull);
+
+      await fillAndFocusHeight(tester);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(table().current, ImcClassification.normal);
+    });
+
+    testWidgets('o erro marca só o campo inválido', (tester) async {
+      await tester.pumpWidget(buildTestWidget());
+      await tester.enterText(find.byType(TextField).first, '70');
+      await tester.enterText(find.byType(TextField).last, '10');
+
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      final fields = tester
+          .widgetList<ImcInputFieldWidget>(find.byType(ImcInputFieldWidget))
+          .map((field) => field.hasError);
+      expect(fields, [false, true]);
+      expect(find.textContaining('Altura inválida'), findsOneWidget);
+    });
+
+    for (final (size, textScale, sideBySide) in const [
+      (Size(360, 780), 1.0, true),
+      (Size(280, 653), 1.0, false),
+      (Size(360, 780), 2.0, false),
+    ]) {
+      testWidgets('layout em $size com texto ${textScale}x', (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = size;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          L10nTestApp(
+            child: TextScaledBox(
+              textScale: textScale,
+              child: const ImcCalculatorPage(),
+            ),
+          ),
+        );
+        final fields = find.byType(ImcInputFieldWidget);
+        final isSideBySide =
+            tester.getTopLeft(fields.first).dy ==
+            tester.getTopLeft(fields.last).dy;
+        expect(isSideBySide, sideBySide);
+
+        await tester.enterText(find.byType(TextField).first, '120');
+        await tester.enterText(find.byType(TextField).last, '170');
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(ImcResultCardWidget), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
     testWidgets('o resultado fica visível em tela baixa', (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(360, 480);
@@ -166,7 +238,7 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
 
-      expect(find.text('Peso normal').hitTestable(), findsOneWidget);
+      expect(resultLabel.hitTestable(), findsOneWidget);
     });
   });
 }

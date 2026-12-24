@@ -1,18 +1,15 @@
 import 'package:calculator_05122025/app/app_scope.dart';
-import 'package:calculator_05122025/domain/enums/imc_error_type.dart';
 import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/presentation/imc/imc_view_model.dart';
-import 'package:calculator_05122025/presentation/imc/widgets/imc_calculate_button_widget.dart';
+import 'package:calculator_05122025/presentation/imc/widgets/imc_classification_table_widget.dart';
 import 'package:calculator_05122025/presentation/imc/widgets/imc_disclaimer_widget.dart';
-import 'package:calculator_05122025/presentation/imc/widgets/imc_input_field_widget.dart';
+import 'package:calculator_05122025/presentation/imc/widgets/imc_form_widget.dart';
 import 'package:calculator_05122025/presentation/imc/widgets/imc_result_card_widget.dart';
-import 'package:calculator_05122025/presentation/shared/constants/app_colors.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
 import 'package:calculator_05122025/presentation/shared/theme/theme_colors_extension.dart';
 import 'package:calculator_05122025/presentation/shared/widgets/app_back_button_widget.dart';
 import 'package:calculator_05122025/presentation/shared/widgets/app_bar_title_widget.dart';
 import 'package:calculator_05122025/presentation/shared/widgets/centered_content_widget.dart';
-import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class ImcCalculatorPage extends StatefulWidget {
@@ -67,19 +64,6 @@ class _ImcCalculatorPageState extends State<ImcCalculatorPage> {
     );
   }
 
-  String _resolveErrorMessage(AppLocalizations l10n) {
-    switch (_viewModel.errorType) {
-      case ImcErrorType.invalidWeight:
-        return l10n.imcInvalidWeightError;
-      case ImcErrorType.invalidHeight:
-        return l10n.imcInvalidHeightError;
-      case ImcErrorType.calculationError:
-        return l10n.imcCalculationError;
-      case null:
-        return '';
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -107,59 +91,29 @@ class _ImcCalculatorPageState extends State<ImcCalculatorPage> {
         child: ListenableBuilder(
           listenable: _viewModel,
           builder: (context, child) {
+            final result = _viewModel.result;
             return SingleChildScrollView(
               padding: const EdgeInsets.all(AppSizes.imcBodyPadding),
               child: CenteredContentWidget(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ImcInputFieldWidget(
-                      label: l10n.imcWeightLabel,
-                      unit: AppStrings.imcWeightUnit,
-                      hint: AppStrings.imcWeightHint,
-                      controller: _weightTextController,
-                      onChanged: _viewModel.setWeight,
-                      textInputAction: TextInputAction.next,
+                    ImcFormWidget(
+                      viewModel: _viewModel,
+                      weightController: _weightTextController,
+                      heightController: _heightTextController,
+                      onCalculate: _onCalculate,
                     ),
-                    const SizedBox(height: AppSizes.imcInputSpacing),
-                    ImcInputFieldWidget(
-                      label: l10n.imcHeightLabel,
-                      unit: AppStrings.imcHeightUnit,
-                      hint: AppStrings.imcHeightHint,
-                      controller: _heightTextController,
-                      onChanged: _viewModel.setHeight,
-                      textInputAction: TextInputAction.done,
-                      onSubmitted: _onCalculate,
+                    const SizedBox(height: AppSizes.imcSectionSpacing),
+                    if (result != null) ...[
+                      ImcResultCardWidget(key: _resultKey, result: result),
+                      const SizedBox(height: AppSizes.imcSectionSpacing),
+                    ],
+                    ImcClassificationTableWidget(
+                      current: result?.classification,
                     ),
-                    const SizedBox(height: AppSizes.imcInputToButtonSpacing),
-                    if (_viewModel.hasError)
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          bottom: AppSizes.imcErrorBottomSpacing,
-                        ),
-                        child: Text(
-                          _resolveErrorMessage(l10n),
-                          style: const TextStyle(
-                            color: AppColors.clearButton,
-                            fontSize: AppSizes.imcErrorFontSize,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    Center(
-                      child: ImcCalculateButtonWidget(
-                        onPressed: _onCalculate,
-                      ),
-                    ),
-                    if (_viewModel.hasResult) ...[
-                      const SizedBox(height: AppSizes.imcButtonToResultSpacing),
-                      ImcResultCardWidget(
-                        key: _resultKey,
-                        result: _viewModel.result!,
-                      ),
-                      const SizedBox(
-                        height: AppSizes.imcResultToDisclaimerSpacing,
-                      ),
+                    if (result != null) ...[
+                      const SizedBox(height: AppSizes.imcSectionSpacing),
                       const ImcDisclaimerWidget(),
                     ],
                   ],

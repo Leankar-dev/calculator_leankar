@@ -22,6 +22,8 @@ class ImcViewModel extends ChangeNotifier {
   ImcErrorType? get errorType => _state.errorType;
   bool get hasResult => result != null;
   bool get hasError => errorType != null;
+  bool get hasWeightError => errorType == ImcErrorType.invalidWeight;
+  bool get hasHeightError => errorType == ImcErrorType.invalidHeight;
 
   void setWeight(String value) {
     _update(

@@ -50,6 +50,7 @@
   "imcIdealWeightOnRange": "Dentro do ideal",
   "imcIdealWeightAbove": "Acima do ideal",
   "imcIdealWeightBelow": "Abaixo do ideal",
+  "imcClassificationTableTitle": "CLASSIFICAÇÃO DA OMS",
   "imcClassificationUnderweight": "Abaixo do peso",
   "imcClassificationNormal": "Peso normal",
   "imcClassificationOverweight": "Sobrepeso",

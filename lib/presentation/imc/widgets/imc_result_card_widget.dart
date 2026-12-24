@@ -3,9 +3,10 @@ import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/presentation/imc/widgets/imc_classification_badge_widget.dart';
 import 'package:calculator_05122025/presentation/imc/widgets/imc_gauge_widget.dart';
 import 'package:calculator_05122025/presentation/imc/widgets/imc_ideal_weight_widget.dart';
+import 'package:calculator_05122025/presentation/imc/widgets/imc_metric_widget.dart';
+import 'package:calculator_05122025/presentation/imc/widgets/imc_section_card_widget.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
-import 'package:calculator_05122025/presentation/shared/theme/theme_colors_extension.dart';
-import 'package:gusto_neumorphic/gusto_neumorphic.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ImcResultCardWidget extends StatelessWidget {
   final ImcResult result;
@@ -15,36 +16,29 @@ class ImcResultCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Neumorphic(
-      style: NeumorphicStyle(
-        depth: AppSizes.imcResultCardDepth,
-        intensity: AppSizes.imcResultCardIntensity,
-        boxShape: NeumorphicBoxShape.roundRect(
-          const BorderRadius.all(
-            Radius.circular(AppSizes.imcResultCardBorderRadius),
-          ),
-        ),
-      ),
-      padding: const EdgeInsets.all(AppSizes.imcResultCardPadding),
+    return ImcSectionCardWidget(
       child: Column(
         children: [
-          ImcGaugeWidget(
-            imc: result.imc,
-            classification: result.classification,
+          _ResultHeadline(result: result),
+          const SizedBox(height: AppSizes.imcResultBlockSpacing),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: ImcMetricWidget(
+                  label: l10n.imcWeightLabel,
+                  value: result.formattedWeight,
+                ),
+              ),
+              Expanded(
+                child: ImcMetricWidget(
+                  label: l10n.imcHeightLabel,
+                  value: result.formattedHeight,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: AppSizes.imcResultGaugeToBadgeSpacing),
-          ImcClassificationBadgeWidget(classification: result.classification),
-          const SizedBox(height: AppSizes.imcResultBadgeToDetailSpacing),
-          _DetailRow(
-            label: l10n.imcWeightLabel,
-            value: result.formattedWeight,
-          ),
-          const SizedBox(height: AppSizes.imcResultDetailRowSpacing),
-          _DetailRow(
-            label: l10n.imcHeightLabel,
-            value: result.formattedHeight,
-          ),
-          const SizedBox(height: AppSizes.imcIdealWeightSectionSpacing),
+          const Divider(height: AppSizes.imcResultBlockSpacing * 2),
           ImcIdealWeightWidget(result: result),
         ],
       ),
@@ -52,29 +46,28 @@ class ImcResultCardWidget extends StatelessWidget {
   }
 }
 
-class _DetailRow extends StatelessWidget {
-  final String label;
-  final String value;
+class _ResultHeadline extends StatelessWidget {
+  final ImcResult result;
 
-  const _DetailRow({required this.label, required this.value});
+  const _ResultHeadline({required this.result});
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          label,
-          style: TextStyle(color: context.secondaryTextColor),
+    return Semantics(
+      liveRegion: true,
+      child: MergeSemantics(
+        child: Column(
+          children: [
+            ImcGaugeWidget(
+              imc: result.imc,
+              formattedImc: result.formattedImc,
+              classification: result.classification,
+            ),
+            const SizedBox(height: AppSizes.imcResultGaugeToBadgeSpacing),
+            ImcClassificationBadgeWidget(classification: result.classification),
+          ],
         ),
-        Text(
-          value,
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: AppSizes.imcResultDetailFontSize,
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
