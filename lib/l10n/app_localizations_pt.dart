@@ -376,7 +376,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get splashTagline => 'Calcule tudo. Em um só app.';
 
   @override
-  String get splashSemanticLabel => 'Leankar Calc, carregando';
+  String get splashSemanticLabel => 'Calculator Leankar, carregando';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -750,5 +750,5 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get splashTagline => 'Calcule tudo. Em um só app.';
 
   @override
-  String get splashSemanticLabel => 'Leankar Calc, carregando';
+  String get splashSemanticLabel => 'Calculator Leankar, carregando';
 }

@@ -19,32 +19,32 @@ void main() {
     _SplashTexts(
       locale: Locale('pt', 'BR'),
       tagline: 'Calcule tudo. Em um só app.',
-      semanticLabel: 'Leankar Calc, carregando',
+      semanticLabel: 'Calculator Leankar, carregando',
     ),
     _SplashTexts(
       locale: Locale('pt'),
       tagline: 'Calcule tudo. Em um só app.',
-      semanticLabel: 'Leankar Calc, carregando',
+      semanticLabel: 'Calculator Leankar, carregando',
     ),
     _SplashTexts(
       locale: Locale('en'),
       tagline: 'Calculate everything. In one app.',
-      semanticLabel: 'Leankar Calc, loading',
+      semanticLabel: 'Calculator Leankar, loading',
     ),
     _SplashTexts(
       locale: Locale('es'),
       tagline: 'Calcula todo. En una sola app.',
-      semanticLabel: 'Leankar Calc, cargando',
+      semanticLabel: 'Calculator Leankar, cargando',
     ),
     _SplashTexts(
       locale: Locale('it'),
       tagline: 'Calcola tutto. In una sola app.',
-      semanticLabel: 'Leankar Calc, caricamento',
+      semanticLabel: 'Calculator Leankar, caricamento',
     ),
     _SplashTexts(
       locale: Locale('fr'),
       tagline: 'Calculez tout. Dans une seule appli.',
-      semanticLabel: 'Leankar Calc, chargement',
+      semanticLabel: 'Calculator Leankar, chargement',
     ),
   ];
 
@@ -63,7 +63,7 @@ void main() {
 
         test('splashSemanticLabel está traduzida e inclui a marca', () {
           expect(l10n.splashSemanticLabel, expected.semanticLabel);
-          expect(l10n.splashSemanticLabel, startsWith('Leankar Calc'));
+          expect(l10n.splashSemanticLabel, startsWith('Calculator Leankar'));
         });
       });
     }

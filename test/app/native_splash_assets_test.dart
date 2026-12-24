@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -24,4 +25,28 @@ void main() {
       });
     }
   }
+
+  for (final folder in ['drawable', 'drawable-v21']) {
+    test('Android 7 a 11 centraliza o logo sem esticar em $folder', () {
+      final background = File(
+        '$resourcesPath/$folder/launch_background.xml',
+      ).readAsStringSync();
+
+      expect(
+        background,
+        contains('android:gravity="center" android:src="@drawable/splash"'),
+      );
+      expect(
+        background,
+        contains('android:gravity="fill" android:src="@drawable/background"'),
+      );
+    });
+  }
+
+  test('logo do Android 7 a 11 tem a largura inicial da splash animada', () {
+    final file = File('$resourcesPath/drawable-mdpi/splash.png');
+    final header = ByteData.sublistView(file.readAsBytesSync());
+
+    expect(header.getUint32(pngWidthOffset), AppSizes.splashNativeLogoWidth);
+  });
 }

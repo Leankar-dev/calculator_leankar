@@ -211,7 +211,10 @@ void main() {
 
       await pumpUntilRunning(tester);
 
-      expect(find.bySemanticsLabel('Leankar Calc, carregando'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Calculator Leankar, carregando'),
+        findsOneWidget,
+      );
       handle.dispose();
       await tester.pumpAndSettle();
     });

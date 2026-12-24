@@ -353,6 +353,6 @@
   "splashTagline": "Calculate everything. In one app.",
   "@splashTagline": { "description": "Tagline shown under the app name on the splash screen" },
 
-  "splashSemanticLabel": "Leankar Calc, loading",
+  "splashSemanticLabel": "Calculator Leankar, loading",
   "@splashSemanticLabel": { "description": "Screen reader label for the splash screen" }
 }

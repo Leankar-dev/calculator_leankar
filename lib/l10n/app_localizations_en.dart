@@ -376,5 +376,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashTagline => 'Calculate everything. In one app.';
 
   @override
-  String get splashSemanticLabel => 'Leankar Calc, loading';
+  String get splashSemanticLabel => 'Calculator Leankar, loading';
 }

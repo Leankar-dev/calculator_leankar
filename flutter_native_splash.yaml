@@ -2,7 +2,8 @@ flutter_native_splash:
   background_image: "assets/splash/background_gradient.png"
   image: "assets/images/logo_home_fundo_transparente.png"
 
-  android_gravity: fill
+  image_android: "assets/splash/android_legacy_logo.png"
+  android_gravity: center
   ios_content_mode: scaleAspectFill
   web_image_mode: cover
 

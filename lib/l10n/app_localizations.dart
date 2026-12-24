@@ -819,7 +819,7 @@ abstract class AppLocalizations {
   /// Screen reader label for the splash screen
   ///
   /// In en, this message translates to:
-  /// **'Leankar Calc, loading'**
+  /// **'Calculator Leankar, loading'**
   String get splashSemanticLabel;
 }
 
