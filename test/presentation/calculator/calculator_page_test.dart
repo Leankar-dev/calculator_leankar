@@ -1,9 +1,11 @@
 import 'package:calculator_05122025/presentation/calculator/calculator_page.dart';
 import 'package:calculator_05122025/presentation/calculator/widgets/calculator_keypad_widget.dart';
+import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
 import 'package:calculator_05122025/presentation/shared/widgets/calculator_display_widget.dart';
+import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 import '../../helpers/l10n_test_app.dart';
 
@@ -38,6 +40,21 @@ void main() {
       await tester.pumpWidget(createTestWidget());
 
       expect(find.text('CALCULATOR'), findsOneWidget);
+    });
+
+    testWidgets('logo preenche todo o espaço reservado na barra', (
+      tester,
+    ) async {
+      await tester.pumpWidget(createTestWidget());
+
+      final logo = find.image(const AssetImage(AppStrings.homeLogoAssetPath));
+      final tile = find.ancestor(of: logo, matching: find.byType(Neumorphic));
+
+      expect(
+        tester.getSize(logo),
+        const Size(AppSizes.appBarLogoWidth, AppSizes.appBarLogoHeight),
+      );
+      expect(tester.getSize(tile.first), tester.getSize(logo));
     });
 
     testWidgets('deve exibir "0" inicialmente no display', (tester) async {

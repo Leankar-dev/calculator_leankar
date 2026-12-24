@@ -209,10 +209,11 @@ class _CalculatorPageState extends State<CalculatorPage>
               lightSource: LightSource.topLeft,
               color: NeumorphicTheme.baseColor(context),
             ),
-            padding: const EdgeInsets.all(AppSizes.appBarLogoPadding),
             child: Image.asset(
-              AppStrings.logoAssetPath,
+              AppStrings.homeLogoAssetPath,
+              width: AppSizes.appBarLogoWidth,
               height: AppSizes.appBarLogoHeight,
+              fit: BoxFit.cover,
             ),
           ),
         ),

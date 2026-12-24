@@ -52,11 +52,11 @@ class AppSizes {
   static const double appThemeDepthDark = 6.0;
   static const double appThemeIntensityDark = 0.3;
 
-  static const double appBarLogoHeight = 40.0;
+  static const double appBarLogoWidth = 56.0;
+  static const double appBarLogoHeight = 52.0;
   static const double appBarLogoBorderRadius = 10.0;
   static const double appBarLogoDepth = 6.0;
   static const double appBarLogoIntensity = 0.8;
-  static const double appBarLogoPadding = 6.0;
   static const double appBarMenuButtonPadding = 12.0;
   static const double appBarMenuButtonDepth = 2.0;
   static const double appBarMenuButtonIntensity = 0.6;
