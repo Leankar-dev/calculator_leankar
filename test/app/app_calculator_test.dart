@@ -3,6 +3,7 @@ import 'package:calculator_05122025/app/app_dependencies.dart';
 import 'package:calculator_05122025/presentation/calculator/calculator_page.dart';
 import 'package:calculator_05122025/presentation/splash/app_splash_timeline.dart';
 import 'package:calculator_05122025/presentation/splash/splash_page.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -44,6 +45,30 @@ void main() {
       expect(find.byType(CalculatorPage), findsOneWidget);
       expect(find.byType(SplashPage), findsNothing);
     });
+
+    for (final (themeMode, iconBrightness) in const [
+      (ThemeMode.light, Brightness.dark),
+      (ThemeMode.dark, Brightness.light),
+    ]) {
+      testWidgets('ícones da barra de status contrastam com $themeMode', (
+        tester,
+      ) async {
+        await dependencies.settings.setThemeMode(themeMode);
+        await tester.pumpWidget(AppCalculator(dependencies: dependencies));
+        await tester.pump(beforeStart);
+        expect(
+          SystemChrome.latestStyle?.statusBarIconBrightness,
+          Brightness.dark,
+        );
+
+        await pumpThroughSplash(tester);
+
+        expect(
+          SystemChrome.latestStyle?.statusBarIconBrightness,
+          iconBrightness,
+        );
+      });
+    }
 
     testWidgets('chama onSplashReady uma única vez', (tester) async {
       var calls = 0;
