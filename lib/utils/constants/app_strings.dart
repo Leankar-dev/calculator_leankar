@@ -22,8 +22,7 @@ class AppStrings {
 
   static const String appTitle = 'Calculator App';
   static const String appName = 'Calculator Leankar';
-  static const String logoAssetPath = 'assets/images/logo5.png';
-  static const String homeLogoAssetPath = 'assets/images/logo6.png';
+  static const String logoAssetPath = 'assets/images/logo6.png';
   static const String developerLogoAssetPath =
       'assets/images/logo_leankar.jpeg';
   static const String splashLogoAssetPath =

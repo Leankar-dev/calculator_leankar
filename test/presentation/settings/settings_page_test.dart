@@ -5,6 +5,8 @@ import 'package:calculator_05122025/presentation/settings/settings_page.dart';
 import 'package:calculator_05122025/presentation/settings/widgets/app_info_card_widget.dart';
 import 'package:calculator_05122025/presentation/settings/widgets/language_selector_widget.dart';
 import 'package:calculator_05122025/presentation/settings/widgets/theme_selector_widget.dart';
+import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
+import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -52,6 +54,19 @@ void main() {
       expect(find.byType(ThemeSelectorWidget), findsOneWidget);
       expect(find.byType(LanguageSelectorWidget), findsOneWidget);
       expect(find.byType(AppInfoCardWidget), findsOneWidget);
+    });
+
+    testWidgets('logo preenche todo o espaço reservado', (tester) async {
+      await tester.pumpWidget(buildTestWidget());
+
+      final logo = find.image(const AssetImage(AppStrings.logoAssetPath));
+      final tile = find.ancestor(of: logo, matching: find.byType(Neumorphic));
+
+      expect(
+        tester.getSize(logo),
+        const Size(AppSizes.settingsLogoWidth, AppSizes.settingsLogoHeight),
+      );
+      expect(tester.getSize(tile.first), tester.getSize(logo));
     });
 
     testWidgets('deve exibir título Configurações na AppBar', (tester) async {

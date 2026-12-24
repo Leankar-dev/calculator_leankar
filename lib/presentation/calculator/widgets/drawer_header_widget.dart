@@ -23,10 +23,11 @@ class DrawerHeaderWidget extends StatelessWidget {
               depth: AppSizes.drawerLogoDepth,
               intensity: AppSizes.drawerLogoIntensity,
             ),
-            padding: const EdgeInsets.all(AppSizes.drawerLogoPadding),
             child: Image.asset(
               AppStrings.logoAssetPath,
+              width: AppSizes.drawerLogoWidth,
               height: AppSizes.drawerLogoHeight,
+              fit: BoxFit.cover,
               excludeFromSemantics: true,
             ),
           ),

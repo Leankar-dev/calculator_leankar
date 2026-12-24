@@ -1,7 +1,7 @@
 # Calculadora Neumórfica / Neumorphic Calculator / Calculadora Neumórfica
 
 <p align="center">
-  <img src="assets/images/logo.png" alt="Logo" width="100">
+  <img src="assets/images/logo6.png" alt="Logo" width="100">
 </p>
 
 ---

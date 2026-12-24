@@ -47,7 +47,7 @@ void main() {
     ) async {
       await tester.pumpWidget(createTestWidget());
 
-      final logo = find.image(const AssetImage(AppStrings.homeLogoAssetPath));
+      final logo = find.image(const AssetImage(AppStrings.logoAssetPath));
       final tile = find.ancestor(of: logo, matching: find.byType(Neumorphic));
 
       expect(

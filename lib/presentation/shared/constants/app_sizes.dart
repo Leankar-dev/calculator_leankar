@@ -70,11 +70,11 @@ class AppSizes {
 
   static const double drawerPadding = 16.0;
   static const double drawerHeaderPaddingV = 8.0;
-  static const double drawerLogoHeight = 32.0;
+  static const double drawerLogoWidth = 52.0;
+  static const double drawerLogoHeight = 48.0;
   static const double drawerLogoBorderRadius = 12.0;
   static const double drawerLogoDepth = 4.0;
   static const double drawerLogoIntensity = 0.6;
-  static const double drawerLogoPadding = 8.0;
   static const double drawerLogoTitleSpacing = 14.0;
   static const double drawerTitleFontSize = 18.0;
   static const double drawerTaglineFontSize = 12.0;
@@ -130,11 +130,11 @@ class AppSizes {
   static const double settingsLogoToSectionSpacing = 40.0;
   static const double settingsSectionSpacing = 24.0;
   static const double settingsBottomSpacing = 16.0;
-  static const double settingsLogoHeight = 80.0;
+  static const double settingsLogoWidth = 130.0;
+  static const double settingsLogoHeight = 120.0;
   static const double settingsLogoBorderRadius = 24.0;
   static const double settingsLogoDepth = 8.0;
   static const double settingsLogoIntensity = 0.8;
-  static const double settingsLogoPadding = 20.0;
 
   static const double settingsCardDepth = 4.0;
   static const double settingsCardIntensity = 0.6;

@@ -74,10 +74,11 @@ class _AppLogoSection extends StatelessWidget {
           lightSource: LightSource.topLeft,
           color: NeumorphicTheme.baseColor(context),
         ),
-        padding: const EdgeInsets.all(AppSizes.settingsLogoPadding),
         child: Image.asset(
           AppStrings.logoAssetPath,
+          width: AppSizes.settingsLogoWidth,
           height: AppSizes.settingsLogoHeight,
+          fit: BoxFit.cover,
         ),
       ),
     );

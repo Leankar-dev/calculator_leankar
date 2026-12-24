@@ -210,7 +210,7 @@ class _CalculatorPageState extends State<CalculatorPage>
               color: NeumorphicTheme.baseColor(context),
             ),
             child: Image.asset(
-              AppStrings.homeLogoAssetPath,
+              AppStrings.logoAssetPath,
               width: AppSizes.appBarLogoWidth,
               height: AppSizes.appBarLogoHeight,
               fit: BoxFit.cover,
