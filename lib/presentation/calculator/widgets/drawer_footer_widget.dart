@@ -1,6 +1,6 @@
+import 'package:calculator_05122025/presentation/calculator/widgets/website_link_widget.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_colors.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
-import 'package:calculator_05122025/presentation/shared/theme/theme_colors_extension.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,27 +34,7 @@ class DrawerFooterWidget extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSizes.drawerWebsiteSpacing),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.language,
-              size: AppSizes.drawerWebsiteIconSize,
-              color: context.secondaryTextColor,
-            ),
-            const SizedBox(width: AppSizes.drawerWebsiteIconSpacing),
-            Flexible(
-              child: Text(
-                AppStrings.settingsWebsiteUrl,
-                style: TextStyle(
-                  fontSize: AppSizes.drawerWebsiteFontSize,
-                  fontWeight: FontWeight.w500,
-                  color: context.secondaryTextColor,
-                ),
-              ),
-            ),
-          ],
-        ),
+        const WebsiteLinkWidget(),
       ],
     );
   }

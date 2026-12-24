@@ -98,6 +98,8 @@
   "settingsEmailLabel": "E-mail",
   "@settingsEmailLabel": { "description": "Label for e-mail row in about card" },
 
+  "websiteOpenError": "Couldn't open the website",
+  "@websiteOpenError": { "description": "Snackbar when the website cannot be opened" },
   "settingsWebsiteLabel": "Website",
   "@settingsWebsiteLabel": { "description": "Label for website row in about card" },
 

@@ -300,6 +300,12 @@ abstract class AppLocalizations {
   /// **'E-mail'**
   String get settingsEmailLabel;
 
+  /// Snackbar when the website cannot be opened
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the website'**
+  String get websiteOpenError;
+
   /// Label for website row in about card
   ///
   /// In en, this message translates to:

@@ -95,9 +95,8 @@ class AppSizes {
   static const double drawerDeveloperLogoMaxWidth = 300.0;
   static const double drawerDeveloperLogoAspectRatio = 1.5;
   static const double drawerDeveloperLogoBorderRadius = 16.0;
-  static const double drawerWebsiteSpacing = 12.0;
+  static const double drawerWebsiteSpacing = 4.0;
   static const double drawerWebsiteIconSize = 16.0;
-  static const double drawerWebsiteIconSpacing = 6.0;
   static const double drawerWebsiteFontSize = 14.0;
 
   static const double historySheetMaxHeightRatio = 0.6;

@@ -112,6 +112,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsEmailLabel => 'E-mail';
 
   @override
+  String get websiteOpenError => 'Não foi possível abrir o site';
+
+  @override
   String get settingsWebsiteLabel => 'Website';
 
   @override
@@ -481,6 +484,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get settingsEmailLabel => 'E-mail';
+
+  @override
+  String get websiteOpenError => 'Não foi possível abrir o site';
 
   @override
   String get settingsWebsiteLabel => 'Website';

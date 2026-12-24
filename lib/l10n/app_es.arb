@@ -34,6 +34,7 @@
   "settingsVersionLabel": "Versión",
   "settingsDeveloperLabel": "Desarrollador",
   "settingsEmailLabel": "E-mail",
+  "websiteOpenError": "No se pudo abrir el sitio web",
   "settingsWebsiteLabel": "Sitio web",
   "imcWeightLabel": "Peso",
   "imcHeightLabel": "Altura",

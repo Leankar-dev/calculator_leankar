@@ -112,6 +112,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsEmailLabel => 'E-mail';
 
   @override
+  String get websiteOpenError => 'No se pudo abrir el sitio web';
+
+  @override
   String get settingsWebsiteLabel => 'Sitio web';
 
   @override

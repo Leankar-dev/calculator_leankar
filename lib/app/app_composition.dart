@@ -1,6 +1,7 @@
 import 'package:calculator_05122025/app/app_dependencies.dart';
 import 'package:calculator_05122025/data/gateways/flutter_clipboard_gateway.dart';
 import 'package:calculator_05122025/data/gateways/level_play_ads_gateway.dart';
+import 'package:calculator_05122025/data/gateways/url_launcher_link_gateway.dart';
 import 'package:calculator_05122025/data/logging/logger_service.dart';
 import 'package:calculator_05122025/data/repositories/shared_preferences_ad_consent_repository.dart';
 import 'package:calculator_05122025/data/repositories/shared_preferences_history_repository.dart';
@@ -30,6 +31,7 @@ abstract final class AppComposition {
         logger: logger,
       ),
       clipboard: const FlutterClipboardGateway(),
+      links: UrlLauncherLinkGateway(logger: logger),
       logger: logger,
     );
   }

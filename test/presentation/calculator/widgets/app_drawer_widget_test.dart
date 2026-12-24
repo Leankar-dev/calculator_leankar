@@ -1,9 +1,12 @@
+import 'package:calculator_05122025/domain/gateways/link_gateway.dart';
 import 'package:calculator_05122025/presentation/calculator/widgets/app_drawer_widget.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
+import '../../../helpers/app_dependencies_factory.dart';
 import '../../../helpers/l10n_test_app.dart';
+import '../../../mocks/mock_link_gateway.dart';
 
 class _WideDrawerTheme extends StatelessWidget {
   final Widget child;
@@ -26,8 +29,10 @@ void main() {
     VoidCallback? onImcTap,
     VoidCallback? onScientificTap,
     VoidCallback? onSettingsTap,
+    LinkGateway? links,
   }) {
     return L10nTestApp(
+      dependencies: buildTestDependencies(links: links),
       child: _WideDrawerTheme(
         child: Scaffold(
           endDrawer: AppDrawerWidget(
@@ -211,6 +216,29 @@ void main() {
         greaterThan(tester.getBottomLeft(logo).dy),
       );
     });
+
+    for (final canOpen in [true, false]) {
+      testWidgets('tocar no site abre o link e só avisa se falhar: $canOpen', (
+        tester,
+      ) async {
+        final links = MockLinkGateway()..canOpen = canOpen;
+        await tester.pumpWidget(createTestWidget(links: links));
+        await openDrawer(tester);
+
+        final website = find.text(AppStrings.settingsWebsiteUrl);
+        await tester.ensureVisible(website);
+        await tester.pumpAndSettle();
+        await tester.tap(website);
+        await tester.pumpAndSettle();
+
+        expect(links.openedUrls, [AppStrings.settingsWebsiteUrl]);
+        expect(find.byType(AppDrawerWidget), findsNothing);
+        expect(
+          find.text('Não foi possível abrir o site'),
+          canOpen ? findsNothing : findsOneWidget,
+        );
+      });
+    }
 
     testWidgets('o rodapé fica no fim do menu em tela alta', (tester) async {
       tester.view.devicePixelRatio = 1;
