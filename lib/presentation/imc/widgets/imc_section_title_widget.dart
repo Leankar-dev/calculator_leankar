@@ -17,7 +17,7 @@ class ImcSectionTitleWidget extends StatelessWidget {
           fontSize: AppSizes.imcSectionTitleFontSize,
           fontWeight: FontWeight.w600,
           letterSpacing: AppSizes.imcSectionTitleLetterSpacing,
-          color: context.supportingTextColor,
+          color: context.secondaryTextColor,
         ),
       ),
     );

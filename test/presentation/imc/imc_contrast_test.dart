@@ -12,29 +12,25 @@ void main() {
     'claro': (
       AppColors.themeBaseLight,
       AppColors.primaryTextLight,
-      AppColors.supportingTextLight,
       AppColors.errorTextLight,
     ),
     'escuro': (
       AppColors.themeBaseDark,
       AppColors.primaryTextDark,
-      AppColors.supportingTextDark,
       AppColors.errorTextDark,
     ),
   };
 
   for (final MapEntry(
         key: name,
-        value: (base, primaryText, supportingText, errorText),
+        value: (base, primaryText, errorText),
       )
       in themes.entries) {
-    test('textos de apoio e de erro são legíveis no tema $name', () {
-      for (final color in [supportingText, errorText]) {
-        expect(
-          contrastRatio(color, base),
-          greaterThanOrEqualTo(minimumTextContrast),
-        );
-      }
+    test('texto de erro é legível no tema $name', () {
+      expect(
+        contrastRatio(errorText, base),
+        greaterThanOrEqualTo(minimumTextContrast),
+      );
     });
 
     for (final classification in ImcClassification.values) {

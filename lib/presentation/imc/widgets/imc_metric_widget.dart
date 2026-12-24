@@ -18,7 +18,7 @@ class ImcMetricWidget extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: AppSizes.imcMetricLabelFontSize,
-              color: context.supportingTextColor,
+              color: context.secondaryTextColor,
             ),
           ),
           const SizedBox(height: AppSizes.imcMetricSpacing),

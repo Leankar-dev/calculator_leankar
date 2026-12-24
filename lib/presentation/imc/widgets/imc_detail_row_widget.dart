@@ -24,7 +24,7 @@ class ImcDetailRowWidget extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: AppSizes.imcDetailFontSize,
-              color: context.supportingTextColor,
+              color: context.secondaryTextColor,
             ),
           ),
           trailing,

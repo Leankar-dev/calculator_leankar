@@ -79,7 +79,7 @@ class _GaugeValue extends StatelessWidget {
                 AppStrings.imcUnit,
                 style: TextStyle(
                   fontSize: AppSizes.imcGaugeUnitFontSize,
-                  color: context.supportingTextColor,
+                  color: context.secondaryTextColor,
                 ),
               ),
             ],

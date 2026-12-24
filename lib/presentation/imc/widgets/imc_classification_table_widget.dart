@@ -51,7 +51,7 @@ class _ClassificationRow extends StatelessWidget {
     final textStyle = TextStyle(
       fontSize: AppSizes.imcTableRowFontSize,
       fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400,
-      color: isCurrent ? context.primaryTextColor : context.supportingTextColor,
+      color: isCurrent ? context.primaryTextColor : context.secondaryTextColor,
     );
     return MergeSemantics(
       child: Semantics(

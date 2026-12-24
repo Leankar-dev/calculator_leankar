@@ -80,7 +80,7 @@ class _LanguageTile extends StatelessWidget {
         selected: isSelected,
         child: NeumorphicButton(
           margin: const EdgeInsets.symmetric(
-            vertical: AppSizes.drawerItemMarginV,
+            vertical: AppSizes.settingsLanguageItemSpacing,
           ),
           style: NeumorphicStyle(
             depth: isSelected

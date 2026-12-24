@@ -8,10 +8,6 @@ extension ThemeColorsExtension on BuildContext {
       ? AppColors.secondaryTextDark
       : AppColors.secondaryTextLight;
 
-  Color get supportingTextColor => _usesDarkTheme
-      ? AppColors.supportingTextDark
-      : AppColors.supportingTextLight;
-
   Color get errorTextColor =>
       _usesDarkTheme ? AppColors.errorTextDark : AppColors.errorTextLight;
 

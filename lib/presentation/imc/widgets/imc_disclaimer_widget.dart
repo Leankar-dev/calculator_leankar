@@ -14,7 +14,7 @@ class ImcDisclaimerWidget extends StatelessWidget {
         Icon(
           Icons.info_outline,
           size: AppSizes.imcDisclaimerIconSize,
-          color: context.supportingTextColor,
+          color: context.secondaryTextColor,
         ),
         const SizedBox(width: AppSizes.imcDisclaimerIconSpacing),
         Expanded(
@@ -22,7 +22,7 @@ class ImcDisclaimerWidget extends StatelessWidget {
             AppLocalizations.of(context).imcDisclaimer,
             style: TextStyle(
               fontSize: AppSizes.imcDisclaimerFontSize,
-              color: context.supportingTextColor,
+              color: context.secondaryTextColor,
             ),
           ),
         ),

@@ -191,5 +191,36 @@ void main() {
 
       expect(called, isTrue);
     });
+
+    testWidgets('exibe a marca do desenvolvedor e o site no rodapé', (
+      tester,
+    ) async {
+      await tester.pumpWidget(createTestWidget());
+      await openDrawer(tester);
+
+      final logo = find.bySemanticsLabel(AppStrings.settingsDeveloperName);
+      final website = find.text(AppStrings.settingsWebsiteUrl);
+      expect(logo, findsOneWidget);
+      expect(website, findsOneWidget);
+      expect(
+        tester.getTopLeft(logo).dy,
+        greaterThan(tester.getBottomLeft(find.text('Configurações')).dy),
+      );
+      expect(
+        tester.getBottomLeft(website).dy,
+        greaterThan(tester.getBottomLeft(logo).dy),
+      );
+    });
+
+    testWidgets('o rodapé fica no fim do menu em tela alta', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(800, 1400);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(createTestWidget());
+      await openDrawer(tester);
+
+      final website = find.text(AppStrings.settingsWebsiteUrl);
+      expect(tester.getBottomLeft(website).dy, greaterThan(1300));
+    });
   });
 }

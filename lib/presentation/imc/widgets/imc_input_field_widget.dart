@@ -99,7 +99,7 @@ class _ImcInputFieldWidgetState extends State<ImcInputFieldWidget> {
                         hintText: widget.hint,
                         hintStyle: TextStyle(
                           fontWeight: FontWeight.w400,
-                          color: context.supportingTextColor.withValues(
+                          color: context.secondaryTextColor.withValues(
                             alpha: AppColors.imcHintAlpha,
                           ),
                         ),
@@ -120,7 +120,7 @@ class _ImcInputFieldWidgetState extends State<ImcInputFieldWidget> {
                     widget.unit,
                     style: TextStyle(
                       fontSize: AppSizes.imcInputUnitFontSize,
-                      color: context.supportingTextColor,
+                      color: context.secondaryTextColor,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -148,7 +148,7 @@ class _FieldLabel extends StatelessWidget {
           Icon(
             icon,
             size: AppSizes.imcInputLabelIconSize,
-            color: context.supportingTextColor,
+            color: context.secondaryTextColor,
           ),
           const SizedBox(width: AppSizes.imcInputLabelIconSpacing),
           Flexible(
@@ -157,7 +157,7 @@ class _FieldLabel extends StatelessWidget {
               style: TextStyle(
                 fontSize: AppSizes.imcInputLabelFontSize,
                 fontWeight: FontWeight.w500,
-                color: context.supportingTextColor,
+                color: context.secondaryTextColor,
               ),
             ),
           ),

@@ -68,20 +68,37 @@ class AppSizes {
   static const double footerBottomPadding = 8.0;
   static const double footerFontSize = 13.0;
 
-  static const double drawerHeaderPadding = 24.0;
-  static const double drawerLogoHeight = 36.0;
-  static const double drawerLogoBorderRadius = 10.0;
-  static const double drawerLogoDepth = 6.0;
-  static const double drawerLogoIntensity = 0.8;
+  static const double drawerPadding = 16.0;
+  static const double drawerHeaderPaddingV = 8.0;
+  static const double drawerLogoHeight = 32.0;
+  static const double drawerLogoBorderRadius = 12.0;
+  static const double drawerLogoDepth = 4.0;
+  static const double drawerLogoIntensity = 0.6;
   static const double drawerLogoPadding = 8.0;
-  static const double drawerLogoTitleSpacing = 16.0;
+  static const double drawerLogoTitleSpacing = 14.0;
   static const double drawerTitleFontSize = 18.0;
-  static const double drawerItemMarginH = 16.0;
-  static const double drawerItemMarginV = 6.0;
+  static const double drawerTaglineFontSize = 12.0;
+  static const double drawerTaglineSpacing = 2.0;
+  static const double drawerDividerHeight = 32.0;
+  static const double drawerItemSpacing = 12.0;
+  static const double drawerItemPadding = 10.0;
+  static const double drawerItemBorderRadius = 14.0;
   static const double drawerItemDepth = 2.0;
   static const double drawerItemIntensity = 0.6;
+  static const double drawerItemIconTilePadding = 8.0;
+  static const double drawerItemIconTileBorderRadius = 10.0;
+  static const double drawerItemIconSize = 22.0;
   static const double drawerItemIconSpacing = 16.0;
   static const double drawerItemFontSize = 15.0;
+  static const double drawerItemChevronSize = 20.0;
+  static const double drawerFooterTopSpacing = 32.0;
+  static const double drawerDeveloperLogoMaxWidth = 300.0;
+  static const double drawerDeveloperLogoAspectRatio = 1.5;
+  static const double drawerDeveloperLogoBorderRadius = 16.0;
+  static const double drawerWebsiteSpacing = 12.0;
+  static const double drawerWebsiteIconSize = 16.0;
+  static const double drawerWebsiteIconSpacing = 6.0;
+  static const double drawerWebsiteFontSize = 14.0;
 
   static const double historySheetMaxHeightRatio = 0.6;
   static const double historySheetBorderRadius = 20.0;
@@ -134,6 +151,7 @@ class AppSizes {
   static const double settingsInfoRowPaddingV = 10.0;
   static const double settingsInfoLabelWidth = 110.0;
   static const double settingsInfoFontSize = 14.0;
+  static const double settingsLanguageItemSpacing = 6.0;
   static const double settingsDividerHeight = 1.0;
   static const double settingsDividerThickness = 0.5;
 
