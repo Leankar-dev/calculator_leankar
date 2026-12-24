@@ -162,6 +162,7 @@ class _ScientificCalculatorPageState extends State<ScientificCalculatorPage>
         centerTitle: true,
         actions: [
           NeumorphicButton(
+            tooltip: l10n.historyTitle,
             onPressed: _showHistory,
             style: const NeumorphicStyle(
               boxShape: NeumorphicBoxShape.circle(),
@@ -177,6 +178,7 @@ class _ScientificCalculatorPageState extends State<ScientificCalculatorPage>
         child: KeyboardListener(
           focusNode: _focusNode,
           autofocus: true,
+          includeSemantics: false,
           onKeyEvent: handleKeyEvent,
           child: ListenableBuilder(
             listenable: _viewModel,
@@ -199,6 +201,7 @@ class _ScientificCalculatorPageState extends State<ScientificCalculatorPage>
                           ),
                         )
                       : PortraitLayoutWidget(
+                          fittedRowCount: ScientificKeypadWidget.rowCount,
                           displayText: resolvedDisplayText,
                           expressionDisplay: _viewModel.expressionDisplay,
                           keypad: _ScientificKeypadSection(

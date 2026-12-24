@@ -92,7 +92,28 @@ void main() {
       expect(find.byType(NeumorphicButton), findsOneWidget);
     });
 
-    testWidgets('deve chamar onClearHistory ao pressionar Limpar', (
+    testWidgets('cancelar a confirmação mantém o histórico', (tester) async {
+      bool called = false;
+      await tester.pumpWidget(
+        createTestWidgetWithRoute(
+          hasHistory: true,
+          onClearHistory: () => called = true,
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Limpar'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Limpar histórico?'), findsOneWidget);
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+
+      expect(called, isFalse);
+      expect(find.byType(HistoryHeaderWidget), findsOneWidget);
+    });
+
+    testWidgets('confirmar apaga o histórico e fecha a lista', (
       tester,
     ) async {
       bool called = false;
@@ -109,8 +130,13 @@ void main() {
 
       await tester.tap(find.text('Limpar'));
       await tester.pumpAndSettle();
+      expect(called, isFalse);
+
+      await tester.tap(find.text('Limpar').last);
+      await tester.pumpAndSettle();
 
       expect(called, isTrue);
+      expect(find.byType(HistoryHeaderWidget), findsNothing);
     });
   });
 }

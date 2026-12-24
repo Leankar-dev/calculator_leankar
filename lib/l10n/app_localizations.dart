@@ -156,6 +156,18 @@ abstract class AppLocalizations {
   /// **'No calculation history'**
   String get historyEmptyMessage;
 
+  /// Title of the dialog that confirms clearing the history
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history?'**
+  String get historyClearConfirmTitle;
+
+  /// Body of the dialog that confirms clearing the history
+  ///
+  /// In en, this message translates to:
+  /// **'All saved calculations will be deleted. This cannot be undone.'**
+  String get historyClearConfirmBody;
+
   /// Snackbar after copying display value
   ///
   /// In en, this message translates to:
@@ -311,6 +323,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calculate BMI'**
   String get imcCalculateButton;
+
+  /// Tooltip of the button that clears the BMI fields
+  ///
+  /// In en, this message translates to:
+  /// **'Clear fields'**
+  String get imcResetTooltip;
 
   /// Validation error for out-of-range weight
   ///
@@ -473,6 +491,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Decimal separator'**
   String get semanticDecimalSeparator;
+
+  /// Accessibility label for the calculator display
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get semanticDisplay;
 
   /// Title of the ad consent dialog
   ///

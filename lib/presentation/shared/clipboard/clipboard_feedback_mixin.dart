@@ -1,3 +1,4 @@
+import 'package:calculator_05122025/app/app_scope.dart';
 import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/presentation/shared/clipboard/paste_result.dart';
 import 'package:calculator_05122025/presentation/shared/l10n/paste_result_l10n_extension.dart';
@@ -9,6 +10,10 @@ mixin ClipboardFeedbackMixin<T extends StatefulWidget> on State<T> {
   Future<void> copyWithFeedback(Future<bool> Function() copy) async {
     final wasCopied = await copy();
     if (!wasCopied || !mounted) return;
+    final hasSystemNotice = await AppScope.of(
+      context,
+    ).clipboard.showsSystemCopyNotice();
+    if (hasSystemNotice || !mounted) return;
     _showSnackBar(AppLocalizations.of(context).snackbarValueCopied);
   }
 

@@ -34,6 +34,7 @@ class AppColors {
   static const Color imcObesityII = Color(0xFFE57373);
   static const Color imcObesityIII = Color(0xFFC62828);
 
+  static const Color imcButton = Color(0xFF2E7D32);
   static const Color imcButtonLabel = Color(0xFFFFFFFF);
   static const Color imcGaugeTrack = Color(0x339E9E9E);
 

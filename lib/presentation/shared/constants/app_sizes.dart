@@ -33,6 +33,10 @@ class AppSizes {
   static const double buttonSpacingMin = 4.0;
   static const double buttonSpacingMax = 10.0;
   static const double buttonBorderRadius = 16.0;
+  static const double buttonLineHeightFactor = 1.2;
+  static const double compactKeypadMinRowHeight = 56.0;
+  static const double compactButtonSpacing = 4.0;
+  static const double compactButtonPadding = 4.0;
   static const double displayBorderRadius = 20.0;
   static const double buttonDepth = 8.0;
   static const double displayDepth = -8.0;
@@ -145,7 +149,8 @@ class AppSizes {
 
   static const double imcBodyPadding = 24.0;
   static const double imcInputSpacing = 24.0;
-  static const double imcErrorBottomSpacing = 12.0;
+  static const double imcInputToButtonSpacing = 28.0;
+  static const double imcErrorBottomSpacing = 16.0;
   static const double imcButtonToResultSpacing = 32.0;
   static const double imcInputLabelFontSize = 14.0;
   static const double imcInputInnerPaddingH = 20.0;
@@ -198,6 +203,13 @@ class AppSizes {
   static const double imcIdealWeightStatusBorderRadius = 12.0;
   static const double imcIdealWeightStatusFontSize = 13.0;
   static const double imcIdealWeightStatusBorderWidth = 1.0;
+
+  static const double historyClearDialogBorderRadius = 20.0;
+  static const double historyClearDialogPadding = 24.0;
+  static const double historyClearDialogTitleBodySpacing = 12.0;
+  static const double historyClearDialogBodyFontSize = 14.0;
+  static const double historyClearDialogBodyButtonsSpacing = 24.0;
+  static const double historyClearDialogButtonSpacing = 12.0;
 
   static const double adBannerPlaceholderHeight = 50.0;
 

@@ -13,6 +13,8 @@ import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class ScientificKeypadWidget extends StatelessWidget {
+  static const int rowCount = 10;
+
   final AngleMode angleMode;
   final bool isShiftActive;
   final bool hasMemoryValue;

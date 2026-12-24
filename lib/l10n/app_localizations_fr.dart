@@ -37,6 +37,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get historyEmptyMessage => 'Pas d\'historique de calculs';
 
   @override
+  String get historyClearConfirmTitle => 'Effacer l\'historique ?';
+
+  @override
+  String get historyClearConfirmBody =>
+      'Tous les calculs enregistrés seront supprimés. Cette action est irréversible.';
+
+  @override
   String get snackbarValueCopied => 'Valeur copiée';
 
   @override
@@ -115,6 +122,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get imcCalculateButton => 'Calculer IMC';
+
+  @override
+  String get imcResetTooltip => 'Effacer les champs';
 
   @override
   String get imcInvalidWeightError =>
@@ -199,6 +209,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get semanticDecimalSeparator => 'Séparateur décimal';
+
+  @override
+  String get semanticDisplay => 'Écran';
 
   @override
   String get adConsentDialogTitle => 'Confidentialité et Publicités';

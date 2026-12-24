@@ -88,8 +88,10 @@ class _ImcCalculatorPageState extends State<ImcCalculatorPage> {
       appBar: NeumorphicAppBar(
         leading: const AppBackButtonWidget(),
         title: AppBarTitleWidget(text: l10n.imcPageTitle),
+        centerTitle: true,
         actions: [
           NeumorphicButton(
+            tooltip: l10n.imcResetTooltip,
             style: const NeumorphicStyle(
               depth: AppSizes.imcResetButtonDepth,
               intensity: AppSizes.imcResetButtonIntensity,
@@ -129,7 +131,7 @@ class _ImcCalculatorPageState extends State<ImcCalculatorPage> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: _onCalculate,
                     ),
-                    const SizedBox(height: AppSizes.imcErrorBottomSpacing),
+                    const SizedBox(height: AppSizes.imcInputToButtonSpacing),
                     if (_viewModel.hasError)
                       Padding(
                         padding: const EdgeInsets.only(

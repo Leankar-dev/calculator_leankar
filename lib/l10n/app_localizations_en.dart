@@ -37,6 +37,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyEmptyMessage => 'No calculation history';
 
   @override
+  String get historyClearConfirmTitle => 'Clear history?';
+
+  @override
+  String get historyClearConfirmBody =>
+      'All saved calculations will be deleted. This cannot be undone.';
+
+  @override
   String get snackbarValueCopied => 'Value copied';
 
   @override
@@ -115,6 +122,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get imcCalculateButton => 'Calculate BMI';
+
+  @override
+  String get imcResetTooltip => 'Clear fields';
 
   @override
   String get imcInvalidWeightError =>
@@ -199,6 +209,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get semanticDecimalSeparator => 'Decimal separator';
+
+  @override
+  String get semanticDisplay => 'Display';
 
   @override
   String get adConsentDialogTitle => 'Privacy & Ads';

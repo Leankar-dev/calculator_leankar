@@ -25,6 +25,7 @@ class SettingsPage extends StatelessWidget {
       appBar: NeumorphicAppBar(
         leading: const AppBackButtonWidget(),
         title: AppBarTitleWidget(text: l10n.settingsPageTitle),
+        centerTitle: true,
       ),
       body: SafeArea(
         child: SingleChildScrollView(

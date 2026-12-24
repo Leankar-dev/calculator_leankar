@@ -37,6 +37,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get historyEmptyMessage => 'Sem Histórico de cálculos';
 
   @override
+  String get historyClearConfirmTitle => 'Limpar histórico?';
+
+  @override
+  String get historyClearConfirmBody =>
+      'Todos os cálculos salvos serão apagados. Esta ação não pode ser desfeita.';
+
+  @override
   String get snackbarValueCopied => 'Valor copiado';
 
   @override
@@ -115,6 +122,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get imcCalculateButton => 'Calcular IMC';
+
+  @override
+  String get imcResetTooltip => 'Limpar campos';
 
   @override
   String get imcInvalidWeightError =>
@@ -199,6 +209,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get semanticDecimalSeparator => 'Vírgula decimal';
+
+  @override
+  String get semanticDisplay => 'Visor';
 
   @override
   String get adConsentDialogTitle => 'Privacidade e Anúncios';
@@ -392,6 +405,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get historyEmptyMessage => 'Sem Histórico de cálculos';
 
   @override
+  String get historyClearConfirmTitle => 'Limpar histórico?';
+
+  @override
+  String get historyClearConfirmBody =>
+      'Todos os cálculos salvos serão apagados. Esta ação não pode ser desfeita.';
+
+  @override
   String get snackbarValueCopied => 'Valor copiado';
 
   @override
@@ -470,6 +490,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get imcCalculateButton => 'Calcular IMC';
+
+  @override
+  String get imcResetTooltip => 'Limpar campos';
 
   @override
   String get imcInvalidWeightError =>
@@ -554,6 +577,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get semanticDecimalSeparator => 'Vírgula decimal';
+
+  @override
+  String get semanticDisplay => 'Visor';
 
   @override
   String get adConsentDialogTitle => 'Privacidade e Anúncios';

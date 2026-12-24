@@ -2,6 +2,7 @@ import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_colors.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
 import 'package:calculator_05122025/presentation/shared/l10n/button_semantic_label_l10n_extension.dart';
+import 'package:calculator_05122025/presentation/shared/layout/compact_keypad_scope.dart';
 import 'package:calculator_05122025/presentation/shared/layout/responsive_utils.dart';
 import 'package:calculator_05122025/presentation/shared/theme/theme_colors_extension.dart';
 import 'package:flutter/services.dart';
@@ -32,9 +33,16 @@ class ButtonWidget extends StatelessWidget {
     final buttonPadding = ResponsiveUtils.getButtonPadding(context);
     final buttonSpacing = ResponsiveUtils.getButtonSpacing(context);
 
+    final compactRowHeight = CompactKeypadScope.maybeRowHeightOf(context);
+    final isCompact = compactRowHeight != null;
+
     return Expanded(
-      child: Padding(
-        padding: EdgeInsets.all(buttonSpacing),
+      child: Container(
+        height: compactRowHeight,
+        padding: EdgeInsets.symmetric(
+          horizontal: buttonSpacing,
+          vertical: isCompact ? AppSizes.compactButtonSpacing : buttonSpacing,
+        ),
         child: Semantics(
           button: true,
           label: semanticLabel ?? l10n.semanticLabelFor(text),
@@ -58,7 +66,12 @@ class ButtonWidget extends StatelessWidget {
                     : baseColor,
                 lightSource: LightSource.topLeft,
               ),
-              padding: EdgeInsets.all(buttonPadding),
+              padding: EdgeInsets.symmetric(
+                horizontal: buttonPadding,
+                vertical: isCompact
+                    ? AppSizes.compactButtonPadding
+                    : buttonPadding,
+              ),
               child: Center(
                 child: _ButtonLabel(
                   text: text,

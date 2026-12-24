@@ -15,7 +15,7 @@ class ImcCalculateButtonWidget extends StatelessWidget {
       style: const NeumorphicStyle(
         depth: AppSizes.imcCalculateButtonDepth,
         intensity: AppSizes.imcCalculateButtonIntensity,
-        color: AppColors.equalsButton,
+        color: AppColors.imcButton,
         boxShape: NeumorphicBoxShape.stadium(),
       ),
       padding: const EdgeInsets.symmetric(

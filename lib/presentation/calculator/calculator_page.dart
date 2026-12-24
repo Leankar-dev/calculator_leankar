@@ -221,6 +221,7 @@ class _CalculatorPageState extends State<CalculatorPage>
         actions: [
           Builder(
             builder: (context) => NeumorphicButton(
+              tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
               style: const NeumorphicStyle(
                 depth: AppSizes.appBarMenuButtonDepth,
                 intensity: AppSizes.appBarMenuButtonIntensity,
@@ -247,6 +248,7 @@ class _CalculatorPageState extends State<CalculatorPage>
               child: KeyboardListener(
                 focusNode: _focusNode,
                 autofocus: true,
+                includeSemantics: false,
                 onKeyEvent: handleKeyEvent,
                 child: ListenableBuilder(
                   listenable: _viewModel,

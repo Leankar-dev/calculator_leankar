@@ -5,7 +5,9 @@ import 'package:calculator_05122025/presentation/shared/l10n/paste_result_l10n_e
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/app_dependencies_factory.dart';
 import '../../../helpers/l10n_test_app.dart';
+import '../../../mocks/mock_clipboard_gateway.dart';
 
 class _ClipboardHost extends StatefulWidget {
   const _ClipboardHost({required this.wasCopied, required this.pasteResult});
@@ -41,9 +43,14 @@ void main() {
     WidgetTester tester, {
     bool wasCopied = true,
     PasteResult pasteResult = PasteResult.success,
+    bool hasSystemCopyNotice = false,
   }) async {
     await tester.pumpWidget(
       L10nTestApp(
+        dependencies: buildTestDependencies(
+          clipboard: MockClipboardGateway()
+            ..hasSystemCopyNotice = hasSystemCopyNotice,
+        ),
         child: Scaffold(
           body: _ClipboardHost(wasCopied: wasCopied, pasteResult: pasteResult),
         ),
@@ -59,6 +66,15 @@ void main() {
     await tester.pump();
 
     expect(find.text(l10n.snackbarValueCopied), findsOneWidget);
+  });
+
+  testWidgets('aviso do sistema dispensa o aviso do app', (tester) async {
+    await pumpHost(tester, hasSystemCopyNotice: true);
+
+    await tester.tap(find.text('copiar'));
+    await tester.pump();
+
+    expect(find.byType(SnackBar), findsNothing);
   });
 
   testWidgets('cópia que falha não mostra aviso', (tester) async {

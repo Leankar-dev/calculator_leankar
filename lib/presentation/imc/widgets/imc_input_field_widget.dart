@@ -31,11 +31,13 @@ class ImcInputFieldWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: AppSizes.imcInputLabelFontSize,
-            color: context.secondaryTextColor,
+        ExcludeSemantics(
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: AppSizes.imcInputLabelFontSize,
+              color: context.secondaryTextColor,
+            ),
           ),
         ),
         const SizedBox(height: AppSizes.imcInputLabelSpacing),
@@ -52,31 +54,36 @@ class ImcInputFieldWidget extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                child: TextField(
-                  controller: controller,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
+                child: Semantics(
+                  label: '$label ($unit)',
+                  child: TextField(
+                    controller: controller,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(_allowedCharacters),
+                    ],
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      hintText: hint,
+                      hintStyle: const TextStyle(color: AppColors.inputHint),
+                    ),
+                    style: const TextStyle(fontSize: AppSizes.imcInputFontSize),
+                    onChanged: onChanged,
+                    textInputAction: textInputAction,
+                    onSubmitted: (_) => onSubmitted?.call(),
                   ),
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(_allowedCharacters),
-                  ],
-                  decoration: InputDecoration(
-                    border: InputBorder.none,
-                    hintText: hint,
-                    hintStyle: const TextStyle(color: AppColors.inputHint),
-                  ),
-                  style: const TextStyle(fontSize: AppSizes.imcInputFontSize),
-                  onChanged: onChanged,
-                  textInputAction: textInputAction,
-                  onSubmitted: (_) => onSubmitted?.call(),
                 ),
               ),
-              Text(
-                unit,
-                style: TextStyle(
-                  fontSize: AppSizes.imcInputUnitFontSize,
-                  color: context.secondaryTextColor,
-                  fontWeight: FontWeight.w500,
+              ExcludeSemantics(
+                child: Text(
+                  unit,
+                  style: TextStyle(
+                    fontSize: AppSizes.imcInputUnitFontSize,
+                    color: context.secondaryTextColor,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],

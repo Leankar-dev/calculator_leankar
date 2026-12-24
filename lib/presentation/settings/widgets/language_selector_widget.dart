@@ -74,42 +74,54 @@ class _LanguageTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return NeumorphicButton(
-      margin: const EdgeInsets.symmetric(vertical: AppSizes.drawerItemMarginV),
-      style: NeumorphicStyle(
-        depth: isSelected
-            ? -AppSizes.drawerItemDepth
-            : AppSizes.drawerItemDepth,
-        intensity: AppSizes.drawerItemIntensity,
-        boxShape: NeumorphicBoxShape.roundRect(
-          const BorderRadius.all(
-            Radius.circular(AppSizes.settingsCardBorderRadius / 2),
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        selected: isSelected,
+        child: NeumorphicButton(
+          margin: const EdgeInsets.symmetric(
+            vertical: AppSizes.drawerItemMarginV,
+          ),
+          style: NeumorphicStyle(
+            depth: isSelected
+                ? -AppSizes.drawerItemDepth
+                : AppSizes.drawerItemDepth,
+            intensity: AppSizes.drawerItemIntensity,
+            boxShape: NeumorphicBoxShape.roundRect(
+              const BorderRadius.all(
+                Radius.circular(AppSizes.settingsCardBorderRadius / 2),
+              ),
+            ),
+          ),
+          onPressed: onTap,
+          child: Row(
+            children: [
+              ExcludeSemantics(
+                child: Text(
+                  option.flagEmoji,
+                  style: const TextStyle(
+                    fontSize: AppSizes.drawerTitleFontSize,
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSizes.drawerItemIconSpacing),
+              Text(
+                option.nativeName,
+                style: TextStyle(
+                  fontSize: AppSizes.drawerItemFontSize,
+                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                ),
+              ),
+              const Spacer(),
+              if (isSelected)
+                Icon(
+                  Icons.check_circle,
+                  color: AppColors.imcNormal,
+                  size: AppSizes.drawerItemFontSize + 4,
+                ),
+            ],
           ),
         ),
-      ),
-      onPressed: onTap,
-      child: Row(
-        children: [
-          Text(
-            option.flagEmoji,
-            style: const TextStyle(fontSize: AppSizes.drawerTitleFontSize),
-          ),
-          const SizedBox(width: AppSizes.drawerItemIconSpacing),
-          Text(
-            option.nativeName,
-            style: TextStyle(
-              fontSize: AppSizes.drawerItemFontSize,
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-            ),
-          ),
-          const Spacer(),
-          if (isSelected)
-            Icon(
-              Icons.check_circle,
-              color: AppColors.imcNormal,
-              size: AppSizes.drawerItemFontSize + 4,
-            ),
-        ],
       ),
     );
   }

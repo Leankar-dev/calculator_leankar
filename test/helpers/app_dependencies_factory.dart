@@ -1,5 +1,6 @@
 import 'package:calculator_05122025/app/app_dependencies.dart';
 import 'package:calculator_05122025/domain/gateways/ads_gateway.dart';
+import 'package:calculator_05122025/domain/gateways/clipboard_gateway.dart';
 import 'package:calculator_05122025/domain/repositories/ad_consent_repository.dart';
 import 'package:calculator_05122025/domain/repositories/settings_repository.dart';
 import 'package:calculator_05122025/presentation/consent/ad_consent_view_model.dart';
@@ -16,6 +17,7 @@ AppDependencies buildTestDependencies({
   SettingsRepository? settingsRepository,
   AdConsentRepository? adConsentRepository,
   AdsGateway? adsGateway,
+  ClipboardGateway? clipboard,
 }) {
   final logger = MockAppLogger();
   return AppDependencies(
@@ -29,7 +31,7 @@ AppDependencies buildTestDependencies({
     ),
     calculatorHistory: MockHistoryRepository(),
     scientificHistory: MockHistoryRepository(),
-    clipboard: MockClipboardGateway(),
+    clipboard: clipboard ?? MockClipboardGateway(),
     logger: logger,
   );
 }

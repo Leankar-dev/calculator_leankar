@@ -37,6 +37,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get historyEmptyMessage => 'Nessuna cronologia di calcoli';
 
   @override
+  String get historyClearConfirmTitle => 'Cancellare la cronologia?';
+
+  @override
+  String get historyClearConfirmBody =>
+      'Tutti i calcoli salvati verranno eliminati. Questa azione non può essere annullata.';
+
+  @override
   String get snackbarValueCopied => 'Valore copiato';
 
   @override
@@ -115,6 +122,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get imcCalculateButton => 'Calcola BMI';
+
+  @override
+  String get imcResetTooltip => 'Cancella campi';
 
   @override
   String get imcInvalidWeightError =>
@@ -199,6 +209,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get semanticDecimalSeparator => 'Separatore decimale';
+
+  @override
+  String get semanticDisplay => 'Display';
 
   @override
   String get adConsentDialogTitle => 'Privacy e Annunci';

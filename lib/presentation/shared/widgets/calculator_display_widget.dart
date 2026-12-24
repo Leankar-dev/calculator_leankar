@@ -1,3 +1,4 @@
+import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_colors.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
 import 'package:calculator_05122025/presentation/shared/layout/responsive_utils.dart';
@@ -52,63 +53,73 @@ class _DisplayContent extends StatelessWidget {
     required this.expressionDisplay,
   });
 
+  String get _semanticValue => expressionDisplay.isEmpty
+      ? displayText
+      : '$expressionDisplay\n$displayText';
+
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(AppSizes.displayPadding),
-      child: Neumorphic(
-        style: NeumorphicStyle(
-          shape: NeumorphicShape.concave,
-          boxShape: NeumorphicBoxShape.roundRect(
-            BorderRadius.circular(AppSizes.displayBorderRadius),
+      child: Semantics(
+        container: true,
+        excludeSemantics: true,
+        label: AppLocalizations.of(context).semanticDisplay,
+        value: _semanticValue,
+        child: Neumorphic(
+          style: NeumorphicStyle(
+            shape: NeumorphicShape.concave,
+            boxShape: NeumorphicBoxShape.roundRect(
+              BorderRadius.circular(AppSizes.displayBorderRadius),
+            ),
+            depth: AppSizes.displayDepth,
+            intensity: AppSizes.displayIntensity,
+            lightSource: LightSource.topLeft,
+            color: AppColors.operationButton.withValues(
+              alpha: AppColors.colorAlpha,
+            ),
           ),
-          depth: AppSizes.displayDepth,
-          intensity: AppSizes.displayIntensity,
-          lightSource: LightSource.topLeft,
-          color: AppColors.operationButton.withValues(
-            alpha: AppColors.colorAlpha,
-          ),
-        ),
-        child: Container(
-          constraints: BoxConstraints(minHeight: displayHeight),
-          width: double.infinity,
-          padding: const EdgeInsets.all(AppSizes.displayPadding),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (expressionDisplay.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(
-                    bottom: AppSizes.displayExpressionSpacing,
-                  ),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      expressionDisplay,
-                      style: TextStyle(
-                        fontSize: expressionFontSize,
-                        color: context.secondaryTextColor,
+          child: Container(
+            constraints: BoxConstraints(minHeight: displayHeight),
+            width: double.infinity,
+            padding: const EdgeInsets.all(AppSizes.displayPadding),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (expressionDisplay.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      bottom: AppSizes.displayExpressionSpacing,
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        expressionDisplay,
+                        style: TextStyle(
+                          fontSize: expressionFontSize,
+                          color: context.secondaryTextColor,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerRight,
-                child: Text(
-                  displayText,
-                  style: TextStyle(
-                    fontSize: displayFontSize,
-                    fontWeight: FontWeight.bold,
-                    color: context.primaryTextColor,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    displayText,
+                    style: TextStyle(
+                      fontSize: displayFontSize,
+                      fontWeight: FontWeight.bold,
+                      color: context.primaryTextColor,
+                    ),
+                    maxLines: 1,
                   ),
-                  maxLines: 1,
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

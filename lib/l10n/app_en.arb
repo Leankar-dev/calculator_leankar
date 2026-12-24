@@ -27,6 +27,10 @@
 
   "historyEmptyMessage": "No calculation history",
   "@historyEmptyMessage": { "description": "Shown when history list is empty" },
+  "historyClearConfirmTitle": "Clear history?",
+  "@historyClearConfirmTitle": { "description": "Title of the dialog that confirms clearing the history" },
+  "historyClearConfirmBody": "All saved calculations will be deleted. This cannot be undone.",
+  "@historyClearConfirmBody": { "description": "Body of the dialog that confirms clearing the history" },
 
   "snackbarValueCopied": "Value copied",
   "@snackbarValueCopied": { "description": "Snackbar after copying display value" },
@@ -105,6 +109,8 @@
 
   "imcCalculateButton": "Calculate BMI",
   "@imcCalculateButton": { "description": "Button label to trigger BMI calculation" },
+  "imcResetTooltip": "Clear fields",
+  "@imcResetTooltip": { "description": "Tooltip of the button that clears the BMI fields" },
 
   "imcInvalidWeightError": "Invalid weight. Enter between 1 and 500 kg.",
   "@imcInvalidWeightError": { "description": "Validation error for out-of-range weight" },
@@ -186,6 +192,8 @@
 
   "semanticDecimalSeparator": "Decimal separator",
   "@semanticDecimalSeparator": { "description": "Accessibility label for decimal separator button" },
+  "semanticDisplay": "Display",
+  "@semanticDisplay": { "description": "Accessibility label for the calculator display" },
 
   "adConsentDialogTitle": "Privacy & Ads",
   "@adConsentDialogTitle": { "description": "Title of the ad consent dialog" },

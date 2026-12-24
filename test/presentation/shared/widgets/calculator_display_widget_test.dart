@@ -2,13 +2,15 @@ import 'package:calculator_05122025/presentation/shared/widgets/calculator_displ
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
+import '../../../helpers/l10n_test_app.dart';
+
 void main() {
   Widget createTestWidget({
     required String displayText,
     required String expressionDisplay,
   }) {
-    return NeumorphicApp(
-      home: Scaffold(
+    return L10nTestApp(
+      child: Scaffold(
         body: CalculatorDisplayWidget(
           displayText: displayText,
           expressionDisplay: expressionDisplay,

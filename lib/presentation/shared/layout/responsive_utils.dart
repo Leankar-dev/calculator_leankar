@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
 import 'package:flutter/widgets.dart';
 
@@ -78,6 +80,28 @@ class ResponsiveUtils {
       AppSizes.buttonSpacingMin,
       AppSizes.buttonSpacingMax,
     );
+  }
+
+  static double? getFittedKeypadRowHeight(
+    BuildContext context, {
+    required double availableHeight,
+    required int rowCount,
+  }) {
+    final labelHeight =
+        MediaQuery.textScalerOf(context).scale(getButtonFontSize(context)) *
+        AppSizes.buttonLineHeightFactor;
+    final naturalHeight =
+        labelHeight +
+        2 * (getButtonPadding(context) + getButtonSpacing(context));
+    final fittedHeight = availableHeight / rowCount;
+    if (fittedHeight >= naturalHeight) return null;
+
+    final minHeight = math.max(
+      AppSizes.compactKeypadMinRowHeight,
+      labelHeight +
+          2 * (AppSizes.compactButtonPadding + AppSizes.compactButtonSpacing),
+    );
+    return math.max(fittedHeight, minHeight);
   }
 
   static double getSplashTitleFontSize(BuildContext context) {

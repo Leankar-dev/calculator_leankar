@@ -1,6 +1,7 @@
 import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_colors.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
+import 'package:calculator_05122025/presentation/shared/widgets/history_clear_dialog_widget.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class HistoryHeaderWidget extends StatelessWidget {
@@ -12,6 +13,13 @@ class HistoryHeaderWidget extends StatelessWidget {
     required this.hasHistory,
     required this.onClearHistory,
   });
+
+  Future<void> _confirmAndClear(BuildContext context) async {
+    final isConfirmed = await HistoryClearDialogWidget.confirm(context);
+    if (!isConfirmed || !context.mounted) return;
+    Navigator.pop(context);
+    onClearHistory();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,10 +55,7 @@ class HistoryHeaderWidget extends StatelessWidget {
                 horizontal: AppSizes.historyClearButtonPaddingH,
                 vertical: AppSizes.historyClearButtonPaddingV,
               ),
-              onPressed: () {
-                Navigator.pop(context);
-                onClearHistory();
-              },
+              onPressed: () => _confirmAndClear(context),
               child: Text(
                 l10n.historyClearButton,
                 style: const TextStyle(
