@@ -203,9 +203,13 @@
   "adConsentDialogTitle": "Privacy & Ads",
   "@adConsentDialogTitle": { "description": "Title of the ad consent dialog" },
 
-  "adConsentDialogBody": "This app displays ads to stay free. You can choose your privacy preferences.",
+  "adConsentDialogBody": "This app displays ads to stay free. If you accept, Unity, which provides the ads, may collect and share your advertising ID, IP address, approximate location, ad interactions, and device, usage and diagnostic data for advertising, analytics and fraud prevention. If you decline, no ads are shown. You can change your choice in Settings.",
   "@adConsentDialogBody": { "description": "Body text of the ad consent dialog" },
 
+  "privacyPolicyLabel": "Privacy policy",
+  "@privacyPolicyLabel": { "description": "Link to the privacy policy in settings and in the ad consent dialog" },
+  "privacyPolicyUrl": "https://leankar-dev.github.io/calculator-leankar-privacy/#privacy-policy--calculator-leankar",
+  "@privacyPolicyUrl": { "description": "Address of the privacy policy section in this language" },
   "adConsentAccept": "Accept",
   "@adConsentAccept": { "description": "Accept button label in ad consent dialog" },
 

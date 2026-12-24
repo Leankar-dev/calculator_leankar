@@ -224,7 +224,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get adConsentDialogBody =>
-      'Questa app mostra annunci per rimanere gratuita. Puoi scegliere le tue preferenze sulla privacy.';
+      'Questa app mostra annunci per rimanere gratuita. Se accetti, Unity, che fornisce gli annunci, potrà raccogliere e condividere il tuo ID pubblicità, l\'indirizzo IP, la posizione approssimativa, le interazioni con gli annunci e dati su dispositivo, utilizzo e diagnostica, per pubblicità, analisi e prevenzione delle frodi. Se rifiuti, non viene mostrato alcun annuncio. Puoi cambiare la scelta in Impostazioni.';
+
+  @override
+  String get privacyPolicyLabel => 'Informativa sulla privacy';
+
+  @override
+  String get privacyPolicyUrl =>
+      'https://leankar-dev.github.io/calculator-leankar-privacy/#informativa-sulla-privacy--calculator-leankar';
 
   @override
   String get adConsentAccept => 'Accetta';

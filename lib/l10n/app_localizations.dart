@@ -519,8 +519,20 @@ abstract class AppLocalizations {
   /// Body text of the ad consent dialog
   ///
   /// In en, this message translates to:
-  /// **'This app displays ads to stay free. You can choose your privacy preferences.'**
+  /// **'This app displays ads to stay free. If you accept, Unity, which provides the ads, may collect and share your advertising ID, IP address, approximate location, ad interactions, and device, usage and diagnostic data for advertising, analytics and fraud prevention. If you decline, no ads are shown. You can change your choice in Settings.'**
   String get adConsentDialogBody;
+
+  /// Link to the privacy policy in settings and in the ad consent dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicyLabel;
+
+  /// Address of the privacy policy section in this language
+  ///
+  /// In en, this message translates to:
+  /// **'https://leankar-dev.github.io/calculator-leankar-privacy/#privacy-policy--calculator-leankar'**
+  String get privacyPolicyUrl;
 
   /// Accept button label in ad consent dialog
   ///

@@ -1,6 +1,5 @@
-import 'package:calculator_05122025/app/app_scope.dart';
-import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
+import 'package:calculator_05122025/presentation/shared/links/external_link_opener.dart';
 import 'package:calculator_05122025/presentation/shared/theme/theme_colors_extension.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,18 +8,12 @@ class WebsiteLinkWidget extends StatelessWidget {
   const WebsiteLinkWidget({super.key});
 
   Future<void> _openWebsite(BuildContext context) async {
-    final links = AppScope.of(context).links;
-    final messenger = ScaffoldMessenger.of(context);
-    final failureMessage = AppLocalizations.of(context).websiteOpenError;
-    Navigator.of(context).pop();
-    final wasOpened = await links.open(AppStrings.settingsWebsiteUrl);
-    if (wasOpened || !messenger.mounted) return;
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(failureMessage),
-        behavior: SnackBarBehavior.floating,
-      ),
+    final opening = ExternalLinkOpener.open(
+      context,
+      AppStrings.settingsWebsiteUrl,
     );
+    Navigator.of(context).pop();
+    await opening;
   }
 
   @override

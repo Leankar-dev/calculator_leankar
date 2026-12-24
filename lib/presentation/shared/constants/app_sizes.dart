@@ -241,6 +241,8 @@ class AppSizes {
 
   static const double adBannerPlaceholderHeight = 50.0;
 
+  static const double privacyPolicyLinkFontSize = 14.0;
+
   static const double adConsentDialogBorderRadius = 20.0;
   static const double adConsentDialogPadding = 24.0;
   static const double adConsentDialogTitleFontSize = 18.0;

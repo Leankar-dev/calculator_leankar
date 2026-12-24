@@ -72,7 +72,7 @@ O `ExpressionEvaluatorService` coordena as etapas. As funções trigonométricas
 ### Anúncios e consentimento (só Android)
 
 1. A `CalculatorPage` chama `AdConsentViewModel.initialize()`.
-2. Sem escolha salva, o app mostra o próprio diálogo de consentimento (não usa Google UMP).
+2. Sem escolha salva, o app mostra o próprio diálogo de consentimento (não usa Google UMP), que informa quais dados a Unity coleta e abre a política de privacidade. O mesmo link fica em Configurações.
 3. Se a pessoa aceita, o SDK Unity LevelPlay é inicializado e o banner aparece. Se recusa, o SDK não é inicializado.
 4. Se a inicialização falha, o banner não aparece, e o app tenta de novo quando volta ao primeiro plano.
 

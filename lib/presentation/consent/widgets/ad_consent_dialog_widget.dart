@@ -4,6 +4,7 @@ import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/presentation/consent/ad_consent_view_model.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_colors.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
+import 'package:calculator_05122025/presentation/shared/widgets/privacy_policy_link_widget.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 
 class AdConsentDialogWidget extends StatelessWidget {
@@ -43,11 +44,21 @@ class AdConsentDialogWidget extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppSizes.adConsentDialogTitleBodySpacing),
-              Text(
-                l10n.adConsentDialogBody,
-                style: TextStyle(
-                  fontSize: AppSizes.adConsentDialogBodyFontSize,
-                  color: NeumorphicTheme.defaultTextColor(context),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.adConsentDialogBody,
+                        style: TextStyle(
+                          fontSize: AppSizes.adConsentDialogBodyFontSize,
+                          color: NeumorphicTheme.defaultTextColor(context),
+                        ),
+                      ),
+                      const PrivacyPolicyLinkWidget(),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(

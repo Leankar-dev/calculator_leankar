@@ -71,7 +71,9 @@
   "semanticDisplay": "Pantalla",
 
   "adConsentDialogTitle": "Privacidad y Anuncios",
-  "adConsentDialogBody": "Esta app muestra anuncios para mantenerse gratuita. Puede elegir sus preferencias de privacidad.",
+  "adConsentDialogBody": "Esta app muestra anuncios para mantenerse gratuita. Si acepta, Unity, que proporciona los anuncios, podrá recopilar y compartir su ID de publicidad, dirección IP, ubicación aproximada, interacción con los anuncios y datos del dispositivo, de uso y de diagnóstico, para publicidad, análisis y prevención de fraudes. Si rechaza, no se muestra ningún anuncio. Puede cambiar su elección en Configuración.",
+  "privacyPolicyLabel": "Política de privacidad",
+  "privacyPolicyUrl": "https://leankar-dev.github.io/calculator-leankar-privacy/#política-de-privacidad--calculator-leankar",
   "adConsentAccept": "Aceptar",
   "adConsentDecline": "Rechazar",
   "adLoadingPlaceholder": "Cargando anuncio...",

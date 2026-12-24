@@ -1,7 +1,7 @@
 name: calculator_05122025
 description: "Calculadora neumórfica com modo científico, IMC, histórico e 5 idiomas."
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-version: 0.13.0+13
+version: 0.13.1+14
 
 environment:
   sdk: ^3.14.4

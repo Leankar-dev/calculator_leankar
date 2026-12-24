@@ -1,6 +1,7 @@
 import 'package:calculator_05122025/l10n/app_localizations.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
 import 'package:calculator_05122025/presentation/shared/theme/theme_colors_extension.dart';
+import 'package:calculator_05122025/presentation/shared/widgets/privacy_policy_link_widget.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -79,6 +80,8 @@ class _AppInfoCardWidgetState extends State<AppInfoCardWidget> {
             label: l10n.settingsWebsiteLabel,
             value: AppStrings.settingsWebsite,
           ),
+          const _InfoDivider(),
+          const PrivacyPolicyLinkWidget(),
         ],
       ),
     );

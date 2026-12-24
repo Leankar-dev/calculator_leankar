@@ -6,6 +6,7 @@ import 'package:calculator_05122025/presentation/settings/widgets/app_info_card_
 import 'package:calculator_05122025/presentation/settings/widgets/language_selector_widget.dart';
 import 'package:calculator_05122025/presentation/settings/widgets/theme_selector_widget.dart';
 import 'package:calculator_05122025/presentation/shared/constants/app_sizes.dart';
+import 'package:calculator_05122025/presentation/shared/widgets/privacy_policy_link_widget.dart';
 import 'package:calculator_05122025/utils/constants/app_strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gusto_neumorphic/gusto_neumorphic.dart';
@@ -114,6 +115,15 @@ void main() {
         find.text('IDIOMA'),
         findsOneWidget,
       );
+    });
+
+    testWidgets('exibe o link da política mesmo sem suporte a anúncios', (
+      tester,
+    ) async {
+      await tester.pumpWidget(buildTestWidget());
+
+      expect(find.byType(AdConsentSettingsWidget), findsNothing);
+      expect(find.byType(PrivacyPolicyLinkWidget), findsOneWidget);
     });
 
     testWidgets('exibe a escolha de anúncios só onde há suporte', (

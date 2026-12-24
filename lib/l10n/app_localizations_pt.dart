@@ -224,7 +224,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get adConsentDialogBody =>
-      'Este app exibe anúncios para manter-se gratuito. Você pode escolher suas preferências de privacidade.';
+      'Este app exibe anúncios para se manter gratuito. Se você aceitar, a Unity, que fornece os anúncios, poderá coletar e compartilhar seu ID de publicidade, endereço IP, localização aproximada, interação com os anúncios e dados do aparelho, de uso e de diagnóstico, para publicidade, análise e prevenção de fraudes. Se recusar, nenhum anúncio aparece. Você pode mudar a escolha em Configurações.';
+
+  @override
+  String get privacyPolicyLabel => 'Política de privacidade';
+
+  @override
+  String get privacyPolicyUrl =>
+      'https://leankar-dev.github.io/calculator-leankar-privacy/#política-de-privacidade--calculator-leankar';
 
   @override
   String get adConsentAccept => 'Aceitar';
@@ -598,7 +605,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get adConsentDialogBody =>
-      'Este app exibe anúncios para manter-se gratuito. Você pode escolher suas preferências de privacidade.';
+      'Este app exibe anúncios para se manter gratuito. Se você aceitar, a Unity, que fornece os anúncios, poderá coletar e compartilhar seu ID de publicidade, endereço IP, localização aproximada, interação com os anúncios e dados do aparelho, de uso e de diagnóstico, para publicidade, análise e prevenção de fraudes. Se recusar, nenhum anúncio aparece. Você pode mudar a escolha em Configurações.';
+
+  @override
+  String get privacyPolicyLabel => 'Política de privacidade';
+
+  @override
+  String get privacyPolicyUrl =>
+      'https://leankar-dev.github.io/calculator-leankar-privacy/#política-de-privacidade--calculator-leankar';
 
   @override
   String get adConsentAccept => 'Aceitar';
